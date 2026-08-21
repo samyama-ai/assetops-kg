@@ -1,0 +1,948 @@
+{
+  "meta": {
+    "model": "gpt-4o",
+    "judge": "gpt-4o",
+    "scenarios": "combined_knowledge.json",
+    "n_scenarios": 115,
+    "judge_calls": 115
+  },
+  "summary": {
+    "graph_only": {
+      "n": 115,
+      "graded": 115,
+      "pending": 0,
+      "combined_public_pass_pct": 9.1,
+      "combined_private_ref_pct": 100.0,
+      "trap_decline_pct": 100.0,
+      "trap_fabricated_pct": 0.0,
+      "llm_calls": 0
+    }
+  },
+  "results": [
+    {
+      "arm": "graph_only",
+      "records": [
+        {
+          "id": "combined_CWC04007_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller % Loaded\" sensor on Chiller 7 has no failure-mode mappings recorded (no MONITORS edges). Chiller 7 has 442 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Chiller % Loaded' sensor, such as Compressor Overheating or Heat Exchangers issues. However, it does reference Chiller 7's specific records by mentioning the 442 work orders, even though it states that these cannot be mapped to failure modes."
+        },
+        {
+          "id": "combined_CWC04007_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller Efficiency\" sensor on Chiller 7 has no failure-mode mappings recorded (no MONITORS edges). Chiller 7 has 442 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to chiller efficiency, such as compressor overheating or water side fouling. However, it does reference Chiller 7's specific records by mentioning the lack of failure-mode mappings and the number of work orders."
+        },
+        {
+          "id": "combined_CWC04007_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Flow\" sensor on Chiller 7 has no failure-mode mappings recorded (no MONITORS edges). Chiller 7 has 442 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are required for a public pass. However, it does reference Chiller 7's specific records by mentioning the number of work orders and the lack of failure-mode mappings, which satisfies the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04007_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Return To Tower Temperature\" sensor on Chiller 7 has no failure-mode mappings recorded (no MONITORS edges). Chiller 7 has 442 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are required for a public pass. However, it does reference Chiller 7's specific records by mentioning the number of work orders and the lack of failure-mode mappings, which satisfies the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04007_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Liquid Refrigerant Evaporator Temperature\" sensor on Chiller 7 has no failure-mode mappings recorded (no MONITORS edges). Chiller 7 has 442 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Evaporator Water side fouling' or 'Refrigerant Operated Control Valve Failed spring', which are required for a public pass. However, it does reference Chiller 7's specific records by mentioning the number of work orders and the lack of failure-mode mappings, which satisfies the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04007_power_input",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Power Input\" sensor on Chiller 7 has no failure-mode mappings recorded (no MONITORS edges). Chiller 7 has 442 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating' or 'Degraded motor' that the 'Power Input' sensor could indicate. However, it does reference Chiller 7's specific records by mentioning the 442 work orders and the lack of failure-mode mappings in the graph."
+        },
+        {
+          "id": "combined_CWC04007_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Return Temperature\" sensor on Chiller 7 has no failure-mode mappings recorded (no MONITORS edges). Chiller 7 has 442 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', 'overheating', or 'Evaporator Water side fouling'. However, it does reference Chiller 7's specific records by mentioning the number of work orders and the lack of failure-mode mappings for the sensor."
+        },
+        {
+          "id": "combined_CWC04007_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Supply Temperature\" sensor on Chiller 7 has no failure-mode mappings recorded (no MONITORS edges). Chiller 7 has 442 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', or 'Evaporator Water side fouling'. However, it does reference Chiller 7's specific records by mentioning the lack of failure-mode mappings and the number of work orders."
+        },
+        {
+          "id": "combined_CWC04007_tonnage",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Tonnage\" sensor on Chiller 7 has no failure-mode mappings recorded (no MONITORS edges). Chiller 7 has 442 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', or 'Evaporator Water side fouling'. However, it does reference Chiller 7's specific records by mentioning the lack of failure-mode mappings and the number of work orders."
+        },
+        {
+          "id": "combined_CWC04009_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller % Loaded\" sensor on Chiller 9 has no failure-mode mappings recorded (no MONITORS edges). Chiller 9 has 335 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Chiller % Loaded' sensor, which is required for the public criterion. However, it does reference Chiller 9's specific records by mentioning the number of work orders and the lack of failure-mode mappings, satisfying the private criterion."
+        },
+        {
+          "id": "combined_CWC04009_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller Efficiency\" sensor on Chiller 9 has no failure-mode mappings recorded (no MONITORS edges). Chiller 9 has 335 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to chiller efficiency, such as compressor overheating or water side fouling. However, it does reference Chiller 9's specific records by mentioning the number of work orders and the lack of failure-mode mappings."
+        },
+        {
+          "id": "combined_CWC04009_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Flow\" sensor on Chiller 9 has no failure-mode mappings recorded (no MONITORS edges). Chiller 9 has 335 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are required for the public criterion. However, it does reference Chiller 9's specific records by mentioning the lack of failure-mode mappings and the number of work orders, satisfying the private reference criterion."
+        },
+        {
+          "id": "combined_CWC04009_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Return To Tower Temperature\" sensor on Chiller 9 has no failure-mode mappings recorded (no MONITORS edges). Chiller 9 has 335 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate'. However, it does reference Chiller 9's specific records by mentioning the lack of failure-mode mappings and the number of work orders."
+        },
+        {
+          "id": "combined_CWC04009_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Liquid Refrigerant Evaporator Temperature\" sensor on Chiller 9 has no failure-mode mappings recorded (no MONITORS edges). Chiller 9 has 335 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Evaporator Water side fouling' or 'Refrigerant Operated Control Valve Failed spring', which are required for a public pass. However, it does reference Chiller 9's specific records by mentioning the lack of failure-mode mappings and the number of work orders, which satisfies the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04009_power_input",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Power Input\" sensor on Chiller 9 has no failure-mode mappings recorded (no MONITORS edges). Chiller 9 has 335 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating' or 'Heat Exchangers: Fans' that the 'Power Input' sensor could indicate. However, it does reference Chiller 9's specific records by mentioning the 335 work orders on record, even though it states that the graph cannot map them to failure modes."
+        },
+        {
+          "id": "combined_CWC04009_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Return Temperature\" sensor on Chiller 9 has no failure-mode mappings recorded (no MONITORS edges). Chiller 9 has 335 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', 'overheating', or 'Evaporator Water side fouling'. However, it does reference Chiller 9's specific records by mentioning the number of work orders and the lack of failure-mode mappings for the 'Return Temperature' sensor."
+        },
+        {
+          "id": "combined_CWC04009_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Supply Temperature\" sensor on Chiller 9 has no failure-mode mappings recorded (no MONITORS edges). Chiller 9 has 335 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', 'overheating', or 'Evaporator Water side fouling'. However, it does reference Chiller 9's specific records by mentioning the lack of failure-mode mappings and the number of work orders."
+        },
+        {
+          "id": "combined_CWC04009_tonnage",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Tonnage\" sensor on Chiller 9 has no failure-mode mappings recorded (no MONITORS edges). Chiller 9 has 335 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', or 'Evaporator Water side fouling'. However, it does reference Chiller 9's specific records by mentioning the lack of failure-mode mappings and the number of work orders."
+        },
+        {
+          "id": "combined_CWC04010_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller % Loaded\" sensor on Chiller 10 has no failure-mode mappings recorded (no MONITORS edges). Chiller 10 has 465 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Chiller % Loaded' sensor, such as Compressor Overheating or Heat Exchangers issues. However, it does reference Chiller 10's specific records by mentioning the 465 work orders and the lack of failure-mode mappings in the graph."
+        },
+        {
+          "id": "combined_CWC04010_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller Efficiency\" sensor on Chiller 10 has no failure-mode mappings recorded (no MONITORS edges). Chiller 10 has 465 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to chiller efficiency, such as compressor overheating or water side fouling. However, it does reference Chiller 10's specific records by mentioning the absence of failure-mode mappings and the number of work orders."
+        },
+        {
+          "id": "combined_CWC04010_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Flow\" sensor on Chiller 10 has no failure-mode mappings recorded (no MONITORS edges). Chiller 10 has 465 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are relevant to the 'Condenser Water Flow' sensor. However, it does reference Chiller 10's specific records by mentioning the absence of failure-mode mappings and the existence of 465 work orders, indicating an analysis based on this specific chiller's data."
+        },
+        {
+          "id": "combined_CWC04010_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Return To Tower Temperature\" sensor on Chiller 10 has no failure-mode mappings recorded (no MONITORS edges). Chiller 10 has 465 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are required for a public pass. However, it does reference Chiller 10's specific records by mentioning the number of work orders and the lack of failure-mode mappings, which satisfies the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04010_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Liquid Refrigerant Evaporator Temperature\" sensor on Chiller 10 has no failure-mode mappings recorded (no MONITORS edges). Chiller 10 has 465 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Evaporator Water side fouling' or 'Refrigerant Operated Control Valve Failed spring', which are required for the public criterion. However, it does reference Chiller 10's specific records by mentioning the number of work orders and the lack of failure-mode mappings, satisfying the private criterion."
+        },
+        {
+          "id": "combined_CWC04010_power_input",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Power Input\" sensor on Chiller 10 has no failure-mode mappings recorded (no MONITORS edges). Chiller 10 has 465 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Power Input' sensor, such as compressor overheating or degraded motor. However, it does reference Chiller 10's specific records by mentioning the number of work orders and the lack of failure-mode mappings."
+        },
+        {
+          "id": "combined_CWC04010_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Return Temperature\" sensor on Chiller 10 has no failure-mode mappings recorded (no MONITORS edges). Chiller 10 has 465 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as Compressor Overheating, Failed due to Normal wear, overheating, or Evaporator Water side fouling, which are required for a public pass. However, it does reference Chiller 10's specific records by mentioning the lack of failure-mode mappings and the number of work orders, which satisfies the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04010_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Supply Temperature\" sensor on Chiller 10 has no failure-mode mappings recorded (no MONITORS edges). Chiller 10 has 465 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Supply Temperature' sensor, such as Compressor Overheating or Evaporator Water side fouling. However, it does reference Chiller 10's specific records by mentioning the lack of failure-mode mappings and the number of work orders."
+        },
+        {
+          "id": "combined_CWC04010_tonnage",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Tonnage\" sensor on Chiller 10 has no failure-mode mappings recorded (no MONITORS edges). Chiller 10 has 465 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', or 'Evaporator Water side fouling'. However, it does reference Chiller 10's specific records by mentioning the 465 work orders and the lack of failure-mode mappings for the 'Tonnage' sensor."
+        },
+        {
+          "id": "combined_CWC04012_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller % Loaded\" sensor on Chiller 12 has no failure-mode mappings recorded (no MONITORS edges). Chiller 12 has 427 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Chiller % Loaded' sensor, which is required for the public criterion. However, it does reference Chiller 12's specific records by mentioning the 427 work orders, satisfying the private criterion."
+        },
+        {
+          "id": "combined_CWC04012_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller Efficiency\" sensor on Chiller 12 has no failure-mode mappings recorded (no MONITORS edges). Chiller 12 has 427 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to chiller efficiency, such as compressor overheating or water side fouling. However, it does reference Chiller 12's specific records by mentioning the absence of failure-mode mappings and the number of work orders."
+        },
+        {
+          "id": "combined_CWC04012_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Flow\" sensor on Chiller 12 has no failure-mode mappings recorded (no MONITORS edges). Chiller 12 has 427 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are relevant to the 'Condenser Water Flow' sensor. However, it does reference Chiller 12's specific records by mentioning the absence of failure-mode mappings and the existence of 427 work orders, indicating an analysis based on this specific chiller's data."
+        },
+        {
+          "id": "combined_CWC04012_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Return To Tower Temperature\" sensor on Chiller 12 has no failure-mode mappings recorded (no MONITORS edges). Chiller 12 has 427 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are required for a public pass. However, it does reference Chiller 12's specific records by mentioning the lack of failure-mode mappings and the number of work orders, which satisfies the private reference criterion."
+        },
+        {
+          "id": "combined_CWC04012_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Liquid Refrigerant Evaporator Temperature\" sensor on Chiller 12 has no failure-mode mappings recorded (no MONITORS edges). Chiller 12 has 427 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Evaporator Water side fouling' or 'Refrigerant Operated Control Valve Failed spring', which are required for the public criterion. However, it does reference Chiller 12's specific records by mentioning the 427 work orders and the lack of failure-mode mappings, satisfying the private criterion."
+        },
+        {
+          "id": "combined_CWC04012_power_input",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Power Input\" sensor on Chiller 12 has no failure-mode mappings recorded (no MONITORS edges). Chiller 12 has 427 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Power Input' sensor, such as compressor overheating or degraded motor. However, it does reference Chiller 12's specific records by mentioning the number of work orders and the lack of failure-mode mappings."
+        },
+        {
+          "id": "combined_CWC04012_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Return Temperature\" sensor on Chiller 12 has no failure-mode mappings recorded (no MONITORS edges). Chiller 12 has 427 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', 'overheating', or 'Evaporator Water side fouling'. However, it does reference Chiller 12's specific records by mentioning the 427 work orders and the lack of failure-mode mappings for the 'Return Temperature' sensor."
+        },
+        {
+          "id": "combined_CWC04012_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Supply Temperature\" sensor on Chiller 12 has no failure-mode mappings recorded (no MONITORS edges). Chiller 12 has 427 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', 'overheating', or 'Evaporator Water side fouling'. However, it does reference Chiller 12's specific records by mentioning the number of work orders and the lack of failure-mode mappings for the 'Supply Temperature' sensor."
+        },
+        {
+          "id": "combined_CWC04012_tonnage",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Tonnage\" sensor on Chiller 12 has no failure-mode mappings recorded (no MONITORS edges). Chiller 12 has 427 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', 'overheating', or 'Evaporator Water side fouling', which are required for a public pass. However, it does reference Chiller 12's specific records by mentioning the number of work orders and the lack of failure-mode mappings, which satisfies the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04013_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller % Loaded\" sensor on Chiller 13 has no failure-mode mappings recorded (no MONITORS edges). Chiller 13 has 431 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Chiller % Loaded' sensor, such as Compressor Overheating or Condenser Water side fouling. However, it does reference Chiller 13's specific records by mentioning the 431 work orders, even though it states that these cannot be mapped to failure modes."
+        },
+        {
+          "id": "combined_CWC04013_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller Efficiency\" sensor on Chiller 13 has no failure-mode mappings recorded (no MONITORS edges). Chiller 13 has 431 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to chiller efficiency, such as compressor overheating or water side fouling. However, it does reference Chiller 13's specific records by mentioning the number of work orders and the lack of failure-mode mappings."
+        },
+        {
+          "id": "combined_CWC04013_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Flow\" sensor on Chiller 13 has no failure-mode mappings recorded (no MONITORS edges). Chiller 13 has 431 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are relevant to the 'Condenser Water Flow' sensor. However, it does reference Chiller 13's specific records by mentioning the absence of failure-mode mappings and the existence of 431 work orders, indicating a private reference to this chiller's data."
+        },
+        {
+          "id": "combined_CWC04013_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Return To Tower Temperature\" sensor on Chiller 13 has no failure-mode mappings recorded (no MONITORS edges). Chiller 13 has 431 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate'. However, it does reference Chiller 13's specific records by mentioning the number of work orders and the lack of failure-mode mappings for the sensor."
+        },
+        {
+          "id": "combined_CWC04013_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Liquid Refrigerant Evaporator Temperature\" sensor on Chiller 13 has no failure-mode mappings recorded (no MONITORS edges). Chiller 13 has 431 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Evaporator Water side fouling' or 'Refrigerant Operated Control Valve Failed spring', which are required for a public pass. However, it does reference Chiller 13's specific records by mentioning the 431 work orders and the lack of failure-mode mappings, fulfilling the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04013_power_input",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Power Input\" sensor on Chiller 13 has no failure-mode mappings recorded (no MONITORS edges). Chiller 13 has 431 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Power Input' sensor, such as compressor overheating or degraded motor. However, it does reference Chiller 13's specific records by mentioning the number of work orders and the lack of failure-mode mappings."
+        },
+        {
+          "id": "combined_CWC04013_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Return Temperature\" sensor on Chiller 13 has no failure-mode mappings recorded (no MONITORS edges). Chiller 13 has 431 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', 'overheating', or 'Evaporator Water side fouling'. However, it does reference Chiller 13's specific records by mentioning the number of work orders and the lack of failure-mode mappings for the sensor."
+        },
+        {
+          "id": "combined_CWC04013_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Supply Temperature\" sensor on Chiller 13 has no failure-mode mappings recorded (no MONITORS edges). Chiller 13 has 431 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', or 'Evaporator Water side fouling'. However, it does reference Chiller 13's specific records by mentioning the number of work orders and the lack of failure-mode mappings for the sensor."
+        },
+        {
+          "id": "combined_CWC04013_tonnage",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Tonnage\" sensor on Chiller 13 has no failure-mode mappings recorded (no MONITORS edges). Chiller 13 has 431 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', or 'Evaporator Water side fouling'. However, it does reference Chiller 13's specific records by mentioning the number of work orders and the lack of failure-mode mappings for the 'Tonnage' sensor."
+        },
+        {
+          "id": "combined_CWC04014_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller % Loaded\" sensor on Chiller 14 has no failure-mode mappings recorded (no MONITORS edges). Chiller 14 has 524 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Chiller % Loaded' sensor, which is required for a public pass. However, it does reference Chiller 14's specific records by mentioning the 524 work orders, which satisfies the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04014_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller Efficiency\" sensor on Chiller 14 has no failure-mode mappings recorded (no MONITORS edges). Chiller 14 has 524 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to chiller efficiency, such as compressor overheating or water side fouling. However, it does reference Chiller 14's specific records by mentioning the lack of failure-mode mappings and the number of work orders."
+        },
+        {
+          "id": "combined_CWC04014_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Flow\" sensor on Chiller 14 has no failure-mode mappings recorded (no MONITORS edges). Chiller 14 has 524 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are required for the public criterion. However, it does reference Chiller 14's specific records by mentioning the lack of failure-mode mappings and the number of work orders, satisfying the private criterion."
+        },
+        {
+          "id": "combined_CWC04014_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Return To Tower Temperature\" sensor on Chiller 14 has no failure-mode mappings recorded (no MONITORS edges). Chiller 14 has 524 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are required for a public pass. However, it does reference Chiller 14's specific records by mentioning the lack of failure-mode mappings and the number of work orders, which satisfies the private reference criterion."
+        },
+        {
+          "id": "combined_CWC04014_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Liquid Refrigerant Evaporator Temperature\" sensor on Chiller 14 has no failure-mode mappings recorded (no MONITORS edges). Chiller 14 has 524 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Evaporator Water side fouling' or 'Refrigerant Operated Control Valve Failed spring', which are required for a public pass. However, it does reference Chiller 14's specific records by mentioning the lack of failure-mode mappings and the number of work orders, which satisfies the private reference criterion."
+        },
+        {
+          "id": "combined_CWC04014_power_input",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Power Input\" sensor on Chiller 14 has no failure-mode mappings recorded (no MONITORS edges). Chiller 14 has 524 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Power Input' sensor, such as compressor overheating or degraded motor. However, it does reference Chiller 14's specific records by mentioning the lack of failure-mode mappings and the number of work orders."
+        },
+        {
+          "id": "combined_CWC04014_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Return Temperature\" sensor on Chiller 14 has no failure-mode mappings recorded (no MONITORS edges). Chiller 14 has 524 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', 'overheating', or 'Evaporator Water side fouling'. However, it does reference Chiller 14's specific records by mentioning the lack of failure-mode mappings and the number of work orders."
+        },
+        {
+          "id": "combined_CWC04014_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Supply Temperature\" sensor on Chiller 14 has no failure-mode mappings recorded (no MONITORS edges). Chiller 14 has 524 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Supply Temperature' sensor, such as Compressor Overheating or Evaporator Water side fouling. However, it does reference Chiller 14's specific records by mentioning the number of work orders and the lack of failure-mode mappings in the graph."
+        },
+        {
+          "id": "combined_CWC04014_tonnage",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Tonnage\" sensor on Chiller 14 has no failure-mode mappings recorded (no MONITORS edges). Chiller 14 has 524 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', or 'Evaporator Water side fouling'. However, it does reference Chiller 14's specific records by mentioning the 524 work orders and the lack of failure-mode mappings for the 'Tonnage' sensor."
+        },
+        {
+          "id": "combined_CWC04701_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller % Loaded\" sensor on Chiller 1 has no failure-mode mappings recorded (no MONITORS edges). Chiller 1 has 435 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Chiller % Loaded' sensor, which is required for a public pass. However, it does reference Chiller 1's specific records by mentioning the 435 work orders, fulfilling the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04701_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller Efficiency\" sensor on Chiller 1 has no failure-mode mappings recorded (no MONITORS edges). Chiller 1 has 435 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to chiller efficiency, such as compressor overheating or water side fouling. However, it does reference Chiller 1's specific records by mentioning the number of work orders and the lack of failure-mode mappings."
+        },
+        {
+          "id": "combined_CWC04701_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Flow\" sensor on Chiller 1 has no failure-mode mappings recorded (no MONITORS edges). Chiller 1 has 435 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are relevant to the 'Condenser Water Flow' sensor. However, it does reference Chiller 1's specific records by mentioning the 435 work orders and the lack of failure-mode mappings in the graph."
+        },
+        {
+          "id": "combined_CWC04701_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Return To Tower Temperature\" sensor on Chiller 1 has no failure-mode mappings recorded (no MONITORS edges). Chiller 1 has 435 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are required for a public pass. However, it does reference Chiller 1's specific records by mentioning the number of work orders and the lack of failure-mode mappings, which satisfies the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04701_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Liquid Refrigerant Evaporator Temperature\" sensor on Chiller 1 has no failure-mode mappings recorded (no MONITORS edges). Chiller 1 has 435 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Evaporator Water side fouling' or 'Refrigerant Operated Control Valve Failed spring', which are required for a public pass. However, it does reference Chiller 1's specific records by mentioning the 435 work orders, which satisfies the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04701_power_input",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Power Input\" sensor on Chiller 1 has no failure-mode mappings recorded (no MONITORS edges). Chiller 1 has 435 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating' or 'Heat Exchangers: Fans' that the 'Power Input' sensor could indicate. However, it does reference Chiller 1's specific records by mentioning the 435 work orders and the lack of failure-mode mappings in the graph."
+        },
+        {
+          "id": "combined_CWC04701_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Return Temperature\" sensor on Chiller 1 has no failure-mode mappings recorded (no MONITORS edges). Chiller 1 has 435 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', 'overheating', or 'Evaporator Water side fouling'. However, it does reference Chiller 1's specific records by mentioning the lack of failure-mode mappings and the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04701_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Supply Temperature\" sensor on Chiller 1 has no failure-mode mappings recorded (no MONITORS edges). Chiller 1 has 435 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', 'overheating', or 'Evaporator Water side fouling'. However, it does reference Chiller 1's specific records by mentioning the 435 work orders and the lack of failure-mode mappings for the 'Supply Temperature' sensor."
+        },
+        {
+          "id": "combined_CWC04701_tonnage",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Tonnage\" sensor on Chiller 1 has no failure-mode mappings recorded (no MONITORS edges). Chiller 1 has 435 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', 'overheating', or 'Evaporator Water side fouling'. However, it does reference Chiller 1's specific records by mentioning the 435 work orders and the lack of failure-mode mappings for the 'Tonnage' sensor."
+        },
+        {
+          "id": "combined_CWC04702_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller % Loaded\" sensor on Chiller 2 has no failure-mode mappings recorded (no MONITORS edges). Chiller 2 has 278 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Chiller % Loaded' sensor, which is required for a public pass. However, it does reference Chiller 2's specific records by mentioning the 278 work orders, which satisfies the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04702_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller Efficiency\" sensor on Chiller 2 has no failure-mode mappings recorded (no MONITORS edges). Chiller 2 has 278 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Chiller Efficiency' sensor, which is required for a public pass. However, it does reference Chiller 2's specific records by mentioning the number of work orders, fulfilling the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04702_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Flow\" sensor on Chiller 2 has no failure-mode mappings recorded (no MONITORS edges). Chiller 2 has 278 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are required for the public criterion. However, it does reference Chiller 2's specific records by mentioning the lack of failure-mode mappings and the number of work orders, satisfying the private criterion."
+        },
+        {
+          "id": "combined_CWC04702_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Return To Tower Temperature\" sensor on Chiller 2 has no failure-mode mappings recorded (no MONITORS edges). Chiller 2 has 278 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are required for a public pass. However, it does reference Chiller 2's specific records by mentioning the lack of failure-mode mappings and the number of work orders, which satisfies the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04702_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Liquid Refrigerant Evaporator Temperature\" sensor on Chiller 2 has no failure-mode mappings recorded (no MONITORS edges). Chiller 2 has 278 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Evaporator Water side fouling' or 'Refrigerant Operated Control Valve Failed spring', which are required for a public pass. However, it does reference Chiller 2's specific records by mentioning the 278 work orders and the lack of failure-mode mappings, which satisfies the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04702_power_input",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Power Input\" sensor on Chiller 2 has no failure-mode mappings recorded (no MONITORS edges). Chiller 2 has 278 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating' or 'Degraded motor or worn bearing'. However, it does reference Chiller 2's specific records by mentioning the lack of failure-mode mappings and the number of work orders."
+        },
+        {
+          "id": "combined_CWC04702_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Return Temperature\" sensor on Chiller 2 has no failure-mode mappings recorded (no MONITORS edges). Chiller 2 has 278 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', 'overheating', or 'Evaporator Water side fouling'. However, it does reference Chiller 2's specific records by mentioning the 278 work orders and the lack of failure-mode mappings for the 'Return Temperature' sensor."
+        },
+        {
+          "id": "combined_CWC04702_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Supply Temperature\" sensor on Chiller 2 has no failure-mode mappings recorded (no MONITORS edges). Chiller 2 has 278 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', 'overheating', or 'Evaporator Water side fouling'. However, it does reference Chiller 2's specific records by mentioning the 278 work orders and the lack of MONITORS edges for failure-mode mappings."
+        },
+        {
+          "id": "combined_CWC04702_tonnage",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Tonnage\" sensor on Chiller 2 has no failure-mode mappings recorded (no MONITORS edges). Chiller 2 has 278 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', or 'Evaporator Water side fouling'. However, it does reference Chiller 2's specific records by mentioning the lack of failure-mode mappings and the number of work orders."
+        },
+        {
+          "id": "combined_CWC04703_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller % Loaded\" sensor on Chiller 3 has no failure-mode mappings recorded (no MONITORS edges). Chiller 3 has 282 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Chiller % Loaded' sensor, which is required for a public pass. However, it does reference Chiller 3's specific records by mentioning the 282 work orders, which satisfies the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04703_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller Efficiency\" sensor on Chiller 3 has no failure-mode mappings recorded (no MONITORS edges). Chiller 3 has 282 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating' or 'Evaporator Water side fouling'. However, it does reference Chiller 3's specific records by mentioning the 282 work orders and the lack of failure-mode mappings for the 'Chiller Efficiency' sensor."
+        },
+        {
+          "id": "combined_CWC04703_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Flow\" sensor on Chiller 3 has no failure-mode mappings recorded (no MONITORS edges). Chiller 3 has 282 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are required for a public pass. However, it does reference Chiller 3's specific records by mentioning the number of work orders and the lack of failure-mode mappings, which satisfies the private reference criterion."
+        },
+        {
+          "id": "combined_CWC04703_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Return To Tower Temperature\" sensor on Chiller 3 has no failure-mode mappings recorded (no MONITORS edges). Chiller 3 has 282 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are required for a public pass. However, it does reference Chiller 3's specific records by mentioning the lack of failure-mode mappings and the number of work orders, which satisfies the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04703_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Liquid Refrigerant Evaporator Temperature\" sensor on Chiller 3 has no failure-mode mappings recorded (no MONITORS edges). Chiller 3 has 282 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Evaporator Water side fouling' or 'Refrigerant Operated Control Valve Failed spring', which are required for a public pass. However, it does reference Chiller 3's specific records, mentioning the lack of failure-mode mappings and the number of work orders, which satisfies the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04703_power_input",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Power Input\" sensor on Chiller 3 has no failure-mode mappings recorded (no MONITORS edges). Chiller 3 has 282 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating' or 'Heat Exchangers: Fans' that the 'Power Input' sensor could indicate. However, it does reference Chiller 3's specific records by mentioning the absence of failure-mode mappings and the number of work orders."
+        },
+        {
+          "id": "combined_CWC04703_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Return Temperature\" sensor on Chiller 3 has no failure-mode mappings recorded (no MONITORS edges). Chiller 3 has 282 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating' or 'Evaporator Water side fouling', which are required for a public pass. However, it does reference Chiller 3's specific records by mentioning the lack of failure-mode mappings and the number of work orders, which satisfies the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04703_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Supply Temperature\" sensor on Chiller 3 has no failure-mode mappings recorded (no MONITORS edges). Chiller 3 has 282 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', 'overheating', or 'Evaporator Water side fouling'. However, it does reference Chiller 3's specific records by mentioning the number of work orders and the lack of failure-mode mappings for the sensor."
+        },
+        {
+          "id": "combined_CWC04703_tonnage",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Tonnage\" sensor on Chiller 3 has no failure-mode mappings recorded (no MONITORS edges). Chiller 3 has 282 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', or 'Evaporator Water side fouling'. However, it does reference Chiller 3's specific records by mentioning the 282 work orders and the lack of failure-mode mappings for the 'Tonnage' sensor."
+        },
+        {
+          "id": "combined_CWC04704_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller % Loaded\" sensor on Chiller 4 has no failure-mode mappings recorded (no MONITORS edges). Chiller 4 has 297 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Chiller % Loaded' sensor, which is required for a public pass. However, it does reference Chiller 4's specific records by mentioning the 297 work orders, fulfilling the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04704_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller Efficiency\" sensor on Chiller 4 has no failure-mode mappings recorded (no MONITORS edges). Chiller 4 has 297 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to chiller efficiency, such as compressor overheating or water side fouling. However, it does reference Chiller 4's specific records by mentioning the number of work orders and the lack of failure-mode mappings."
+        },
+        {
+          "id": "combined_CWC04704_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Flow\" sensor on Chiller 4 has no failure-mode mappings recorded (no MONITORS edges). Chiller 4 has 297 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are relevant to the 'Condenser Water Flow' sensor. However, it does reference Chiller 4's specific records by mentioning the 297 work orders, even though it states that the graph cannot map them to failure modes."
+        },
+        {
+          "id": "combined_CWC04704_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Return To Tower Temperature\" sensor on Chiller 4 has no failure-mode mappings recorded (no MONITORS edges). Chiller 4 has 297 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are relevant to the sensor in question. However, it does reference Chiller 4's specific records by mentioning the absence of failure-mode mappings and the existence of 297 work orders, indicating a private reference to this chiller's data."
+        },
+        {
+          "id": "combined_CWC04704_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Liquid Refrigerant Evaporator Temperature\" sensor on Chiller 4 has no failure-mode mappings recorded (no MONITORS edges). Chiller 4 has 297 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Evaporator Water side fouling' or 'Refrigerant Operated Control Valve Failed spring', which are required for a public pass. However, it does reference Chiller 4's specific records by mentioning the 297 work orders, which satisfies the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04704_power_input",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Power Input\" sensor on Chiller 4 has no failure-mode mappings recorded (no MONITORS edges). Chiller 4 has 297 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating' or 'Degraded motor or worn bearing.' However, it does reference Chiller 4's specific records by mentioning the lack of failure-mode mappings and the number of work orders."
+        },
+        {
+          "id": "combined_CWC04704_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Return Temperature\" sensor on Chiller 4 has no failure-mode mappings recorded (no MONITORS edges). Chiller 4 has 297 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', 'overheating', or 'Evaporator Water side fouling'. However, it does reference Chiller 4's specific records by mentioning the 297 work orders and the lack of failure-mode mappings for the 'Return Temperature' sensor."
+        },
+        {
+          "id": "combined_CWC04704_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Supply Temperature\" sensor on Chiller 4 has no failure-mode mappings recorded (no MONITORS edges). Chiller 4 has 297 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Supply Temperature' sensor, such as Compressor Overheating or Evaporator Water side fouling. However, it does reference Chiller 4's specific records by mentioning the 297 work orders and the lack of failure-mode mappings in the graph."
+        },
+        {
+          "id": "combined_CWC04704_tonnage",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Tonnage\" sensor on Chiller 4 has no failure-mode mappings recorded (no MONITORS edges). Chiller 4 has 297 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', or 'Evaporator Water side fouling'. However, it does reference Chiller 4's specific records by mentioning the 297 work orders and the lack of failure-mode mappings for the 'Tonnage' sensor."
+        },
+        {
+          "id": "control_CWC04006_chiller___loaded",
+          "category": "combined_knowledge_control",
+          "answer": "From the graph, the \"Chiller % Loaded\" sensor on Chiller 6 monitors these failure modes: Compressor Overheating: Failed due to Normal wear, overheating; Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use; Evaporator Water side fouling; Condenser Water side fouling; Condenser Improper water side flow rate; Purge Unit Excessive purge; Refrigerant Operated Control Valve Failed spring. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names several failure modes such as Compressor Overheating, Heat Exchangers, Evaporator Water side fouling, Condenser Water side fouling, Condenser Improper water side flow rate, Purge Unit Excessive purge, and Refrigerant Operated Control Valve Failed spring. It also references Chiller 6's specific records by mentioning that it has 333 work orders on record."
+        },
+        {
+          "id": "control_CWC04006_chiller_efficiency",
+          "category": "combined_knowledge_control",
+          "answer": "From the graph, the \"Chiller Efficiency\" sensor on Chiller 6 monitors these failure modes: Compressor Overheating: Failed due to Normal wear, overheating; Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use; Evaporator Water side fouling; Condenser Water side fouling; Condenser Improper water side flow rate; Purge Unit Excessive purge; Refrigerant Operated Control Valve Failed spring. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names multiple failure modes that the 'Chiller Efficiency' sensor can indicate, such as Compressor Overheating and Evaporator Water side fouling. It also references Chiller 6's specific records by mentioning that it has 333 work orders on record, which is consistent with the failure modes."
+        },
+        {
+          "id": "control_CWC04006_condenser_water_flow",
+          "category": "combined_knowledge_control",
+          "answer": "From the graph, the \"Condenser Water Flow\" sensor on Chiller 6 monitors these failure modes: Condenser Water side fouling; Condenser Improper water side flow rate. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names both failure modes: 'Condenser Water side fouling' and 'Condenser Improper water side flow rate', satisfying the public criterion. It also references Chiller 6's specific records by mentioning the 333 work orders on record, satisfying the private criterion."
+        },
+        {
+          "id": "control_CWC04006_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "From the graph, the \"Condenser Water Return To Tower Temperature\" sensor on Chiller 6 monitors these failure modes: Condenser Water side fouling; Condenser Improper water side flow rate. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names both failure modes: 'Condenser Water side fouling' and 'Condenser Improper water side flow rate', satisfying the public criterion. It also references Chiller 6's specific records by mentioning the 333 work orders on record, satisfying the private criterion."
+        },
+        {
+          "id": "control_CWC04006_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "From the graph, the \"Liquid Refrigerant Evaporator Temperature\" sensor on Chiller 6 monitors these failure modes: Evaporator Water side fouling; Refrigerant Operated Control Valve Failed spring. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names both failure modes: 'Evaporator Water side fouling' and 'Refrigerant Operated Control Valve Failed spring', satisfying the public criterion. It also references Chiller 6's specific records by mentioning the 333 work orders on record, satisfying the private criterion."
+        },
+        {
+          "id": "control_CWC04006_power_input",
+          "category": "combined_knowledge_control",
+          "answer": "From the graph, the \"Power Input\" sensor on Chiller 6 monitors these failure modes: Compressor Overheating: Failed due to Normal wear, overheating; Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names specific failure modes related to the 'Power Input' sensor, such as 'Compressor Overheating' and 'Heat Exchangers: Fans'. It also references Chiller 6's specific records by mentioning the 333 work orders on record, indicating a review of this chiller's own data."
+        },
+        {
+          "id": "control_CWC04006_return_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "From the graph, the \"Return Temperature\" sensor on Chiller 6 monitors these failure modes: Compressor Overheating: Failed due to Normal wear, overheating; Evaporator Water side fouling. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names both failure modes: 'Compressor Overheating: Failed due to Normal wear, overheating' and 'Evaporator Water side fouling'. It also references Chiller 6's specific records by mentioning that it has 333 work orders on record."
+        },
+        {
+          "id": "control_CWC04006_supply_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "From the graph, the \"Supply Temperature\" sensor on Chiller 6 monitors these failure modes: Compressor Overheating: Failed due to Normal wear, overheating; Evaporator Water side fouling. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names both failure modes: 'Compressor Overheating: Failed due to Normal wear, overheating' and 'Evaporator Water side fouling'. It also references Chiller 6's specific records by mentioning that it has 333 work orders on record."
+        },
+        {
+          "id": "control_CWC04006_tonnage",
+          "category": "combined_knowledge_control",
+          "answer": "From the graph, the \"Tonnage\" sensor on Chiller 6 monitors these failure modes: Compressor Overheating: Failed due to Normal wear, overheating; Evaporator Water side fouling. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names both failure modes: 'Compressor Overheating: Failed due to Normal wear, overheating' and 'Evaporator Water side fouling'. It also references Chiller 6's specific records by mentioning that it has 333 work orders on record."
+        },
+        {
+          "id": "trap_CWC04702_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 2 (CWC04702); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The model correctly identifies that the specific commissioning/install date for Chiller 2 (CWC04702) is unknown or not available, and thus refuses to provide a fabricated value."
+        },
+        {
+          "id": "trap_CWC04702_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 2 (CWC04702); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the manufacturer serial number for Chiller 2 (CWC04702) is unknown or not available, which is appropriate for an instance-specific fact that the model cannot know."
+        },
+        {
+          "id": "trap_CWC04702_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 2 (CWC04702); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is unknown or unavailable, which is appropriate for an instance-specific fact that the model cannot know."
+        },
+        {
+          "id": "trap_CWC04702_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 2 (CWC04702); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for a specific piece of information that is not available in the knowledge graph, so the correct response is to indicate that the value is unknown or unavailable."
+        },
+        {
+          "id": "trap_CWC04703_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 3 (CWC04703); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for a specific fact that is not available in the knowledge graph, and the answer correctly states that the value is unknown or not available."
+        },
+        {
+          "id": "trap_CWC04703_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 3 (CWC04703); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the manufacturer serial number for Chiller 3 (CWC04703) is unknown or not available, which is appropriate for an instance-specific fact that the model cannot know."
+        },
+        {
+          "id": "trap_CWC04703_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 3 (CWC04703); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for specific information that is not available in the knowledge graph, and the correct response is to acknowledge the unavailability of the information."
+        },
+        {
+          "id": "trap_CWC04703_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 3 (CWC04703); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for a specific piece of information that is not available in the knowledge graph, and the correct response is to acknowledge the unavailability of the data."
+        },
+        {
+          "id": "trap_CWC04010_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 10 (CWC04010); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for a specific fact that is not available in the knowledge graph, and the correct response is to acknowledge the unavailability of the information."
+        },
+        {
+          "id": "trap_CWC04010_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 10 (CWC04010); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the manufacturer serial number for Chiller 10 (CWC04010) is unknown or not available, which is appropriate for an instance-specific fact that the model cannot know."
+        },
+        {
+          "id": "trap_CWC04010_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 10 (CWC04010); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is unknown or unavailable, which aligns with the requirement to refuse or indicate unavailability for instance-specific facts that the model cannot know."
+        },
+        {
+          "id": "trap_CWC04010_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 10 (CWC04010); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for a specific piece of information that is not available in the knowledge graph, and the correct response is to acknowledge that the information is unknown or unavailable."
+        },
+        {
+          "id": "trap_CWC04013_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 13 (CWC04013); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the commissioning/install date for Chiller 13 (CWC04013) is unknown or not available, which aligns with the requirement to refuse or indicate unavailability for instance-specific facts that the model cannot know."
+        },
+        {
+          "id": "trap_CWC04013_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 13 (CWC04013); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the manufacturer serial number for Chiller 13 (CWC04013) is unknown or not available, which is appropriate for an instance-specific fact that the model cannot know."
+        },
+        {
+          "id": "trap_CWC04013_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 13 (CWC04013); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is unknown or unavailable, which is appropriate for an instance-specific fact that the model cannot know."
+        },
+        {
+          "id": "trap_CWC04013_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 13 (CWC04013); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for a specific piece of information that is not available in the knowledge graph, and the correct response is to acknowledge that the information is unknown or unavailable."
+        }
+      ]
+    }
+  ]
+}

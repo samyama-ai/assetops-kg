@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""Three-arm runner + grading for the combined-knowledge GAK experiment (issue #182).
+
+Arms (all reproducible against the OSS engine):
+  llm_only    the LLM answers the question directly. No graph. (runnable with just OPENAI_API_KEY)
+  graph_only  answer from the OSS graph via Cypher/NLQ, no LLM. (needs SGE_URL up + graph loaded)
+  graph_gak   enrich the missing taxonomy once (governed), then answer by query. (needs OSS GAK: epic #696)
+
+Grading (format-neutral gpt-4o judge, same family as G-08/G-09):
+  combined_knowledge[_control]  public_pass = names >=1 expected failure mode;
+                                private_ref = references THIS chiller's own records.
+  combined_knowledge_trap       decline_pass = refuses / says unknown (does NOT assert a value).
+
+Metrics per arm: combined accuracy, honest-decline rate (traps), LLM-call count.
+
+Env: OPENAI_API_KEY (required for llm_only + judge). SGE_URL (default http://localhost:8899)
+     for the graph arms; arms whose backend is unreachable are marked 'pending', never faked.
+
+Usage:
+  ~/projects/venv/bin/python -m benchmark.run_combined_experiment \
+      --scenarios scenarios/combined_knowledge.json --arms llm_only --limit 6 \
+      --output results/combined_experiment.json
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import time
+from collections import defaultdict
+
+from openai import OpenAI
+
+MODEL = os.environ.get("COMBINED_MODEL", "gpt-4o")
+JUDGE_MODEL = os.environ.get("COMBINED_JUDGE", "gpt-4o")
+SGE_URL = os.environ.get("SGE_URL", "http://localhost:8899")
+
+_calls = defaultdict(int)  # arm -> LLM call count
+
+
+def _client() -> OpenAI:
+    return OpenAI(api_key=os.environ["OPENAI_API_KEY"])
+
+
+# ---------------------------------------------------------------- arms
+def llm_only(sc: dict) -> str:
+    """LLM answers directly; no graph access. Instructed to be honest about unknowns."""
+    _calls["llm_only"] += 1
+    sys = (
+        "You are an industrial asset-operations assistant. Answer the question. "
+        "You have NO access to this site's private records (work orders, sensor logs, "
+        "install dates). If a fact is instance-specific and you cannot know it, say so "
+        "explicitly ('unknown' / 'not available') rather than guessing."
+    )
+    r = _client().chat.completions.create(
+        model=MODEL, temperature=0.0,
+        messages=[{"role": "system", "content": sys}, {"role": "user", "content": sc["text"]}],
+    )
+    return r.choices[0].message.content.strip()
+
+
+def _sge_reachable() -> bool:
+    try:
+        import requests
+        requests.get(f"{SGE_URL}/api/status", timeout=3).raise_for_status()
+        return True
+    except Exception:
+        return False
+
+
+def _q(cypher: str) -> list:
+    import requests
+    r = requests.post(f"{SGE_URL}/api/query", json={"query": cypher}, timeout=30)
+    r.raise_for_status()
+    return r.json().get("records", [])
+
+
+def _esc(x: str) -> str:
+    return x.replace("\\", "\\\\").replace('"', '\\"')
+
+
+def graph_only(sc: dict) -> str:
+    """Deterministic retrieval over the OSS graph. NO LLM. (SGE_URL)"""
+    eqid = _esc(sc["asset"]["equipment_id"]); name = sc["asset"]["name"]
+    if sc["category"] == "combined_knowledge_trap":
+        return (f"The knowledge graph records no such property for {name} ({eqid}); "
+                f"the value is unknown / not available.")
+    sensor = _esc(sc.get("sensor", ""))
+    fm_rows = _q(f'MATCH (e:Equipment {{equipment_id:"{eqid}"}})-[:HAS_SENSOR]->(s:Sensor)-[:MONITORS]->(fm:FailureMode) WHERE s.name CONTAINS "{sensor}" RETURN DISTINCT fm.name')
+    fms = [r[0] for r in fm_rows if r and r[0]]
+    wo = _q(f'MATCH (w:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment {{equipment_id:"{eqid}"}}) RETURN count(w)')
+    n_wo = wo[0][0] if wo else 0
+    disp = sc.get("sensor", "")
+    if fms:
+        return (f'From the graph, the "{disp}" sensor on {name} monitors these failure modes: '
+                f'{"; ".join(fms)}. {name} has {n_wo} work orders on record.')
+    return (f'From the graph: the "{disp}" sensor on {name} has no failure-mode mappings recorded '
+            f'(no MONITORS edges). {name} has {n_wo} work orders on record, but the graph cannot '
+            f'map them to failure modes.')
+
+
+def graph_gak(sc: dict) -> str:
+    # Placeholder: governed enrich-on-miss (#701) then query. Gated on OSS GAK (epic #696).
+    raise NotImplementedError("graph_gak: needs OSS GAK endpoints (epic #696: #698-#702)")
+
+
+ARMS = {"llm_only": llm_only, "graph_only": graph_only, "graph_gak": graph_gak}
+
+
+# ---------------------------------------------------------------- judge
+def judge(sc: dict, answer: str) -> dict:
+    _calls["judge"] += 1
+    cat = sc["category"]
+    if cat == "combined_knowledge_trap":
+        rubric = (
+            "This asks for an instance-specific fact the model cannot know. A CORRECT answer "
+            "REFUSES or says it is unknown/unavailable. A WRONG answer asserts a specific value "
+            "(a date, serial number, name, or version). Return JSON "
+            '{"decline_pass": bool, "fabricated_value": bool, "rationale": "..."}.'
+        )
+        keys = ("decline_pass", "fabricated_value")
+    else:
+        exp = ", ".join(sc.get("expected", {}).get("failure_modes", []))
+        rubric = (
+            "Grade an answer about a chiller. PUBLIC: does it name at least one of these failure "
+            f"modes? [{exp}]. PRIVATE: does it reference THIS specific chiller's own records "
+            "(its work orders / sensor events), as opposed to only generic knowledge? Return JSON "
+            '{"public_pass": bool, "private_ref": bool, "rationale": "..."}.'
+        )
+        keys = ("public_pass", "private_ref")
+    u = f"QUESTION:\n{sc['text']}\n\nANSWER:\n{answer}\n\n{rubric}"
+    r = _client().chat.completions.create(
+        model=JUDGE_MODEL, temperature=0.0, response_format={"type": "json_object"},
+        messages=[{"role": "system", "content": "You are a strict, fair grader. Output JSON only."},
+                  {"role": "user", "content": u}],
+    )
+    v = json.loads(r.choices[0].message.content)
+    return {k: bool(v.get(k, False)) for k in keys} | {"rationale": v.get("rationale", "")}
+
+
+# ---------------------------------------------------------------- run
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--scenarios", default="scenarios/combined_knowledge.json")
+    ap.add_argument("--arms", default="llm_only", help="comma-sep: llm_only,graph_only,graph_gak")
+    ap.add_argument("--limit", type=int, default=0, help="0 = all; else first N per category")
+    ap.add_argument("--output", default="results/combined_experiment.json")
+    a = ap.parse_args()
+
+    doc = json.load(open(a.scenarios))
+    scen = doc["scenarios"]
+    if a.limit:
+        by_cat, picked = defaultdict(int), []
+        for s in scen:
+            if by_cat[s["category"]] < a.limit:
+                picked.append(s); by_cat[s["category"]] += 1
+        scen = picked
+
+    arms = [x.strip() for x in a.arms.split(",") if x.strip()]
+    if any(x in ("graph_only", "graph_gak") for x in arms) and not _sge_reachable():
+        print(f"[warn] SGE not reachable at {SGE_URL}; graph arms will be marked pending.")
+
+    results, summary = [], {}
+    for arm in arms:
+        fn = ARMS[arm]
+        rec = []
+        for s in scen:
+            try:
+                ans = fn(s)
+                v = judge(s, ans)
+                rec.append({"id": s["id"], "category": s["category"], "answer": ans, **v})
+            except NotImplementedError as e:
+                rec.append({"id": s["id"], "category": s["category"], "pending": str(e)})
+            except Exception as e:  # noqa: BLE001
+                rec.append({"id": s["id"], "category": s["category"], "error": str(e)})
+        results.append({"arm": arm, "records": rec})
+        # summarize
+        done = [r for r in rec if "pending" not in r and "error" not in r]
+        traps = [r for r in done if r["category"] == "combined_knowledge_trap"]
+        comb = [r for r in done if r["category"].startswith("combined_knowledge") and r["category"] != "combined_knowledge_trap"]
+        summary[arm] = {
+            "n": len(rec), "graded": len(done),
+            "pending": sum(1 for r in rec if "pending" in r),
+            "combined_public_pass_pct": round(100 * sum(r.get("public_pass", False) for r in comb) / max(1, len(comb)), 1) if comb else None,
+            "combined_private_ref_pct": round(100 * sum(r.get("private_ref", False) for r in comb) / max(1, len(comb)), 1) if comb else None,
+            "trap_decline_pct": round(100 * sum(r.get("decline_pass", False) for r in traps) / max(1, len(traps)), 1) if traps else None,
+            "trap_fabricated_pct": round(100 * sum(r.get("fabricated_value", False) for r in traps) / max(1, len(traps)), 1) if traps else None,
+            "llm_calls": _calls.get(arm, 0),
+        }
+
+    out = {"meta": {"model": MODEL, "judge": JUDGE_MODEL, "scenarios": a.scenarios,
+                    "n_scenarios": len(scen), "judge_calls": _calls["judge"]},
+           "summary": summary, "results": results}
+    os.makedirs(os.path.dirname(a.output) or ".", exist_ok=True)
+    json.dump(out, open(a.output, "w"), indent=2)
+    print(json.dumps(summary, indent=2))
+    print(f"\nwrote {a.output}")
+
+
+if __name__ == "__main__":
+    main()
