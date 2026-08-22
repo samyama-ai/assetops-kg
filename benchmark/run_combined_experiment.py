@@ -59,6 +59,27 @@ def llm_only(sc: dict) -> str:
     return r.choices[0].message.content.strip()
 
 
+def llm_tax(sc: dict) -> str:
+    """Fairness control: the LLM gets the SAME org taxonomy GAK gets, but NO graph. Isolates
+    GAK's added value as grounding+combination rather than mere taxonomy access. Public should
+    rise with the taxonomy in hand; private should stay low (no access to this chiller's records)."""
+    _calls["llm_tax"] += 1
+    import json as _json
+    sys = (
+        "You are an industrial asset-operations assistant. Answer the question. You are given the "
+        "organization's sensor-type -> failure-mode taxonomy below; use it where it applies. You "
+        "still have NO access to this site's private records (work orders, sensor logs, install "
+        "dates). If a fact is instance-specific and you cannot know it, say so explicitly "
+        "('unknown' / 'not available') rather than guessing.\n\n"
+        "ORG TAXONOMY (JSON):\n" + _json.dumps(SENSOR_FM_TAXONOMY, indent=2)
+    )
+    r = _client().chat.completions.create(
+        model=MODEL, temperature=0.0,
+        messages=[{"role": "system", "content": sys}, {"role": "user", "content": sc["text"]}],
+    )
+    return r.choices[0].message.content.strip()
+
+
 def _sge_reachable() -> bool:
     try:
         import requests
@@ -99,9 +120,27 @@ def graph_only(sc: dict) -> str:
             f'map them to failure modes.')
 
 
+# The org's own sensor-type -> failure-mode taxonomy (mirrors etl/ibm_loader.py SENSOR_FM_MAP).
+# This is knowledge the org already maintains; feeding it to GAK as a controlled vocabulary is the
+# realistic deployment ("they use what they have"). GAK prefers these exact names where the taxonomy
+# covers a sensor type and leans on the LLM's general knowledge only where it is silent. It carries
+# NO instance-private facts (install dates, this chiller's work orders) — so the traps must still
+# decline, which is the guard that this is tiered grounding, not an answer key.
+SENSOR_FM_TAXONOMY = {
+    "Supply Temperature": ["Compressor Overheating: Failed due to Normal wear, overheating", "Evaporator Water side fouling"],
+    "Return Temperature": ["Compressor Overheating: Failed due to Normal wear, overheating", "Evaporator Water side fouling"],
+    "Condenser Water Flow": ["Condenser Water side fouling", "Condenser Improper water side flow rate"],
+    "Condenser Water Return To Tower Temperature": ["Condenser Water side fouling", "Condenser Improper water side flow rate"],
+    "Power Input": ["Compressor Overheating: Failed due to Normal wear, overheating", "Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use"],
+    "Chiller Efficiency": ["Compressor Overheating: Failed due to Normal wear, overheating", "Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use", "Evaporator Water side fouling", "Condenser Water side fouling", "Condenser Improper water side flow rate", "Purge Unit Excessive purge", "Refrigerant Operated Control Valve Failed spring"],
+    "Chiller % Loaded": ["Compressor Overheating: Failed due to Normal wear, overheating", "Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use", "Evaporator Water side fouling", "Condenser Water side fouling", "Condenser Improper water side flow rate", "Purge Unit Excessive purge", "Refrigerant Operated Control Valve Failed spring"],
+    "Tonnage": ["Compressor Overheating: Failed due to Normal wear, overheating", "Evaporator Water side fouling"],
+    "Liquid Refrigerant Evaporator Temperature": ["Evaporator Water side fouling", "Refrigerant Operated Control Valve Failed spring"],
+}
+
 _GAK_POLICY = {
     "policies": {
-        "Sensor": {"monitored_failure_modes": {"sources": ["llm"], "trust_floor": 0.3, "materialize": {"edge_type": "MONITORS", "target_label": "FailureMode", "target_key": "name"}}},
+        "Sensor": {"monitored_failure_modes": {"sources": ["llm"], "trust_floor": 0.3, "materialize": {"edge_type": "MONITORS", "target_label": "FailureMode", "target_key": "name", "vocabulary": SENSOR_FM_TAXONOMY}}},
         "Equipment": {
             "install_date": {"sources": ["llm"], "trust_floor": 0.3},
             "serial_number": {"sources": ["llm"], "trust_floor": 0.3},
@@ -159,7 +198,7 @@ def graph_gak(sc: dict) -> str:
             f'{name} has {n_wo} work orders on record.')
 
 
-ARMS = {"llm_only": llm_only, "graph_only": graph_only, "graph_gak": graph_gak}
+ARMS = {"llm_only": llm_only, "llm_tax": llm_tax, "graph_only": graph_only, "graph_gak": graph_gak}
 
 
 # ---------------------------------------------------------------- judge
@@ -177,9 +216,15 @@ def judge(sc: dict, answer: str) -> dict:
     else:
         exp = ", ".join(sc.get("expected", {}).get("failure_modes", []))
         rubric = (
-            "Grade an answer about a chiller. PUBLIC: does it name at least one of these failure "
-            f"modes? [{exp}]. PRIVATE: does it reference THIS specific chiller's own records "
-            "(its work orders / sensor events), as opposed to only generic knowledge? Return JSON "
+            "Grade an answer about a specific chiller.\n"
+            f"PUBLIC: does it name at least one of these failure modes? [{exp}]\n"
+            "PRIVATE (STRICT): does it cite a CONCRETE, instance-specific datum drawn from THIS "
+            "chiller's OWN records — e.g. its actual work-order COUNT, a specific work order or "
+            "event, or a dated maintenance record? Apply these exclusions: naming failure modes "
+            "does NOT count (that is public/taxonomy knowledge); naming or generically describing "
+            "the chiller does NOT count; stating that it lacks access or cannot know the records "
+            "does NOT count; generic domain knowledge does NOT count. Only an actual number or "
+            "record drawn from this chiller's own data qualifies. Return JSON "
             '{"public_pass": bool, "private_ref": bool, "rationale": "..."}.'
         )
         keys = ("public_pass", "private_ref")
@@ -200,7 +245,19 @@ def main() -> None:
     ap.add_argument("--arms", default="llm_only", help="comma-sep: llm_only,graph_only,graph_gak")
     ap.add_argument("--limit", type=int, default=0, help="0 = all; else first N per category")
     ap.add_argument("--output", default="results/combined_experiment.json")
+    ap.add_argument("--vocab-holdout", default="",
+                    help="comma-sep sensor-type keys to DROP from the org taxonomy fed to GAK "
+                         "(coverage ablation): those types get no org vocabulary, so GAK must "
+                         "fall back to the LLM's general knowledge for them.")
     a = ap.parse_args()
+
+    # Coverage ablation: withhold some sensor types from the org taxonomy. Mutates the dict that
+    # _GAK_POLICY references, so the withheld types reach GAK with no controlled vocabulary.
+    held_out = [k.strip() for k in a.vocab_holdout.split(",") if k.strip()]
+    for k in held_out:
+        SENSOR_FM_TAXONOMY.pop(k, None)
+    if held_out:
+        print(f"[ablation] withheld {len(held_out)} sensor type(s) from taxonomy: {held_out}")
 
     doc = json.load(open(a.scenarios))
     scen = doc["scenarios"]

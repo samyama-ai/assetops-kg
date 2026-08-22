@@ -60,3 +60,63 @@ general knowledge faithfully and materializes it as governed structure; matching
 vocabulary needs the org's own data or a mapping, not the LLM alone. (The private-ref dip to ~60% is
 judge sensitivity — the answers do state the work-order count, but the longer FM list makes the judge
 under-credit a bare count.) Honest-decline stayed 100% / 0% fabrication.
+
+## Resolution — feed GAK the org's taxonomy (controlled vocabulary)
+
+The #702 addendum ended on: *matching a bespoke org vocabulary needs the org's own data or a
+mapping, not the LLM alone.* That is the realistic deployment — **the org already maintains its
+`SENSOR_FM_MAP`; a deployed system uses what it has.** So we feed that taxonomy to GAK as a
+**controlled vocabulary** (samyama-graph **#707**, `Materialize.vocabulary` + a tiered fill prompt:
+prefer the org's exact names where the taxonomy covers a sensor type, fall back to the LLM's general
+knowledge where it is silent, honest-decline for instance-private facts). Full 12,647-node graph,
+28 pre-existing `MONITORS` edges (Chiller 6 only); the other 10 chillers are genuine gaps GAK must fill.
+
+### Grading fix (strict private rubric)
+The earlier `private_ref` grader was too soft: a taxonomy-only LLM (`llm_tax`, no graph) scored 41.4%
+private **while explicitly disclaiming access to the chiller's records**. Tightened rubric:
+`private_ref` = TRUE only if the answer cites a **concrete instance-specific datum from this chiller's
+own records** (its actual work-order count, a specific work order/event, a dated record); naming
+failure modes, describing the chiller generically, or saying it lacks access do **not** count. All
+four arms re-graded on the *same saved answers* with this rubric.
+
+### Results (4 arms, 115 scenarios, gpt-4o judge, strict rubric)
+
+| arm | public | private | trap-decline | trap-fabricated | LLM calls |
+|-----|:------:|:-------:|:------------:|:---------------:|:---------:|
+| `llm_only` (no graph, no taxonomy) | 100.0% | **0.0%** | 100% | 0% | 115 |
+| `llm_tax` (taxonomy, **no graph**) | 100.0% | **0.0%** | 100% | 0% | 115 |
+| `graph_only` (Cypher, no LLM) | 11.1% | 100.0% | 100% | 0% | **0** |
+| **`graph_gak` + org vocabulary** | **100.0%** | **100.0%** | 100% | 0% | 163 |
+
+The isolation is now clean: **taxonomy buys public; only the graph buys private; GAK is the only arm
+with both.** `llm_tax` proves taxonomy access alone does not ground (public 100, private 0);
+`graph_only` proves the graph alone lacks the vocabulary (public 11, private 100). Governed GAK,
+given the org's taxonomy, materializes the org's exact failure-mode strings **and** pairs them with the
+chiller's real work-order counts — 100 / 100 — while still declining every instance-private trap.
+
+### Coverage ablation — public tracks taxonomy coverage (not circular)
+"Public = 100" is a property of the org taxonomy fully covering this benchmark's sensor types, not an
+answer key. Withholding **4 of the 9 sensor types** from the vocabulary (`--vocab-holdout`) and
+splitting `graph_gak`'s combined results:
+
+| sensor group | n | public | private |
+|--------------|:-:|:------:|:-------:|
+| **covered** (org vocab present) | 55 | **100.0%** | 100.0% |
+| **held-out** (LLM fallback) | 44 | **54.5%** | 100.0% |
+
+Public degrades gracefully to the LLM-fallback level (100 → 54.5) exactly where the org taxonomy is
+withheld — public is a **function of coverage**. Where the taxonomy is silent GAK falls back to
+general knowledge, **never fabrication**: traps still decline 100% / fabricate 0%, and private
+grounding is unaffected (100%). (Held-out public is 54.5, not a clean floor: LLM-fallback still names
+*some* correct generic failure modes and the public grader is recall-lenient — but the direction is
+unambiguous.)
+
+### The thesis, stated for the paper
+GAK is **tiered grounding under governance**: (1) the org's private data from the graph, (2) the org's
+taxonomy as controlled vocabulary — *what they have*, (3) the LLM for what they don't have, (4)
+honest-decline for instance-private unknowns. Given the org's own taxonomy, GAK is the only arm that
+spans public and private knowledge without fabricating. Frame public as *"given the org's taxonomy,
+GAK reaches both axes,"* not *"GAK gets 100%."*
+
+**Caveat for reuse:** single gpt-4o judge; the cross-model confound (samyama-research #179) still
+applies — re-run all arms under one model before the numbers go in the talk.
