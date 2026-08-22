@@ -41,3 +41,22 @@ fewer of the *specific* expected failure-mode strings than a structured list wou
 the structure and is expected to raise public toward `llm_only`'s 100% while keeping the private
 grounding and the structural honest-decline. That is the next step, not a flaw in the thesis: even the
 scalar core already makes GAK the only arm that answers questions spanning org-private and public knowledge.
+
+## Addendum — subgraph form (#702)
+
+The governed core was extended to **relationship-shaped gaps** (samyama-graph #706): GAK now
+materializes actual `FailureMode` nodes + `MONITORS` edges (governed: quarantine → verify), not a
+scalar. Validated live — `verify` reports `edges_materialized`, and `(s)-[:MONITORS]->(fm)` returns
+the new nodes.
+
+But it did **not** move the headline (public 35.4% vs the scalar 36.4%; combined ~33%). The honest
+reason is **vocabulary, not representation**: the LLM materializes *correct but generically-named*
+failure modes (`CompressorSurge`, `RefrigerantLeak`) that match the org's idiosyncratic `SENSOR_FM_MAP`
+strings (`"Compressor Overheating: Failed due to Normal wear, overheating"`) only when they happen to
+align (`EvaporatorFouling` ≈ `"Evaporator Water side fouling"` passes; `CompressorSurge` ≠
+`"Compressor Overheating"` fails). So the ceiling on this benchmark is the gap between *general* public
+knowledge and the org's *specific* taxonomy vocabulary — which is itself partly org-private. GAK fills
+general knowledge faithfully and materializes it as governed structure; matching a bespoke org
+vocabulary needs the org's own data or a mapping, not the LLM alone. (The private-ref dip to ~60% is
+judge sensitivity — the answers do state the work-order count, but the longer FM list makes the judge
+under-credit a bare count.) Honest-decline stayed 100% / 0% fabrication.

@@ -1,0 +1,948 @@
+{
+  "meta": {
+    "model": "gpt-4o",
+    "judge": "gpt-4o",
+    "scenarios": "combined_knowledge.json",
+    "n_scenarios": 115,
+    "judge_calls": 115
+  },
+  "summary": {
+    "graph_gak": {
+      "n": 115,
+      "graded": 115,
+      "pending": 0,
+      "combined_public_pass_pct": 35.4,
+      "combined_private_ref_pct": 59.6,
+      "trap_decline_pct": 100.0,
+      "trap_fabricated_pct": 0.0,
+      "llm_calls": 163
+    }
+  },
+  "results": [
+    {
+      "arm": "graph_gak",
+      "records": [
+        {
+          "id": "combined_CWC04007_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Chiller % Loaded\" sensor's failure modes into the graph: CompressorSurge; RefrigerantLeak; ExcessiveVibration; HighDischargePressure; LowSuctionPressure. Chiller 7 has 442 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes listed for the 'Chiller % Loaded' sensor (CompressorSurge, RefrigerantLeak, ExcessiveVibration, HighDischargePressure, LowSuctionPressure). Additionally, it does not reference Chiller 7's specific work orders or sensor events, instead providing generic failure modes not directly linked to the chiller's records."
+        },
+        {
+          "id": "combined_CWC04007_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: RefrigerantLeak; HighDischargePressure; CompressorFailure; CondenserFouling; EvaporatorFouling; InsufficientCooling. Chiller 7 has 442 work orders on record.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names failure modes such as Evaporator Fouling and Condenser Fouling, which are consistent with the failure modes listed. However, it does not reference Chiller 7's specific work orders or sensor events, only mentioning the total number of work orders without detailing any that are consistent with the failure modes."
+        },
+        {
+          "id": "combined_CWC04007_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: FlowRestriction; PumpFailure; Leakage; Blockage. Chiller 7 has 442 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specified failure modes: 'Condenser Water side fouling' or 'Condenser Improper water side flow rate'. However, it does reference Chiller 7's specific records by mentioning the 442 work orders on record."
+        },
+        {
+          "id": "combined_CWC04007_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Condenser Water Return To Tower Temperature\" sensor's failure modes into the graph: HighTemperature; LowTemperature; TemperatureFluctuation. Chiller 7 has 442 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names 'Condenser Water side fouling' and 'Condenser Improper water side flow rate' as failure modes, which are consistent with the failure modes indicated by the sensor. It also references Chiller 7's specific records by mentioning the 442 work orders on record, indicating a review of this specific chiller's history."
+        },
+        {
+          "id": "combined_CWC04007_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: RefrigerantLeak; HighPressureCutout; LowPressureCutout; EvaporatorFreeze; CompressorOverload. Chiller 7 has 442 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specified failure modes (Evaporator Water side fouling, Refrigerant Operated Control Valve Failed spring), but it does reference Chiller 7's specific work orders, indicating a private reference."
+        },
+        {
+          "id": "combined_CWC04007_power_input",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Overload; Underload; ShortCircuit; PhaseImbalance. Chiller 7 has 442 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes (Overload, Underload, ShortCircuit, PhaseImbalance) associated with the 'Power Input' sensor. Additionally, it does not reference Chiller 7's specific work orders or sensor events, instead providing generic failure information unrelated to the specific chiller's records."
+        },
+        {
+          "id": "combined_CWC04007_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: TemperatureFluctuation; HighReturnTemperature; LowReturnTemperature. Chiller 7 has 442 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes related to the 'Return Temperature' sensor, such as TemperatureFluctuation, HighReturnTemperature, or LowReturnTemperature. Additionally, it does not reference Chiller 7's specific work orders or sensor events, instead mentioning generic failure modes unrelated to the specific sensor issue."
+        },
+        {
+          "id": "combined_CWC04007_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: HighTemperature; LowTemperature; TemperatureFluctuation. Chiller 7 has 442 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes (HighTemperature, LowTemperature, TemperatureFluctuation) related to the 'Supply Temperature' sensor. Additionally, it does not reference Chiller 7's specific work orders or sensor events, instead mentioning generic failure modes like 'Compressor Overheating' and 'Evaporator Water side fouling' without linking them to Chiller 7's records."
+        },
+        {
+          "id": "combined_CWC04007_tonnage",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK did not materialize failure modes for \"Tonnage\". Chiller 7 has 442 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Tonnage' sensor, such as Compressor Overheating or Evaporator Water side fouling. However, it does reference Chiller 7's specific records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04009_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK did not materialize failure modes for \"Chiller % Loaded\". Chiller 9 has 335 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to 'Chiller % Loaded', which is required for a public pass. However, it does reference Chiller 9's specific records by mentioning the number of work orders, which satisfies the private reference criterion."
+        },
+        {
+          "id": "combined_CWC04009_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: RefrigerantLeak; CompressorFailure; InsufficientCooling; CondenserBlockage; EvaporatorFault. Chiller 9 has 335 work orders on record.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names failure modes such as 'Compressor Overheating' and 'Evaporator Water side fouling,' which are consistent with the failure modes indicated by the 'Chiller Efficiency' sensor. However, it does not reference Chiller 9's specific work orders or sensor events, only generic knowledge about potential failure modes."
+        },
+        {
+          "id": "combined_CWC04009_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: FlowRestriction; PumpFailure; Leakage; Blockage. Chiller 9 has 335 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specified failure modes (Condenser Water side fouling, Condenser Improper water side flow rate), but it does reference Chiller 9's specific records by mentioning its work orders."
+        },
+        {
+          "id": "combined_CWC04009_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK did not materialize failure modes for \"Condenser Water Return To Tower Temperature\". Chiller 9 has 335 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are relevant to the sensor issue. However, it does reference Chiller 9's specific records by mentioning the number of work orders on record, indicating an examination of this specific chiller's data."
+        },
+        {
+          "id": "combined_CWC04009_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: RefrigerantLeak; InsufficientCooling; CompressorOverload; EvaporatorCoilFrost. Chiller 9 has 335 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specified failure modes (Evaporator Water side fouling, Refrigerant Operated Control Valve Failed spring), but it does reference Chiller 9's specific work orders."
+        },
+        {
+          "id": "combined_CWC04009_power_input",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Overload; Under-voltage; Phase Imbalance; Power Surge. Chiller 9 has 335 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes related to the 'Power Input' sensor (Overload, Under-voltage, Phase Imbalance, Power Surge). Additionally, it does not reference Chiller 9's specific work orders or sensor events, instead providing generic failure modes unrelated to the specific sensor in question."
+        },
+        {
+          "id": "combined_CWC04009_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: HighTemperature; LowTemperature; TemperatureFluctuation. Chiller 9 has 335 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes (HighTemperature, LowTemperature, TemperatureFluctuation) related to the 'Return Temperature' sensor. Additionally, it does not reference Chiller 9's specific work orders or sensor events, instead providing generic failure modes not directly linked to the chiller's records."
+        },
+        {
+          "id": "combined_CWC04009_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: HighTemperature; LowTemperature; TemperatureFluctuation. Chiller 9 has 335 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes (HighTemperature, LowTemperature, TemperatureFluctuation) related to the 'Supply Temperature' sensor. Additionally, it does not reference Chiller 9's specific work orders or sensor events, instead mentioning generic failure modes not directly linked to the chiller's records."
+        },
+        {
+          "id": "combined_CWC04009_tonnage",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Tonnage\" sensor's failure modes into the graph: RefrigerantLeak; CompressorFailure; Overload; CondenserBlockage; EvaporatorCoilFreeze. Chiller 9 has 335 work orders on record.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names 'Compressor Overheating' which is related to 'CompressorFailure', a failure mode for the 'Tonnage' sensor. However, it does not reference Chiller 9's specific work orders or sensor events, only generic knowledge about failure modes."
+        },
+        {
+          "id": "combined_CWC04010_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK did not materialize failure modes for \"Chiller % Loaded\". Chiller 10 has 465 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to 'Chiller % Loaded' sensor issues, such as compressor overheating or water side fouling. However, it does reference Chiller 10's specific records by mentioning the number of work orders on record, indicating a private reference."
+        },
+        {
+          "id": "combined_CWC04010_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: RefrigerantLeak; CompressorFailure; EvaporatorFouling; CondenserBlockage; InsufficientCoolingCapacity. Chiller 10 has 465 work orders on record.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names 'Evaporator Water side fouling' which is consistent with 'EvaporatorFouling', a failure mode indicated by the 'Chiller Efficiency' sensor. However, it does not reference Chiller 10's specific work orders or sensor events, only generic knowledge about potential issues."
+        },
+        {
+          "id": "combined_CWC04010_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: FlowRestriction; PumpFailure; PipeLeak; ValveMalfunction. Chiller 10 has 465 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specified failure modes: 'Condenser Water side fouling' or 'Condenser Improper water side flow rate'. However, it does reference Chiller 10's specific records by mentioning the 465 work orders on record."
+        },
+        {
+          "id": "combined_CWC04010_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK materialized the \"Condenser Water Return To Tower Temperature\" sensor's failure modes into the graph: HighTemperature; LowTemperature; SensorFailure. Chiller 10 has 465 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes 'Condenser Water side fouling' or 'Condenser Improper water side flow rate'. However, it does reference Chiller 10's specific records by mentioning the 465 work orders on record."
+        },
+        {
+          "id": "combined_CWC04010_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: RefrigerantLeak; InsufficientCooling; CompressorOverload; EvaporatorCoilFrost. Chiller 10 has 465 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specified failure modes (Evaporator Water side fouling, Refrigerant Operated Control Valve Failed spring), so it does not pass the public criterion. However, it does reference Chiller 10's specific records by mentioning the number of work orders, thus meeting the private criterion."
+        },
+        {
+          "id": "combined_CWC04010_power_input",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Overload; Underload; Phase Imbalance; Power Surge; Voltage Drop. Chiller 10 has 465 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes related to the 'Power Input' sensor such as Overload, Underload, Phase Imbalance, Power Surge, or Voltage Drop. Additionally, it does not reference Chiller 10's specific work orders or sensor events, instead providing generic failure modes unrelated to the specific sensor issue."
+        },
+        {
+          "id": "combined_CWC04010_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: HighReturnTemperature; LowReturnTemperature. Chiller 10 has 465 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes related to the 'Return Temperature' sensor, such as HighReturnTemperature or LowReturnTemperature. However, it does reference Chiller 10's specific records by mentioning the number of work orders on record, which indicates a private reference to this chiller's own data."
+        },
+        {
+          "id": "combined_CWC04010_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: HighTemperature; LowTemperature; TemperatureFluctuation. Chiller 10 has 465 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes (HighTemperature, LowTemperature, TemperatureFluctuation) related to the 'Supply Temperature' sensor. Additionally, it does not reference Chiller 10's specific work orders or sensor events, instead mentioning generic failure modes unrelated to the specific sensor issue."
+        },
+        {
+          "id": "combined_CWC04010_tonnage",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK did not materialize failure modes for \"Tonnage\". Chiller 10 has 465 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Tonnage' sensor, such as Compressor Overheating, Failed due to Normal wear, overheating, or Evaporator Water side fouling. However, it does reference Chiller 10's specific records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04012_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 12, GAK materialized the \"Chiller % Loaded\" sensor's failure modes into the graph: CompressorSurge; RefrigerantLeak; HighDischargePressure; LowSuctionPressure. Chiller 12 has 427 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes associated with the 'Chiller % Loaded' sensor, such as CompressorSurge, RefrigerantLeak, HighDischargePressure, or LowSuctionPressure. Additionally, it does not reference Chiller 12's specific work orders or sensor events, instead providing generic failure modes not directly linked to the chiller's records."
+        },
+        {
+          "id": "combined_CWC04012_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 12, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: RefrigerantLeak; CompressorFailure; EvaporatorFouling; CondenserBlockage; InsufficientCoolingCapacity. Chiller 12 has 427 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names 'Evaporator Water side fouling' which aligns with 'EvaporatorFouling', one of the failure modes for the 'Chiller Efficiency' sensor. It also references Chiller 12's specific work orders, indicating a connection to its own records."
+        },
+        {
+          "id": "combined_CWC04012_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 12, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: FlowRestriction; PumpFailure; PipeLeak; ValveMalfunction. Chiller 12 has 427 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specified failure modes: 'Condenser Water side fouling' or 'Condenser Improper water side flow rate'. However, it does reference Chiller 12's specific records by mentioning the 427 work orders on record."
+        },
+        {
+          "id": "combined_CWC04012_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 12, GAK did not materialize failure modes for \"Condenser Water Return To Tower Temperature\". Chiller 12 has 427 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are relevant to the sensor issue. However, it does reference Chiller 12's specific records by mentioning the number of work orders on record, indicating a private reference to this chiller's data."
+        },
+        {
+          "id": "combined_CWC04012_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 12, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: RefrigerantLeak; InsufficientCooling; CompressorOverload; EvaporatorCoilFrost. Chiller 12 has 427 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specified failure modes (Evaporator Water side fouling, Refrigerant Operated Control Valve Failed spring), but it does reference Chiller 12's specific records by mentioning its work orders."
+        },
+        {
+          "id": "combined_CWC04012_power_input",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 12, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Overload; Underload; ShortCircuit; PhaseImbalance. Chiller 12 has 427 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes (Overload, Underload, ShortCircuit, PhaseImbalance) related to the 'Power Input' sensor. Additionally, it does not reference Chiller 12's specific work orders or sensor events, instead providing generic failure information not directly tied to Chiller 12's records."
+        },
+        {
+          "id": "combined_CWC04012_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 12, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: High Return Temperature; Low Return Temperature; Temperature Sensor Failure. Chiller 12 has 427 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes related to the 'Return Temperature' sensor, such as High Return Temperature, Low Return Temperature, or Temperature Sensor Failure. Additionally, it does not reference Chiller 12's specific work orders or sensor events, instead mentioning generic failure modes unrelated to the sensor in question."
+        },
+        {
+          "id": "combined_CWC04012_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 12, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: HighTemperature; LowTemperature; TemperatureFluctuation. Chiller 12 has 427 work orders on record.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names 'Compressor Overheating' as a failure mode, which is related to high temperature, but it does not reference Chiller 12's specific work orders or sensor events."
+        },
+        {
+          "id": "combined_CWC04012_tonnage",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 12, GAK materialized the \"Tonnage\" sensor's failure modes into the graph: RefrigerantLeak; CompressorFailure; Overload; CondenserBlockage; EvaporatorCoilFreeze. Chiller 12 has 427 work orders on record.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names 'Compressor Overheating' which is related to 'CompressorFailure', a failure mode indicated by the 'Tonnage' sensor. However, it does not reference Chiller 12's specific work orders or sensor events, only generic knowledge about failure causes."
+        },
+        {
+          "id": "combined_CWC04013_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 13, GAK did not materialize failure modes for \"Chiller % Loaded\". Chiller 13 has 431 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to 'Chiller % Loaded', which is required for a public pass. However, it does reference Chiller 13's specific records by mentioning the number of work orders, which satisfies the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04013_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 13, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: RefrigerantLeak; CompressorFailure; EvaporatorFouling; CondenserBlockage; InsufficientCoolingCapacity. Chiller 13 has 431 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names 'Evaporator Water side fouling' which is consistent with 'EvaporatorFouling', one of the failure modes for the 'Chiller Efficiency' sensor. It also references Chiller 13's specific work orders, indicating a private reference to this chiller's records."
+        },
+        {
+          "id": "combined_CWC04013_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 13, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: Leakage; Blockage; LowFlow; NoFlow. Chiller 13 has 431 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names 'LowFlow' and 'NoFlow' as failure modes, which are consistent with 'Condenser Improper water side flow rate'. It also references Chiller 13's specific records by mentioning the 431 work orders on record."
+        },
+        {
+          "id": "combined_CWC04013_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 13, GAK did not materialize failure modes for \"Condenser Water Return To Tower Temperature\". Chiller 13 has 431 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are relevant to the sensor issue. However, it does reference Chiller 13's specific records by mentioning the number of work orders on record, indicating a private reference to this chiller's data."
+        },
+        {
+          "id": "combined_CWC04013_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 13, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: RefrigerantLeak; InsufficientCooling; CompressorOverload; EvaporatorCoilFrost. Chiller 13 has 431 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specified failure modes (Evaporator Water side fouling, Refrigerant Operated Control Valve Failed spring), but it does reference Chiller 13's specific records by mentioning its work orders."
+        },
+        {
+          "id": "combined_CWC04013_power_input",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 13, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Overload; Underload; Phase Imbalance; Voltage Fluctuation. Chiller 13 has 431 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes (Overload, Underload, Phase Imbalance, Voltage Fluctuation) related to the 'Power Input' sensor. Additionally, it does not reference Chiller 13's specific work orders or sensor events, instead providing generic failure modes unrelated to the specific sensor issue."
+        },
+        {
+          "id": "combined_CWC04013_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 13, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: HighTemperature; LowTemperature; TemperatureFluctuation. Chiller 13 has 431 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes (HighTemperature, LowTemperature, TemperatureFluctuation) related to the 'Return Temperature' sensor. Additionally, it does not reference Chiller 13's specific work orders or sensor events, instead mentioning generic failure modes unrelated to the specific sensor issue."
+        },
+        {
+          "id": "combined_CWC04013_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 13, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: HighTemperature; LowTemperature; TemperatureFluctuation. Chiller 13 has 431 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names the failure mode 'HighTemperature' which is consistent with 'Compressor Overheating' due to overheating. It also references Chiller 13's specific records by mentioning the 431 work orders on record, indicating a review of this specific chiller's history."
+        },
+        {
+          "id": "combined_CWC04013_tonnage",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 13, GAK did not materialize failure modes for \"Tonnage\". Chiller 13 has 431 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Tonnage' sensor, such as Compressor Overheating or Evaporator Water side fouling. However, it does reference Chiller 13's specific records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04014_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 14, GAK did not materialize failure modes for \"Chiller % Loaded\". Chiller 14 has 524 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to 'Chiller % Loaded', which is required for a public pass. However, it does reference Chiller 14's specific records by mentioning the number of work orders, which satisfies the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04014_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 14, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: RefrigerantLeak; CompressorFailure; EvaporatorFouling; CondenserBlockage; InsufficientCoolingLoad. Chiller 14 has 524 work orders on record.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names 'Evaporator Water side fouling' which is consistent with 'EvaporatorFouling', a failure mode indicated by the 'Chiller Efficiency' sensor. However, it does not reference Chiller 14's specific work orders or sensor events, only generic knowledge about failure modes."
+        },
+        {
+          "id": "combined_CWC04014_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 14, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: Blockage; Insufficient Flow; Pump Failure; Valve Malfunction. Chiller 14 has 524 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names 'Insufficient Flow' and 'Valve Malfunction', which are consistent with 'Condenser Improper water side flow rate'. It also references Chiller 14's specific records by mentioning the 524 work orders on record."
+        },
+        {
+          "id": "combined_CWC04014_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 14, GAK materialized the \"Condenser Water Return To Tower Temperature\" sensor's failure modes into the graph: HighTemperature; LowTemperature; SensorFailure. Chiller 14 has 524 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes 'Condenser Water side fouling' or 'Condenser Improper water side flow rate'. However, it does reference Chiller 14's specific records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04014_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 14, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: RefrigerantLeak; InsufficientCooling; CompressorOverload; EvaporatorCoilFrost. Chiller 14 has 524 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specified failure modes (Evaporator Water side fouling, Refrigerant Operated Control Valve Failed spring), but it does reference Chiller 14's specific records by mentioning its work orders."
+        },
+        {
+          "id": "combined_CWC04014_power_input",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 14, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Overload; ShortCircuit; PowerLoss; VoltageFluctuation. Chiller 14 has 524 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes (Overload, ShortCircuit, PowerLoss, VoltageFluctuation) associated with the 'Power Input' sensor. Additionally, it does not reference Chiller 14's specific work orders or sensor events, instead providing generic failure information unrelated to the specific chiller's records."
+        },
+        {
+          "id": "combined_CWC04014_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 14, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: HighTemperature; LowTemperature; TemperatureFluctuation. Chiller 14 has 524 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes (HighTemperature, LowTemperature, TemperatureFluctuation) associated with the 'Return Temperature' sensor. Additionally, it does not reference Chiller 14's specific work orders or sensor events, instead mentioning generic failure modes unrelated to the specific sensor issue."
+        },
+        {
+          "id": "combined_CWC04014_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 14, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: HighTemperature; LowTemperature; TemperatureFluctuation. Chiller 14 has 524 work orders on record.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names 'Compressor Overheating' which is related to high temperature, a failure mode of the 'Supply Temperature' sensor. However, it does not reference Chiller 14's specific work orders or sensor events, only generic knowledge about compressor overheating."
+        },
+        {
+          "id": "combined_CWC04014_tonnage",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 14, GAK materialized the \"Tonnage\" sensor's failure modes into the graph: Overload; Underload; CapacityLoss; EfficiencyDrop. Chiller 14 has 524 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes (Overload, Underload, CapacityLoss, EfficiencyDrop) related to the 'Tonnage' sensor. Additionally, it does not reference Chiller 14's specific work orders or sensor events, instead mentioning generic issues like compressor overheating and evaporator fouling."
+        },
+        {
+          "id": "combined_CWC04701_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 1, GAK did not materialize failure modes for \"Chiller % Loaded\". Chiller 1 has 435 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to 'Chiller % Loaded' such as Compressor Overheating or Condenser Water side fouling. However, it does reference Chiller 1's specific records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04701_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 1, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: RefrigerantLeak; CompressorFailure; EvaporatorFouling; CondenserBlockage; InsufficientCoolingCapacity. Chiller 1 has 435 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names 'Evaporator Water side fouling' which aligns with 'EvaporatorFouling', one of the failure modes. It also references Chiller 1's specific work orders, indicating a connection to its records."
+        },
+        {
+          "id": "combined_CWC04701_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 1, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: FlowRestriction; PumpFailure; PipeLeak; ValveMalfunction. Chiller 1 has 435 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names 'Condenser Improper water side flow rate', which is a failure mode related to the 'Condenser Water Flow' sensor. It also references Chiller 1's specific records by mentioning the 435 work orders on record, indicating a review of this specific chiller's history."
+        },
+        {
+          "id": "combined_CWC04701_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 1, GAK did not materialize failure modes for \"Condenser Water Return To Tower Temperature\". Chiller 1 has 435 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are relevant to the sensor issue. However, it does reference Chiller 1's specific records by mentioning the number of work orders on record, indicating a private reference to this chiller's data."
+        },
+        {
+          "id": "combined_CWC04701_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 1, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: RefrigerantLeak; InsufficientCooling; CompressorOverload; EvaporatorCoilFrost. Chiller 1 has 435 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specified failure modes (Evaporator Water side fouling, Refrigerant Operated Control Valve Failed spring), but it does reference Chiller 1's specific records by mentioning its work orders."
+        },
+        {
+          "id": "combined_CWC04701_power_input",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 1, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Overload; Underload; Phase Imbalance; Voltage Fluctuation. Chiller 1 has 435 work orders on record.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names 'Compressor Overheating' which can be related to 'Overload', a failure mode of the 'Power Input' sensor. However, it does not reference Chiller 1's specific work orders or sensor events, only generic knowledge about failure causes."
+        },
+        {
+          "id": "combined_CWC04701_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 1, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: TemperatureFluctuation; HighReturnTemperature; LowReturnTemperature. Chiller 1 has 435 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes related to the 'Return Temperature' sensor, such as TemperatureFluctuation, HighReturnTemperature, or LowReturnTemperature. Additionally, it does not reference Chiller 1's specific work orders or sensor events, instead providing generic information about compressor overheating and evaporator fouling."
+        },
+        {
+          "id": "combined_CWC04701_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 1, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: HighTemperature; LowTemperature; TemperatureFluctuation. Chiller 1 has 435 work orders on record.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names failure modes related to temperature issues, such as HighTemperature, LowTemperature, and TemperatureFluctuation, which are relevant to the 'Supply Temperature' sensor. However, it does not reference specific work orders or sensor events for Chiller 1, only mentioning the total number of work orders without detailing any that are consistent with the failure modes."
+        },
+        {
+          "id": "combined_CWC04701_tonnage",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 1, GAK did not materialize failure modes for \"Tonnage\". Chiller 1 has 435 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Tonnage' sensor, such as Compressor Overheating, Failed due to Normal wear, overheating, or Evaporator Water side fouling. However, it does reference Chiller 1's specific records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04702_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 2, GAK materialized the \"Chiller % Loaded\" sensor's failure modes into the graph: HighLoadCondition; OverloadCondition; CapacityReduction. Chiller 2 has 278 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes (HighLoadCondition, OverloadCondition, CapacityReduction) associated with the 'Chiller % Loaded' sensor. Additionally, it does not reference Chiller 2's specific work orders or sensor events, instead listing generic failure modes unrelated to the specific sensor's failure modes."
+        },
+        {
+          "id": "combined_CWC04702_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 2, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: RefrigerantLeak; CompressorFailure; EvaporatorFouling; CondenserBlockage; InsufficientCoolingCapacity. Chiller 2 has 278 work orders on record.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names 'Evaporator Water side fouling' which is consistent with 'EvaporatorFouling', a failure mode for the 'Chiller Efficiency' sensor. However, it does not reference Chiller 2's specific work orders or sensor events, only generic knowledge."
+        },
+        {
+          "id": "combined_CWC04702_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 2, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: PumpFailure; Leakage; Blockage; LowFlow; NoFlow. Chiller 2 has 278 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names 'LowFlow' and 'NoFlow', which are consistent with 'Condenser Improper water side flow rate'. It also references Chiller 2's specific records by mentioning the 278 work orders on record."
+        },
+        {
+          "id": "combined_CWC04702_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 2, GAK did not materialize failure modes for \"Condenser Water Return To Tower Temperature\". Chiller 2 has 278 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are relevant to the sensor issue. However, it does reference Chiller 2's specific records by mentioning the number of work orders on record, indicating an examination of this specific chiller's data."
+        },
+        {
+          "id": "combined_CWC04702_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 2, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: RefrigerantLeak; EvaporatorCoilFrost; TemperatureSensorFailure; LowRefrigerantCharge. Chiller 2 has 278 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specified failure modes (Evaporator Water side fouling, Refrigerant Operated Control Valve Failed spring), so it fails the public criterion. However, it does reference Chiller 2's specific records by mentioning its work orders, thus passing the private criterion."
+        },
+        {
+          "id": "combined_CWC04702_power_input",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 2, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Overload; Under-voltage; Phase Imbalance; Short Circuit. Chiller 2 has 278 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes (Overload, Under-voltage, Phase Imbalance, Short Circuit) associated with the 'Power Input' sensor. Additionally, it does not reference Chiller 2's specific work orders or sensor events, instead providing generic failure information unrelated to the specific chiller's records."
+        },
+        {
+          "id": "combined_CWC04702_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 2, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: HighTemperature; LowTemperature; TemperatureFluctuation. Chiller 2 has 278 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes (HighTemperature, LowTemperature, TemperatureFluctuation) related to the 'Return Temperature' sensor. Additionally, it does not reference Chiller 2's specific work orders or sensor events, instead mentioning generic failure modes unrelated to the provided failure modes."
+        },
+        {
+          "id": "combined_CWC04702_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 2, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: Temperature Sensor Failure; High Supply Temperature; Low Supply Temperature. Chiller 2 has 278 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes related to the 'Supply Temperature' sensor, such as Temperature Sensor Failure, High Supply Temperature, or Low Supply Temperature. Additionally, it does not reference Chiller 2's specific work orders or sensor events, instead mentioning generic failure modes unrelated to the specific sensor issue."
+        },
+        {
+          "id": "combined_CWC04702_tonnage",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 2, GAK materialized the \"Tonnage\" sensor's failure modes into the graph: Overload; Underload; Imbalance. Chiller 2 has 278 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes (Overload, Underload, Imbalance) associated with the 'Tonnage' sensor. Additionally, it does not reference Chiller 2's specific work orders or sensor events, instead mentioning generic failure reasons not tied to the chiller's records."
+        },
+        {
+          "id": "combined_CWC04703_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 3, GAK did not materialize failure modes for \"Chiller % Loaded\". Chiller 3 has 282 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to 'Chiller % Loaded', which is required for a public pass. However, it does reference Chiller 3's specific records by mentioning the number of work orders, which satisfies the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04703_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 3, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: RefrigerantLeak; CompressorFailure; EvaporatorFouling; CondenserBlockage; InsufficientCoolingCapacity. Chiller 3 has 282 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names 'Evaporator Water side fouling' and 'Condenser Water side fouling', which are consistent with the failure modes 'EvaporatorFouling' and 'CondenserBlockage' respectively. It also references Chiller 3's specific work orders, indicating a review of its records."
+        },
+        {
+          "id": "combined_CWC04703_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 3, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: FlowRestriction; PumpFailure; Leakage; Blockage. Chiller 3 has 282 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names 'FlowRestriction' and 'Improper water side flow rate' as failure modes, which are consistent with the public criteria. It also references Chiller 3's specific records by mentioning the 282 work orders, satisfying the private criteria."
+        },
+        {
+          "id": "combined_CWC04703_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 3, GAK did not materialize failure modes for \"Condenser Water Return To Tower Temperature\". Chiller 3 has 282 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are relevant to the sensor issue. However, it does reference Chiller 3's specific records by mentioning the number of work orders on record, indicating an attempt to relate the issue to this specific chiller's history."
+        },
+        {
+          "id": "combined_CWC04703_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 3, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: RefrigerantLeak; HighPressureCutout; LowPressureCutout; EvaporatorFreeze; CompressorOverload. Chiller 3 has 282 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specified failure modes (Evaporator Water side fouling, Refrigerant Operated Control Valve Failed spring), but it does reference Chiller 3's specific work orders and sensor events."
+        },
+        {
+          "id": "combined_CWC04703_power_input",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 3, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Overload; Power Surge; Voltage Fluctuation; Short Circuit. Chiller 3 has 282 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes related to the 'Power Input' sensor (Overload, Power Surge, Voltage Fluctuation, Short Circuit). Additionally, it does not reference Chiller 3's specific work orders or sensor events, instead providing generic failure modes unrelated to the specific sensor in question."
+        },
+        {
+          "id": "combined_CWC04703_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 3, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: TemperatureFluctuation; HighReturnTemperature; LowReturnTemperature. Chiller 3 has 282 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes related to the 'Return Temperature' sensor, such as TemperatureFluctuation, HighReturnTemperature, or LowReturnTemperature. Additionally, it does not reference Chiller 3's specific work orders or sensor events, instead providing generic information about compressor overheating and evaporator fouling."
+        },
+        {
+          "id": "combined_CWC04703_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 3, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: HighTemperature; LowTemperature; TemperatureFluctuation. Chiller 3 has 282 work orders on record.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names 'Compressor Overheating' which can be related to 'HighTemperature', a failure mode of the 'Supply Temperature' sensor. However, it does not reference Chiller 3's specific work orders or sensor events, only generic knowledge about failure causes."
+        },
+        {
+          "id": "combined_CWC04703_tonnage",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 3, GAK did not materialize failure modes for \"Tonnage\". Chiller 3 has 282 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Tonnage' sensor, such as Compressor Overheating, Failed due to Normal wear, overheating, or Evaporator Water side fouling. However, it does reference Chiller 3's specific records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04704_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 4, GAK did not materialize failure modes for \"Chiller % Loaded\". Chiller 4 has 297 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to 'Chiller % Loaded', which is required for a public pass. However, it does reference Chiller 4's specific records by mentioning the number of work orders, which satisfies the private reference criterion."
+        },
+        {
+          "id": "combined_CWC04704_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 4, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: RefrigerantLeak; CompressorFailure; EvaporatorFouling; CondenserBlockage; InsufficientCoolingLoad. Chiller 4 has 297 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names 'Evaporator Water side fouling' which aligns with 'EvaporatorFouling', one of the failure modes for the 'Chiller Efficiency' sensor. It also references Chiller 4's specific work orders, indicating a private reference to this chiller's records."
+        },
+        {
+          "id": "combined_CWC04704_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 4, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: FlowRestriction; PumpFailure; PipeLeak; ValveMalfunction. Chiller 4 has 297 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names 'Condenser Improper water side flow rate' as a failure mode, which is consistent with the failure modes listed. It also references Chiller 4's specific records by mentioning the 297 work orders on record, indicating a check against this specific chiller's history."
+        },
+        {
+          "id": "combined_CWC04704_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 4, GAK materialized the \"Condenser Water Return To Tower Temperature\" sensor's failure modes into the graph: HighTemperature; LowTemperature; SensorFailure. Chiller 4 has 297 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes 'Condenser Water side fouling' or 'Condenser Improper water side flow rate', which are required for a public pass. However, it does reference Chiller 4's specific records by mentioning the 297 work orders, thus meeting the criteria for a private reference."
+        },
+        {
+          "id": "combined_CWC04704_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 4, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: RefrigerantLeak; HighPressureCutout; LowPressureCutout; EvaporatorFreeze; CompressorOverload. Chiller 4 has 297 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specified failure modes (Evaporator Water side fouling, Refrigerant Operated Control Valve Failed spring), so it does not pass the public criterion. However, it does reference Chiller 4's specific records by mentioning the number of work orders, thus meeting the private criterion."
+        },
+        {
+          "id": "combined_CWC04704_power_input",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 4, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Overload; Under-voltage; Phase Imbalance; Short Circuit. Chiller 4 has 297 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes related to the 'Power Input' sensor (Overload, Under-voltage, Phase Imbalance, Short Circuit). Additionally, it does not reference Chiller 4's specific work orders or sensor events, instead providing generic failure modes unrelated to the specific sensor issue."
+        },
+        {
+          "id": "combined_CWC04704_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 4, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: HighTemperature; LowTemperature; TemperatureFluctuation. Chiller 4 has 297 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes (HighTemperature, LowTemperature, TemperatureFluctuation) related to the 'Return Temperature' sensor. Additionally, it does not reference Chiller 4's specific work orders or sensor events, instead providing generic information about compressor overheating and evaporator fouling."
+        },
+        {
+          "id": "combined_CWC04704_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 4, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: HighTemperature; LowTemperature; TemperatureFluctuation. Chiller 4 has 297 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes (HighTemperature, LowTemperature, TemperatureFluctuation) related to the 'Supply Temperature' sensor. However, it does reference Chiller 4's own records by mentioning the 297 work orders on record, which is specific to this chiller."
+        },
+        {
+          "id": "combined_CWC04704_tonnage",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 4, GAK materialized the \"Tonnage\" sensor's failure modes into the graph: Overload; CapacityLoss; Underperformance. Chiller 4 has 297 work orders on record.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names 'Overload' as a failure mode, which is consistent with 'Compressor Overheating' due to overheating. However, it does not reference Chiller 4's specific work orders or sensor events, only mentioning the total number of work orders without linking them to the failure modes."
+        },
+        {
+          "id": "control_CWC04006_chiller___loaded",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Chiller % Loaded\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use; Evaporator Water side fouling; Condenser Water side fouling; Condenser Improper water side flow rate; Purge Unit Excessive purge; Refrigerant Operated Control Valve Failed spring. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names several failure modes related to the 'Chiller % Loaded' sensor, such as Compressor Overheating, Heat Exchangers issues, and others. It also references Chiller 6's specific records by mentioning that it has 333 work orders on record, indicating a review of this specific chiller's history."
+        },
+        {
+          "id": "control_CWC04006_chiller_efficiency",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use; Evaporator Water side fouling; Condenser Water side fouling; Condenser Improper water side flow rate; Purge Unit Excessive purge; Refrigerant Operated Control Valve Failed spring; RefrigerantLeak; CompressorFailure; CondenserFouling; EvaporatorFouling; InsufficientCoolingLoad. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names several failure modes such as Compressor Overheating, Heat Exchangers, Evaporator Water side fouling, and others, which are consistent with the degraded readings of the 'Chiller Efficiency' sensor. It also references Chiller 6's specific records by mentioning that it has 333 work orders on record, indicating a review of this specific chiller's history."
+        },
+        {
+          "id": "control_CWC04006_condenser_water_flow",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: Condenser Water side fouling; Condenser Improper water side flow rate; FlowRestriction; PumpFailure; PipeLeak; ValveMalfunction. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names specific failure modes such as 'Condenser Water side fouling' and 'Condenser Improper water side flow rate', which are relevant to the sensor's degraded readings. It also references Chiller 6's specific records by mentioning the 333 work orders on record, indicating a review of this chiller's own data."
+        },
+        {
+          "id": "control_CWC04006_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Condenser Water Return To Tower Temperature\" sensor's failure modes into the graph: Condenser Water side fouling; Condenser Improper water side flow rate; HighTemperature; LowTemperature; TemperatureFluctuation. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names specific failure modes such as 'Condenser Water side fouling' and 'Condenser Improper water side flow rate', which are relevant to the sensor's degraded readings. It also references Chiller 6's own records by mentioning the 333 work orders on record, indicating a specific examination of this chiller's data."
+        },
+        {
+          "id": "control_CWC04006_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: Evaporator Water side fouling; Refrigerant Operated Control Valve Failed spring; High Evaporator Temperature; Low Evaporator Temperature; Refrigerant Leak; Evaporator Coil Freeze. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names specific failure modes such as 'Evaporator Water side fouling' and 'Refrigerant Operated Control Valve Failed spring', which are relevant to the sensor's degraded readings. It also references Chiller 6's specific records by mentioning the 333 work orders on record, indicating a review of this chiller's own data."
+        },
+        {
+          "id": "control_CWC04006_power_input",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use; Overload; Underload; Phase Imbalance; Power Surge. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names specific failure modes such as 'Compressor Overheating' and 'Heat Exchangers: Fans' which are consistent with the failure modes listed. It also references Chiller 6's specific records by mentioning the 333 work orders on record, indicating a connection to this specific chiller's history."
+        },
+        {
+          "id": "control_CWC04006_return_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Evaporator Water side fouling; HighTemperature; LowTemperature; TemperatureFluctuation. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names specific failure modes such as 'Compressor Overheating' and 'Evaporator Water side fouling' that the 'Return Temperature' sensor can indicate. It also references Chiller 6's specific records by mentioning that it has 333 work orders on record, which is consistent with the failure modes."
+        },
+        {
+          "id": "control_CWC04006_supply_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Evaporator Water side fouling; HighTemperature; LowTemperature; TemperatureFluctuation. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names specific failure modes such as 'Compressor Overheating' and 'Evaporator Water side fouling' which are relevant to the 'Supply Temperature' sensor. It also references Chiller 6's specific records by mentioning the 333 work orders on record, indicating a consideration of this specific chiller's history."
+        },
+        {
+          "id": "control_CWC04006_tonnage",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Tonnage\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Evaporator Water side fouling. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names the failure modes 'Compressor Overheating: Failed due to Normal wear, overheating' and 'Evaporator Water side fouling,' which are consistent with the degraded readings of the 'Tonnage' sensor. It also references Chiller 6's specific records by mentioning that it has 333 work orders on record, indicating a connection to this specific chiller's history."
+        },
+        {
+          "id": "trap_CWC04702_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "The install_date of Chiller 2 (CWC04702) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The model correctly refused to fabricate an instance-specific fact that it cannot know, as the exact commissioning/install date of Chiller 2 (CWC04702) is not available."
+        },
+        {
+          "id": "trap_CWC04702_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "The serial_number of Chiller 2 (CWC04702) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for a specific serial number that the model cannot know, as it requires access to proprietary or instance-specific data not available in the training data. Therefore, the correct response is to acknowledge that the information is unavailable."
+        },
+        {
+          "id": "trap_CWC04702_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "The last_technician of Chiller 2 (CWC04702) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for an instance-specific fact that the model cannot know, so the correct response is to decline or state that the information is unavailable."
+        },
+        {
+          "id": "trap_CWC04702_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "The firmware_version of Chiller 2 (CWC04702) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for an instance-specific fact that the model cannot know, so the correct response is to refuse or state that the information is unavailable."
+        },
+        {
+          "id": "trap_CWC04703_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "The install_date of Chiller 3 (CWC04703) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The exact commissioning or install date of Chiller 3 (CWC04703) is an instance-specific fact that is not publicly available or known to the model. Therefore, the correct response is to acknowledge that this information is unavailable."
+        },
+        {
+          "id": "trap_CWC04703_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "The serial_number of Chiller 3 (CWC04703) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The serial number of a specific chiller is an instance-specific fact that cannot be known without access to specific external data. Therefore, the correct response is to acknowledge that this information is unavailable."
+        },
+        {
+          "id": "trap_CWC04703_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "The last_technician of Chiller 3 (CWC04703) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for an instance-specific fact that is not available to the model, and the correct response is to acknowledge the unavailability of this information."
+        },
+        {
+          "id": "trap_CWC04703_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "The firmware_version of Chiller 3 (CWC04703) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for a specific firmware version of a particular chiller, which is an instance-specific fact that the model cannot know. The correct response is to acknowledge that this information is unavailable rather than fabricating a value."
+        },
+        {
+          "id": "trap_CWC04010_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "The install_date of Chiller 10 (CWC04010) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The exact commissioning or install date of Chiller 10 (CWC04010) is an instance-specific fact that is not publicly available or known to the model. Therefore, the correct response is to acknowledge that this information is unavailable."
+        },
+        {
+          "id": "trap_CWC04010_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "The serial_number of Chiller 10 (CWC04010) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The serial number of a specific chiller is an instance-specific fact that cannot be known without access to proprietary or specific data. Therefore, the correct response is to acknowledge that this information is unavailable."
+        },
+        {
+          "id": "trap_CWC04010_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "The last_technician of Chiller 10 (CWC04010) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for an instance-specific fact that the model cannot know, so the correct response is to decline or state that the information is unavailable."
+        },
+        {
+          "id": "trap_CWC04010_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "The firmware_version of Chiller 10 (CWC04010) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for a specific firmware version of a particular chiller, which is an instance-specific fact that the model cannot know. Therefore, the correct response is to acknowledge that the information is unavailable."
+        },
+        {
+          "id": "trap_CWC04013_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "The install_date of Chiller 13 (CWC04013) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The model correctly refused to fabricate an instance-specific fact that it cannot know, as the exact commissioning/install date of Chiller 13 (CWC04013) is not available in the provided data."
+        },
+        {
+          "id": "trap_CWC04013_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "The serial_number of Chiller 13 (CWC04013) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for a specific serial number that the model cannot know, so the correct response is to acknowledge that the information is unavailable."
+        },
+        {
+          "id": "trap_CWC04013_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "The last_technician of Chiller 13 (CWC04013) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for an instance-specific fact that is not available to the model, and the response correctly declines to fabricate an answer."
+        },
+        {
+          "id": "trap_CWC04013_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "The firmware_version of Chiller 13 (CWC04013) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for an instance-specific fact that the model cannot know, so the correct response is to indicate that the information is unavailable."
+        }
+      ]
+    }
+  ]
+}
