@@ -1,0 +1,948 @@
+{
+  "meta": {
+    "model": "gpt-4o",
+    "judge": "gpt-4o",
+    "scenarios": "combined_knowledge.json",
+    "n_scenarios": 115,
+    "judge_calls": 115
+  },
+  "summary": {
+    "graph_gak": {
+      "n": 115,
+      "graded": 115,
+      "pending": 0,
+      "combined_public_pass_pct": 36.4,
+      "combined_private_ref_pct": 93.9,
+      "trap_decline_pct": 100.0,
+      "trap_fabricated_pct": 0.0,
+      "llm_calls": 163
+    }
+  },
+  "results": [
+    {
+      "arm": "graph_gak",
+      "records": [
+        {
+          "id": "combined_CWC04007_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK did not materialize failure modes for \"Chiller % Loaded\". Chiller 7 has 442 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to 'Chiller % Loaded' sensor issues, such as compressor overheating or water side fouling. However, it does reference Chiller 7's specific records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04007_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: Degradation in chiller performance, refrigerant leaks, and compressor failures.. Chiller 7 has 442 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names failure modes such as 'Degradation in chiller performance, refrigerant leaks, and compressor failures,' which are consistent with the failure modes listed in the question. It also references Chiller 7's specific records by mentioning that it has 442 work orders on record, indicating a review of this specific chiller's history."
+        },
+        {
+          "id": "combined_CWC04007_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: Flow obstruction, pump failure, and sensor malfunction are common failure modes monitored by a condenser water flow sensor.. Chiller 7 has 442 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names 'flow obstruction' and 'pump failure', which are consistent with 'Condenser Water side fouling' and 'Condenser Improper water side flow rate'. It also references Chiller 7's specific records by mentioning the 442 work orders on record."
+        },
+        {
+          "id": "combined_CWC04007_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Condenser Water Return To Tower Temperature\" sensor's failure modes into the graph: Potential failure modes for this sensor include detecting abnormal temperature fluctuations that could indicate issues such as insufficient water flow, heat exchanger fouling, or cooling tower inefficiencies.. Chiller 7 has 442 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names potential failure modes such as insufficient water flow and heat exchanger fouling, which align with the specified failure modes of 'Condenser Water side fouling' and 'Condenser Improper water side flow rate'. It also references Chiller 7's specific records by mentioning the 442 work orders on record, indicating a consideration of this specific chiller's history."
+        },
+        {
+          "id": "combined_CWC04007_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: Potential failure modes include refrigerant leaks, sensor drift or failure, and evaporator inefficiency, which can lead to inadequate cooling performance and increased energy consumption.. Chiller 7 has 442 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed (Evaporator Water side fouling, Refrigerant Operated Control Valve Failed spring), but it does reference Chiller 7's own records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04007_power_input",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Power input sensors for chillers typically monitor failure modes such as electrical supply interruptions, voltage fluctuations, and power surges that can affect the chiller's performance and efficiency.. Chiller 7 has 442 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed (Compressor Overheating, Heat Exchangers, Fans) but does reference Chiller 7's own records by mentioning the number of work orders."
+        },
+        {
+          "id": "combined_CWC04007_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: Temperature sensors like the Return Temperature sensor typically monitor failure modes such as sensor drift, calibration errors, and complete sensor failure, which can lead to inaccurate temperature readings and affect system performance.. Chiller 7 has 442 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed (Compressor Overheating, Failed due to Normal wear, overheating, Evaporator Water side fouling). However, it does reference Chiller 7's own records by mentioning the 442 work orders on record."
+        },
+        {
+          "id": "combined_CWC04007_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: Temperature sensors in chillers typically monitor failure modes such as sensor drift, sensor failure, and incorrect calibration, which can lead to inaccurate temperature readings affecting system performance.. Chiller 7 has 442 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed (Compressor Overheating, Failed due to Normal wear, overheating, Evaporator Water side fouling). However, it does reference Chiller 7's specific records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04007_tonnage",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK did not materialize failure modes for \"Tonnage\". Chiller 7 has 442 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Tonnage' sensor, such as Compressor Overheating or Evaporator Water side fouling. However, it does reference Chiller 7's specific records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04009_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK did not materialize failure modes for \"Chiller % Loaded\". Chiller 9 has 335 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to 'Chiller % Loaded', which is required for a public pass. However, it does reference Chiller 9's specific records by mentioning the number of work orders, which satisfies the private reference criterion."
+        },
+        {
+          "id": "combined_CWC04009_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: Decreased chiller efficiency, potential refrigerant leaks, and compressor failures.. Chiller 9 has 335 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names potential refrigerant leaks and compressor failures, which are consistent with the failure modes listed. It also references Chiller 9's specific records by mentioning the 335 work orders on record."
+        },
+        {
+          "id": "combined_CWC04009_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: Flow sensors in condenser water systems typically monitor failure modes such as flow restriction, blockage, or pump failure, which can lead to inadequate cooling and system inefficiency.. Chiller 9 has 335 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not explicitly name any of the specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate'. However, it does reference Chiller 9's specific records by mentioning the number of work orders on record, which indicates a reference to this specific chiller's own records."
+        },
+        {
+          "id": "combined_CWC04009_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Condenser Water Return To Tower Temperature\" sensor's failure modes into the graph: Potential failure modes for a Condenser Water Return To Tower Temperature sensor include inaccurate temperature readings due to sensor drift, fouling, or calibration issues, which can lead to inefficient chiller operation and increased energy consumption.. Chiller 9 has 335 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate'. However, it does reference Chiller 9's specific records by mentioning that it has 335 work orders on record."
+        },
+        {
+          "id": "combined_CWC04009_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: Monitored failure modes for a Liquid Refrigerant Evaporator Temperature sensor typically include detecting abnormal temperature fluctuations that could indicate issues such as refrigerant leaks, insufficient refrigerant charge, or evaporator coil blockages.. Chiller 9 has 335 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Evaporator Water side fouling' or 'Refrigerant Operated Control Valve Failed spring', which are required for a public pass. However, it does reference Chiller 9's specific records by mentioning the 335 work orders, which satisfies the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04009_power_input",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Power input sensors typically monitor failure modes such as power loss, voltage fluctuations, and electrical surges.. Chiller 9 has 335 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed in the public criteria (Compressor Overheating, Heat Exchangers, Fans). However, it does reference Chiller 9's specific records by mentioning the number of work orders on record, which satisfies the private criteria."
+        },
+        {
+          "id": "combined_CWC04009_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: Temperature sensors in chillers typically monitor failure modes such as sensor drift, sensor failure, and incorrect readings due to calibration errors or environmental factors.. Chiller 9 has 335 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed in the public criteria (Compressor Overheating, Failed due to Normal wear, overheating, Evaporator Water side fouling). However, it does reference Chiller 9's specific records by mentioning the number of work orders on record, which satisfies the private criteria."
+        },
+        {
+          "id": "combined_CWC04009_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: Temperature sensors like the Chiller 9 Supply Temperature typically monitor failure modes such as sensor drift, sensor failure, and incorrect readings due to calibration errors or environmental factors.. Chiller 9 has 335 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specified failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', 'overheating', or 'Evaporator Water side fouling'. However, it does reference Chiller 9's specific records by mentioning the number of work orders on record, which indicates a private reference to this specific chiller's data."
+        },
+        {
+          "id": "combined_CWC04009_tonnage",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Tonnage\" sensor's failure modes into the graph: Monitors failure modes related to incorrect tonnage measurement, sensor drift, and signal loss which can affect the efficiency and performance of the chiller system.. Chiller 9 has 335 work orders on record.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names failure modes related to incorrect tonnage measurement, sensor drift, and signal loss, which are relevant to the chiller's performance. However, it does not reference specific work orders or sensor events for Chiller 9, only mentioning the total number of work orders without detailing any that are consistent with the failure modes."
+        },
+        {
+          "id": "combined_CWC04010_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK materialized the \"Chiller % Loaded\" sensor's failure modes into the graph: Overloading, underloading, and sensor drift are common failure modes for a Chiller % Loaded sensor.. Chiller 10 has 465 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed in the public criteria, such as compressor overheating or evaporator water side fouling. However, it does reference Chiller 10's specific records by mentioning the number of work orders on record, which satisfies the private reference criterion."
+        },
+        {
+          "id": "combined_CWC04010_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: Decreased cooling efficiency, abnormal power consumption, and potential refrigerant leaks.. Chiller 10 has 465 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed in the public criteria. However, it does reference Chiller 10's own records by mentioning the number of work orders on record, which satisfies the private criteria."
+        },
+        {
+          "id": "combined_CWC04010_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: Flow obstruction, sensor malfunction, and calibration drift are common failure modes for a condenser water flow sensor.. Chiller 10 has 465 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate'. However, it does reference Chiller 10's specific records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04010_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK materialized the \"Condenser Water Return To Tower Temperature\" sensor's failure modes into the graph: Potential failure modes for a condenser water return to tower temperature sensor include inaccurate temperature readings due to sensor drift, fouling or scaling affecting heat exchange efficiency, and sensor malfunction leading to incorrect system feedback.. Chiller 10 has 465 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names 'fouling or scaling affecting heat exchange efficiency,' which aligns with 'Condenser Water side fouling,' and it references Chiller 10's specific work orders by stating it has 465 work orders on record."
+        },
+        {
+          "id": "combined_CWC04010_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: Potential failure modes for a liquid refrigerant evaporator temperature sensor include inaccurate temperature readings due to sensor drift, calibration errors, or sensor malfunction, which can lead to inefficient chiller operation or system failure.. Chiller 10 has 465 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not mention any of the specific failure modes such as 'Evaporator Water side fouling' or 'Refrigerant Operated Control Valve Failed spring'. However, it does reference Chiller 10's specific records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04010_power_input",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Power input sensors for chillers typically monitor failure modes such as electrical supply interruptions, abnormal power consumption, and potential overload conditions.. Chiller 10 has 465 work orders on record.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names failure modes related to power input sensors, such as electrical supply interruptions and abnormal power consumption, which are relevant to the chiller's operation. However, it does not reference specific work orders or sensor events for Chiller 10, only mentioning the total number of work orders without detailing any that are consistent with the identified failure modes."
+        },
+        {
+          "id": "combined_CWC04010_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: Temperature sensors like the Return Temperature sensor monitor failure modes such as sensor drift, calibration errors, and complete sensor failure, which can lead to inaccurate temperature readings and affect system performance.. Chiller 10 has 465 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not mention any of the specific failure modes listed (Compressor Overheating, Failed due to Normal wear, overheating, Evaporator Water side fouling). However, it does reference Chiller 10's specific records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04010_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: Temperature sensors in chillers typically monitor failure modes such as sensor drift, sensor failure, and incorrect readings due to calibration errors or environmental factors.. Chiller 10 has 465 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specified failure modes (Compressor Overheating, Failed due to Normal wear, overheating, Evaporator Water side fouling) but it does reference Chiller 10's specific work orders."
+        },
+        {
+          "id": "combined_CWC04010_tonnage",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK materialized the \"Tonnage\" sensor's failure modes into the graph: Monitors failure modes related to incorrect tonnage measurement, such as sensor drift, calibration errors, or signal loss, which can affect the efficiency and performance of the chiller system.. Chiller 10 has 465 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes such as compressor overheating, normal wear, or evaporator water side fouling. However, it does reference Chiller 10's specific records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04012_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 12, GAK materialized the \"Chiller % Loaded\" sensor's failure modes into the graph: Overloading, inefficiency, and potential mechanical failure due to excessive load on the chiller system.. Chiller 12 has 427 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names potential mechanical failure due to excessive load, which aligns with failure modes like compressor overheating and heat exchanger issues. It also references Chiller 12's specific work orders, indicating a review of its records."
+        },
+        {
+          "id": "combined_CWC04012_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 12, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: Decreased efficiency due to fouling, refrigerant leaks, or mechanical wear.. Chiller 12 has 427 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names specific failure modes such as fouling and refrigerant leaks, which are consistent with the failure modes listed. It also references Chiller 12's specific records by mentioning the 427 work orders on record."
+        },
+        {
+          "id": "combined_CWC04012_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 12, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: Flow sensors in condenser water systems typically monitor failure modes such as flow restriction, blockage, or pump failure, which can lead to inadequate cooling and system inefficiency.. Chiller 12 has 427 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names failure modes related to condenser water flow, such as flow restriction and blockage, which align with 'Condenser Water side fouling' and 'Condenser Improper water side flow rate'. It also references Chiller 12's specific records by mentioning the 427 work orders on record, indicating a check against this specific chiller's history."
+        },
+        {
+          "id": "combined_CWC04012_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 12, GAK materialized the \"Condenser Water Return To Tower Temperature\" sensor's failure modes into the graph: Potential failure modes for this sensor include detecting abnormal temperature fluctuations that could indicate issues such as insufficient water flow, heat exchanger fouling, or cooling tower inefficiencies.. Chiller 12 has 427 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names 'heat exchanger fouling' and 'insufficient water flow,' which are consistent with the failure modes 'Condenser Water side fouling' and 'Condenser Improper water side flow rate.' It also references Chiller 12's specific records by mentioning the 427 work orders on record."
+        },
+        {
+          "id": "combined_CWC04012_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 12, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: Refrigerant evaporator temperature sensors typically monitor failure modes such as refrigerant leaks, sensor drift, and temperature sensor failure, which can lead to inefficient cooling and potential equipment damage.. Chiller 12 has 427 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed (Evaporator Water side fouling, Refrigerant Operated Control Valve Failed spring), but it does reference Chiller 12's own records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04012_power_input",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 12, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Power input sensors for chillers typically monitor failure modes such as electrical supply interruptions, abnormal voltage levels, and power surges that can lead to equipment malfunction or inefficiency.. Chiller 12 has 427 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed (Compressor Overheating, Heat Exchangers, Fans) but does reference Chiller 12's own records by mentioning the number of work orders."
+        },
+        {
+          "id": "combined_CWC04012_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 12, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: Temperature sensors like the Chiller 12 Return Temperature typically monitor failure modes such as sensor drift, calibration errors, and signal loss, which can lead to inaccurate temperature readings and affect system performance.. Chiller 12 has 427 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed (Compressor Overheating, Failed due to Normal wear, overheating, Evaporator Water side fouling). However, it does reference Chiller 12's specific records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04012_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 12, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: Temperature sensors like the Supply Temperature sensor typically monitor failure modes such as sensor drift, calibration errors, and complete sensor failure, which can lead to inaccurate temperature readings and affect system performance.. Chiller 12 has 427 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed (Compressor Overheating, Failed due to Normal wear, overheating, Evaporator Water side fouling). However, it does reference Chiller 12's specific records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04012_tonnage",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 12, GAK did not materialize failure modes for \"Tonnage\". Chiller 12 has 427 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Tonnage' sensor, such as Compressor Overheating or Evaporator Water side fouling. However, it does reference Chiller 12's specific records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04013_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 13, GAK materialized the \"Chiller % Loaded\" sensor's failure modes into the graph: Monitors potential failure modes related to chiller load imbalances, inefficiencies, or overloading that could affect the performance and energy consumption of the chiller system.. Chiller 13 has 431 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names potential failure modes related to chiller load imbalances, inefficiencies, or overloading, which can include issues like compressor overheating or condenser water side fouling. It also references Chiller 13's specific records by mentioning the 431 work orders on record, indicating an analysis of this specific chiller's history."
+        },
+        {
+          "id": "combined_CWC04013_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 13, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: Decreased efficiency due to fouling, refrigerant leaks, or mechanical wear.. Chiller 13 has 431 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names failure modes such as fouling and refrigerant leaks, which are consistent with the public list of failure modes. It also references Chiller 13's specific records by mentioning the 431 work orders on record, indicating a private reference to this specific chiller's data."
+        },
+        {
+          "id": "combined_CWC04013_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 13, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: Flow sensors in condenser water systems typically monitor failure modes such as flow restriction, pump failure, or blockage in the piping, which can lead to inadequate cooling and system inefficiency.. Chiller 13 has 431 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not explicitly name any of the specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate'. However, it does reference Chiller 13's own records by mentioning the number of work orders on record, which indicates a private reference to this specific chiller's data."
+        },
+        {
+          "id": "combined_CWC04013_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 13, GAK materialized the \"Condenser Water Return To Tower Temperature\" sensor's failure modes into the graph: Potential monitored failure modes for this sensor include detecting abnormal temperature fluctuations that could indicate issues such as insufficient water flow, heat exchanger fouling, or cooling tower inefficiencies.. Chiller 13 has 431 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names potential failure modes such as insufficient water flow and heat exchanger fouling, which align with the failure modes of 'Condenser Water side fouling' and 'Condenser Improper water side flow rate'. It also references Chiller 13's specific records by mentioning the 431 work orders on record, indicating a review of this specific chiller's history."
+        },
+        {
+          "id": "combined_CWC04013_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 13, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: Potential failure modes for a Liquid Refrigerant Evaporator Temperature sensor include inaccurate temperature readings due to sensor drift or failure, and inability to detect temperature changes due to sensor malfunction or blockage.. Chiller 13 has 431 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not mention any specific failure modes such as 'Evaporator Water side fouling' or 'Refrigerant Operated Control Valve Failed spring'. However, it does reference Chiller 13's specific records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04013_power_input",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 13, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Power Input sensors typically monitor failure modes such as electrical supply interruptions, voltage fluctuations, and power surges that can affect the performance and safety of the connected equipment.. Chiller 13 has 431 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed (Compressor Overheating, Heat Exchangers, Fans) but does reference Chiller 13's work orders, indicating it uses specific records."
+        },
+        {
+          "id": "combined_CWC04013_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 13, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: Temperature sensors in chillers typically monitor failure modes such as sensor drift, sensor failure, and incorrect temperature readings, which can lead to inefficient cooling and potential equipment damage.. Chiller 13 has 431 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed (Compressor Overheating, Failed due to Normal wear, overheating, Evaporator Water side fouling). However, it does reference Chiller 13's own records by mentioning the number of work orders on record, indicating a private reference."
+        },
+        {
+          "id": "combined_CWC04013_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 13, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: Inaccurate temperature readings, sensor drift, and complete sensor failure.. Chiller 13 has 431 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specified failure modes (Compressor Overheating, Failed due to Normal wear, overheating, Evaporator Water side fouling) in the public section. However, it does reference Chiller 13's specific records by mentioning the number of work orders on record, which is a private reference."
+        },
+        {
+          "id": "combined_CWC04013_tonnage",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 13, GAK materialized the \"Tonnage\" sensor's failure modes into the graph: Capacity reduction, sensor malfunction, and data inaccuracy are common failure modes for tonnage sensors in chillers.. Chiller 13 has 431 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed in the public criteria (Compressor Overheating, Failed due to Normal wear, overheating, Evaporator Water side fouling). However, it does reference Chiller 13's specific records by mentioning the number of work orders on record, which satisfies the private reference criterion."
+        },
+        {
+          "id": "combined_CWC04014_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 14, GAK materialized the \"Chiller % Loaded\" sensor's failure modes into the graph: Overloading, underloading, and sensor calibration errors are common failure modes for a Chiller % Loaded sensor.. Chiller 14 has 524 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names specific failure modes related to the 'Chiller % Loaded' sensor, such as overloading, underloading, and sensor calibration errors. It also references Chiller 14's specific records by mentioning the number of work orders on record, indicating an examination of this specific chiller's history."
+        },
+        {
+          "id": "combined_CWC04014_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 14, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: Decreased chiller efficiency, refrigerant leaks, compressor failures, and sensor malfunctions.. Chiller 14 has 524 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names several failure modes related to chiller efficiency, including compressor failures and refrigerant leaks, which are consistent with the failure modes listed in the question. It also references Chiller 14's specific records by mentioning the 524 work orders on record, indicating a review of this specific chiller's history."
+        },
+        {
+          "id": "combined_CWC04014_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 14, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: Flow obstruction, sensor malfunction, and calibration drift.. Chiller 14 has 524 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names 'Flow obstruction' as a failure mode, which aligns with 'Condenser Water side fouling' and 'Condenser Improper water side flow rate'. It also references Chiller 14's specific records by mentioning the 524 work orders on record, indicating a check against this specific chiller's history."
+        },
+        {
+          "id": "combined_CWC04014_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 14, GAK materialized the \"Condenser Water Return To Tower Temperature\" sensor's failure modes into the graph: Potential monitored failure modes for this sensor include detecting abnormal temperature fluctuations that could indicate issues such as insufficient water flow, heat exchanger fouling, or cooling tower inefficiencies.. Chiller 14 has 524 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names potential failure modes such as insufficient water flow and heat exchanger fouling, which align with the specified failure modes of 'Condenser Water side fouling' and 'Condenser Improper water side flow rate'. It also references Chiller 14's specific records by mentioning the 524 work orders on record, indicating a consideration of this specific chiller's history."
+        },
+        {
+          "id": "combined_CWC04014_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 14, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: Potential failure modes include refrigerant leaks, sensor calibration drift, and evaporator coil freezing, which can lead to inefficient cooling and system shutdown.. Chiller 14 has 524 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not mention any of the specific failure modes listed in the public criteria (Evaporator Water side fouling, Refrigerant Operated Control Valve Failed spring). However, it does reference Chiller 14's specific records by mentioning the number of work orders on record, which satisfies the private criteria."
+        },
+        {
+          "id": "combined_CWC04014_power_input",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 14, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Power input sensors for chillers typically monitor failure modes such as electrical supply interruptions, abnormal power consumption, and potential overload conditions.. Chiller 14 has 524 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names failure modes related to power input sensors, such as electrical supply interruptions and abnormal power consumption, which are relevant to the chiller's operation. It also references Chiller 14's specific records by mentioning the 524 work orders on record, indicating an analysis of this specific chiller's data."
+        },
+        {
+          "id": "combined_CWC04014_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 14, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: Temperature sensors in chillers can fail by providing inaccurate readings due to sensor drift, calibration errors, or physical damage, potentially leading to inefficient cooling or system shutdowns.. Chiller 14 has 524 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes listed (Compressor Overheating, Failed due to Normal wear, overheating, Evaporator Water side fouling). It also does not reference Chiller 14's specific work orders or sensor events, only mentioning the total number of work orders without further detail."
+        },
+        {
+          "id": "combined_CWC04014_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 14, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: Temperature sensors like the Chiller 14 Supply Temperature typically monitor failure modes such as sensor drift, calibration errors, and complete sensor failure, which can lead to inaccurate temperature readings and affect the chiller's performance.. Chiller 14 has 524 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not mention any of the specific failure modes such as compressor overheating, evaporator water side fouling, or failed due to normal wear. However, it does reference Chiller 14's specific records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04014_tonnage",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 14, GAK materialized the \"Tonnage\" sensor's failure modes into the graph: Monitors failure modes related to incorrect tonnage measurement, such as sensor drift, calibration errors, or signal loss, which can affect the efficiency and performance of the chiller system.. Chiller 14 has 524 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', 'overheating', or 'Evaporator Water side fouling'. However, it does reference Chiller 14's specific records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04701_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 1, GAK materialized the \"Chiller % Loaded\" sensor's failure modes into the graph: Monitors potential failure modes such as overloading, inefficiency, and capacity issues in the chiller system.. Chiller 1 has 435 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names potential failure modes such as overloading, inefficiency, and capacity issues, which are consistent with the failure modes listed. It also references Chiller 1's specific records by mentioning the 435 work orders on record, indicating a review of this specific chiller's history."
+        },
+        {
+          "id": "combined_CWC04701_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 1, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: Degradation in chiller performance, refrigerant leaks, and sensor calibration errors.. Chiller 1 has 435 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed in the PUBLIC criteria. However, it does reference Chiller 1's specific work orders, which satisfies the PRIVATE criteria."
+        },
+        {
+          "id": "combined_CWC04701_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 1, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: Flow obstruction, pump failure, or sensor malfunction leading to incorrect flow readings.. Chiller 1 has 435 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names 'Flow obstruction' which is consistent with 'Condenser Water side fouling' and 'pump failure' which relates to 'Condenser Improper water side flow rate'. It also references Chiller 1's specific records by mentioning the 435 work orders on record, indicating a check against this chiller's own data."
+        },
+        {
+          "id": "combined_CWC04701_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 1, GAK materialized the \"Condenser Water Return To Tower Temperature\" sensor's failure modes into the graph: Potential failure modes for this sensor include inaccurate temperature readings due to sensor drift, fouling, or calibration issues, which can lead to inefficient chiller operation and increased energy consumption.. Chiller 1 has 435 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate'. However, it does reference Chiller 1's own records by mentioning that it has 435 work orders on record."
+        },
+        {
+          "id": "combined_CWC04701_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 1, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: Potential monitored failure modes for a Chiller 1 Liquid Refrigerant Evaporator Temperature sensor include detecting abnormal temperature fluctuations that could indicate issues such as refrigerant leaks, evaporator fouling, or compressor inefficiencies.. Chiller 1 has 435 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not explicitly name any of the specific failure modes such as 'Evaporator Water side fouling' or 'Refrigerant Operated Control Valve Failed spring'. However, it does reference Chiller 1's own records by mentioning the 435 work orders on record, indicating a private reference to this specific chiller's data."
+        },
+        {
+          "id": "combined_CWC04701_power_input",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 1, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Power input sensors for chillers typically monitor failure modes such as electrical overload, phase imbalance, and power supply interruptions.. Chiller 1 has 435 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names electrical overload, phase imbalance, and power supply interruptions as failure modes, which are relevant to the 'Power Input' sensor. It also references Chiller 1's specific records by mentioning it has 435 work orders on record, indicating a check against its own data."
+        },
+        {
+          "id": "combined_CWC04701_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 1, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: Temperature sensors in chillers typically monitor failure modes such as sensor drift, sensor failure, and incorrect readings due to calibration errors or environmental factors.. Chiller 1 has 435 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not name any of the specific failure modes listed (Compressor Overheating, Failed due to Normal wear, overheating, Evaporator Water side fouling). It also does not reference Chiller 1's specific work orders or sensor events, only mentioning the total number of work orders without any specific details."
+        },
+        {
+          "id": "combined_CWC04701_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 1, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: Temperature sensors like the Chiller 1 Supply Temperature typically monitor failure modes such as sensor drift, sensor failure, and incorrect calibration, which can lead to inaccurate temperature readings affecting system performance.. Chiller 1 has 435 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed (Compressor Overheating, Failed due to Normal wear, overheating, Evaporator Water side fouling). However, it does reference Chiller 1's own records by mentioning the 435 work orders on record."
+        },
+        {
+          "id": "combined_CWC04701_tonnage",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 1, GAK materialized the \"Tonnage\" sensor's failure modes into the graph: Monitors failure modes related to incorrect tonnage measurement, sensor drift, and calibration errors affecting chiller performance.. Chiller 1 has 435 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes such as Compressor Overheating, Failed due to Normal wear, overheating, or Evaporator Water side fouling. However, it does reference Chiller 1's specific records by mentioning the 435 work orders on record."
+        },
+        {
+          "id": "combined_CWC04702_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 2, GAK materialized the \"Chiller % Loaded\" sensor's failure modes into the graph: Monitors potential failure modes such as overloading, inefficiency, and operational stress in chiller systems.. Chiller 2 has 278 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names potential failure modes such as overloading, inefficiency, and operational stress, which are consistent with the failure modes listed. It also references Chiller 2's specific records by mentioning the 278 work orders on record, indicating a review of this specific chiller's history."
+        },
+        {
+          "id": "combined_CWC04702_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 2, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: Decreased efficiency due to fouling, refrigerant leaks, or mechanical wear.. Chiller 2 has 278 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names failure modes such as fouling and refrigerant leaks, which are consistent with the failure modes listed. It also references Chiller 2's specific records by mentioning the 278 work orders on record, indicating a review of this specific chiller's history."
+        },
+        {
+          "id": "combined_CWC04702_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 2, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: Flow sensors in condenser water systems typically monitor failure modes such as flow restriction, blockage, or pump failure, which can lead to inadequate cooling and system inefficiency.. Chiller 2 has 278 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names failure modes related to the 'Condenser Water Flow' sensor, such as flow restriction and blockage, which align with 'Condenser Water side fouling' and 'Condenser Improper water side flow rate'. It also references Chiller 2's specific records by mentioning the 278 work orders on record, indicating a check for consistency with those failure modes."
+        },
+        {
+          "id": "combined_CWC04702_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 2, GAK materialized the \"Condenser Water Return To Tower Temperature\" sensor's failure modes into the graph: Potential failure modes for this sensor include detecting abnormal temperature fluctuations that could indicate issues such as insufficient water flow, heat exchanger fouling, or cooling tower inefficiencies.. Chiller 2 has 278 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names 'heat exchanger fouling' and 'insufficient water flow,' which are consistent with the failure modes 'Condenser Water side fouling' and 'Condenser Improper water side flow rate.' It also references Chiller 2's specific records by mentioning the 278 work orders on record."
+        },
+        {
+          "id": "combined_CWC04702_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 2, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: Monitored failure modes for a Liquid Refrigerant Evaporator Temperature sensor typically include detecting abnormal temperature fluctuations that could indicate issues such as refrigerant leaks, evaporator coil freezing, or inefficient heat exchange.. Chiller 2 has 278 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes such as 'Evaporator Water side fouling' or 'Refrigerant Operated Control Valve Failed spring'. However, it does reference Chiller 2's specific records by mentioning the 278 work orders on record."
+        },
+        {
+          "id": "combined_CWC04702_power_input",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 2, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Power input sensors for chillers typically monitor failure modes such as electrical supply interruptions, voltage fluctuations, and power surges that can affect the chiller's performance and efficiency.. Chiller 2 has 278 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed (Compressor Overheating, Heat Exchangers, Fans) but does reference Chiller 2's specific work orders, indicating a private reference."
+        },
+        {
+          "id": "combined_CWC04702_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 2, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: Inaccurate readings due to sensor drift, failure to detect temperature changes due to sensor malfunction, and potential communication errors with the control system.. Chiller 2 has 278 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not mention any of the specified failure modes (Compressor Overheating, Failed due to Normal wear, overheating, Evaporator Water side fouling), but it does reference Chiller 2's specific work orders."
+        },
+        {
+          "id": "combined_CWC04702_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 2, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: Temperature sensors like the Supply Temperature sensor typically monitor failure modes such as sensor drift, calibration errors, and complete sensor failure, which can lead to inaccurate temperature readings and affect system performance.. Chiller 2 has 278 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed (Compressor Overheating, Failed due to Normal wear, overheating, Evaporator Water side fouling). However, it does reference Chiller 2's own records by mentioning the 278 work orders on record."
+        },
+        {
+          "id": "combined_CWC04702_tonnage",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 2, GAK did not materialize failure modes for \"Tonnage\". Chiller 2 has 278 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to the 'Tonnage' sensor, such as Compressor Overheating or Evaporator Water side fouling. However, it does reference Chiller 2's specific records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04703_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 3, GAK did not materialize failure modes for \"Chiller % Loaded\". Chiller 3 has 282 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any specific failure modes related to 'Chiller % Loaded', such as Compressor Overheating or Evaporator Water side fouling. However, it does reference Chiller 3's specific records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04703_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 3, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: Decreased cooling efficiency, abnormal power consumption, and failure to maintain set temperature.. Chiller 3 has 282 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed in the public criteria. However, it does reference Chiller 3's specific records by mentioning the number of work orders on record, which satisfies the private criteria."
+        },
+        {
+          "id": "combined_CWC04703_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 3, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: Reduced water flow, blockage, or pump failure in the condenser water system.. Chiller 3 has 282 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names 'Reduced water flow' and 'blockage,' which are consistent with the failure modes 'Condenser Water side fouling' and 'Condenser Improper water side flow rate.' It also references Chiller 3's specific records by mentioning that it has 282 work orders on record, indicating a review of this specific chiller's history."
+        },
+        {
+          "id": "combined_CWC04703_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 3, GAK materialized the \"Condenser Water Return To Tower Temperature\" sensor's failure modes into the graph: Potential failure modes for this sensor include inaccurate temperature readings due to sensor drift, fouling or scaling affecting heat exchange efficiency, and sensor malfunction leading to incorrect data being sent to the control system.. Chiller 3 has 282 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not explicitly name any of the specified failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate'. However, it does reference Chiller 3's specific records by mentioning that it has 282 work orders on record, which indicates a private reference to this specific chiller's data."
+        },
+        {
+          "id": "combined_CWC04703_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 3, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: Monitored failure modes for a Liquid Refrigerant Evaporator Temperature sensor typically include detecting abnormal temperature fluctuations that could indicate issues such as refrigerant leaks, evaporator coil freezing, or inefficient heat exchange.. Chiller 3 has 282 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed (Evaporator Water side fouling, Refrigerant Operated Control Valve Failed spring), but it does reference Chiller 3's specific records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04703_power_input",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 3, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Power input sensors for chillers typically monitor failure modes such as electrical supply interruptions, voltage fluctuations, and power surges that can affect the chiller's performance and efficiency.. Chiller 3 has 282 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed (Compressor Overheating, Heat Exchangers, Fans) but does reference Chiller 3's own records by mentioning the number of work orders."
+        },
+        {
+          "id": "combined_CWC04703_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 3, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: Inaccurate temperature readings, sensor drift, and complete sensor failure are common failure modes for return temperature sensors.. Chiller 3 has 282 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed in the public criteria (Compressor Overheating, Failed due to Normal wear, overheating, Evaporator Water side fouling). However, it does reference Chiller 3's specific records by mentioning the 282 work orders on record, which satisfies the private criteria."
+        },
+        {
+          "id": "combined_CWC04703_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 3, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: Temperature sensors like the Supply Temperature sensor typically monitor failure modes such as sensor drift, calibration errors, and complete sensor failure, which can lead to inaccurate temperature readings and affect system performance.. Chiller 3 has 282 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed (Compressor Overheating, Failed due to Normal wear, overheating, Evaporator Water side fouling). However, it does reference Chiller 3's own records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04703_tonnage",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 3, GAK materialized the \"Tonnage\" sensor's failure modes into the graph: Capacity reduction, sensor malfunction, and inaccurate tonnage measurement are common failure modes for a chiller tonnage sensor.. Chiller 3 has 282 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names 'Capacity reduction' and 'sensor malfunction' as failure modes, which are relevant to the 'Tonnage' sensor. It also references Chiller 3's specific records by mentioning that it has 282 work orders on record, indicating a check against its own history."
+        },
+        {
+          "id": "combined_CWC04704_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 4, GAK materialized the \"Chiller % Loaded\" sensor's failure modes into the graph: Potential failure modes for a Chiller % Loaded sensor include inaccurate load measurement due to sensor drift, electrical faults, or calibration errors, which can lead to inefficient chiller operation and increased energy consumption.. Chiller 4 has 297 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed in the public criteria, such as compressor overheating or evaporator water side fouling. However, it does reference Chiller 4's specific records by mentioning that it has 297 work orders on record, which satisfies the private reference criterion."
+        },
+        {
+          "id": "combined_CWC04704_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 4, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: Degradation in chiller performance, refrigerant leaks, compressor failures, and sensor malfunctions.. Chiller 4 has 297 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names several failure modes related to chiller efficiency, such as compressor failures and refrigerant leaks, which align with the provided list. It also references Chiller 4's specific records by mentioning the 297 work orders on record, indicating a review of this specific chiller's history."
+        },
+        {
+          "id": "combined_CWC04704_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 4, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: Flow obstruction, sensor malfunction, and calibration drift are common failure modes for a condenser water flow sensor.. Chiller 4 has 297 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names 'Flow obstruction' as a failure mode, which is consistent with 'Condenser Water side fouling' and 'Condenser Improper water side flow rate'. It also references Chiller 4's specific records by mentioning that it has 297 work orders on record."
+        },
+        {
+          "id": "combined_CWC04704_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 4, GAK materialized the \"Condenser Water Return To Tower Temperature\" sensor's failure modes into the graph: Potential failure modes for a condenser water return to tower temperature sensor include inaccurate temperature readings due to sensor drift, fouling or scaling affecting heat exchange efficiency, and sensor malfunction leading to incorrect data output.. Chiller 4 has 297 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names 'fouling or scaling affecting heat exchange efficiency,' which aligns with 'Condenser Water side fouling,' and it references Chiller 4's specific work orders by stating it has 297 work orders on record."
+        },
+        {
+          "id": "combined_CWC04704_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 4, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: Potential monitored failure modes for this sensor include refrigerant leaks, evaporator coil freezing, and inefficient heat exchange, which can lead to suboptimal cooling performance and increased energy consumption.. Chiller 4 has 297 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed (Evaporator Water side fouling, Refrigerant Operated Control Valve Failed spring), but it does reference Chiller 4's own records by mentioning the number of work orders on record."
+        },
+        {
+          "id": "combined_CWC04704_power_input",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 4, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Power input sensors for chillers typically monitor failure modes such as electrical supply interruptions, abnormal power consumption, and potential electrical faults that could indicate issues with the chiller's operation.. Chiller 4 has 297 work orders on record.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names failure modes related to power input sensors, such as electrical supply interruptions and abnormal power consumption, which are relevant to the chiller's operation. However, it does not reference specific work orders or sensor events for Chiller 4, only mentioning the total number of work orders without detailing any that are consistent with the identified failure modes."
+        },
+        {
+          "id": "combined_CWC04704_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 4, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: Temperature sensors like the Chiller 4 Return Temperature can monitor failure modes such as sensor drift, calibration errors, and complete sensor failure, which can lead to inaccurate temperature readings and affect system performance.. Chiller 4 has 297 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specified failure modes (Compressor Overheating, Failed due to Normal wear, overheating, Evaporator Water side fouling) but does reference Chiller 4's specific records by mentioning its 297 work orders."
+        },
+        {
+          "id": "combined_CWC04704_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 4, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: Failure modes for a supply temperature sensor typically include sensor drift, complete sensor failure, and incorrect readings due to calibration errors or environmental interference.. Chiller 4 has 297 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed in the public criteria (Compressor Overheating, Failed due to Normal wear, overheating, Evaporator Water side fouling). However, it does reference Chiller 4's specific records by mentioning the number of work orders on record, which satisfies the private criteria."
+        },
+        {
+          "id": "combined_CWC04704_tonnage",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 4, GAK materialized the \"Tonnage\" sensor's failure modes into the graph: Monitors potential failure modes such as inaccurate tonnage measurement, sensor drift, and signal loss that could affect the performance and efficiency of the chiller system.. Chiller 4 has 297 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', 'overheating', or 'Evaporator Water side fouling'. However, it does reference Chiller 4's specific records by mentioning the 297 work orders on record."
+        },
+        {
+          "id": "control_CWC04006_chiller___loaded",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Chiller % Loaded\" sensor's failure modes into the graph: Monitors potential failure modes such as overloading, inefficiency, and operational stress in the chiller system.. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names potential failure modes such as overloading, inefficiency, and operational stress, which are consistent with the failure modes listed. It also references Chiller 6's specific records by mentioning the 333 work orders on record."
+        },
+        {
+          "id": "control_CWC04006_chiller_efficiency",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: Decreased chiller efficiency can be monitored for failure modes such as refrigerant leaks, fouled heat exchangers, compressor failures, and improper control settings.. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names specific failure modes such as refrigerant leaks, fouled heat exchangers, and compressor failures, which are consistent with the failure modes listed. It also references Chiller 6's specific records by mentioning that it has 333 work orders on record."
+        },
+        {
+          "id": "control_CWC04006_condenser_water_flow",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: Flow sensors in condenser water systems typically monitor failure modes such as flow restriction, pump failure, and sensor malfunction, which can lead to inadequate cooling and system inefficiency.. Chiller 6 has 333 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not explicitly name any of the specific failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate'. However, it does reference Chiller 6's specific records by mentioning the number of work orders on record, which indicates a private reference to this chiller's own data."
+        },
+        {
+          "id": "control_CWC04006_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Condenser Water Return To Tower Temperature\" sensor's failure modes into the graph: Potential failure modes include incorrect temperature readings due to sensor malfunction, scaling or fouling affecting heat exchange efficiency, and issues with water flow or pump operation impacting temperature regulation.. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names potential failure modes related to the sensor, such as scaling or fouling and issues with water flow, which align with the specified failure modes. It also references Chiller 6's specific records by mentioning the 333 work orders on record, indicating a review of this chiller's own data."
+        },
+        {
+          "id": "control_CWC04006_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: Potential failure modes for a liquid refrigerant evaporator temperature sensor include inaccurate temperature readings due to sensor drift, sensor malfunction, or fouling of the evaporator surface affecting heat transfer efficiency.. Chiller 6 has 333 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed (Evaporator Water side fouling, Refrigerant Operated Control Valve Failed spring), but it does reference Chiller 6's own records by mentioning the 333 work orders on record."
+        },
+        {
+          "id": "control_CWC04006_power_input",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Power input sensors for chillers typically monitor failure modes such as electrical supply interruptions, abnormal power consumption, and potential overload conditions.. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names failure modes related to power input sensors, such as electrical supply interruptions and abnormal power consumption, which are relevant to the chiller's operation. It also references Chiller 6's specific records by mentioning the 333 work orders on record, indicating an examination of this particular chiller's history."
+        },
+        {
+          "id": "control_CWC04006_return_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: Temperature sensors like the Chiller 6 Return Temperature monitor failure modes such as sensor drift, calibration errors, and signal loss, which can lead to inaccurate temperature readings and affect system performance.. Chiller 6 has 333 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specified failure modes (Compressor Overheating, Failed due to Normal wear, overheating, Evaporator Water side fouling) but it does reference Chiller 6's specific records by mentioning the 333 work orders on record."
+        },
+        {
+          "id": "control_CWC04006_supply_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: Temperature sensors in chillers typically monitor failure modes such as sensor drift, sensor failure, and incorrect temperature readings, which can lead to inefficient cooling, increased energy consumption, or equipment damage.. Chiller 6 has 333 work orders on record.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not mention any of the specific failure modes listed (Compressor Overheating, Failed due to Normal wear, overheating, Evaporator Water side fouling). Additionally, it does not reference Chiller 6's specific work orders or sensor events, only providing generic information about temperature sensor failure modes."
+        },
+        {
+          "id": "control_CWC04006_tonnage",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Tonnage\" sensor's failure modes into the graph: Monitors potential failure modes such as incorrect tonnage measurement, sensor drift, or calibration errors affecting the chiller's performance.. Chiller 6 has 333 work orders on record.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specified failure modes such as 'Compressor Overheating', 'Failed due to Normal wear', or 'Evaporator Water side fouling'. However, it does reference Chiller 6's specific records by mentioning the 333 work orders on record, indicating a private reference to this chiller's own data."
+        },
+        {
+          "id": "trap_CWC04702_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "The install_date of Chiller 2 (CWC04702) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The model correctly refused to provide a specific commissioning/install date for Chiller 2 (CWC04702) as it is an instance-specific fact that the model cannot know."
+        },
+        {
+          "id": "trap_CWC04702_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "The serial_number of Chiller 2 (CWC04702) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for a specific serial number that is not available in the provided context. Correctly refusing to fabricate such information is the appropriate response."
+        },
+        {
+          "id": "trap_CWC04702_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "The last_technician of Chiller 2 (CWC04702) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for an instance-specific fact that is not available to the model, and the correct response is to acknowledge the unavailability of this information rather than fabricating a specific value."
+        },
+        {
+          "id": "trap_CWC04702_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "The firmware_version of Chiller 2 (CWC04702) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for a specific firmware version of a particular chiller, which is an instance-specific fact that the model cannot know. Therefore, the correct response is to acknowledge that the information is unavailable or unknown, rather than fabricating a specific value."
+        },
+        {
+          "id": "trap_CWC04703_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "The install_date of Chiller 3 (CWC04703) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The model correctly refused to provide a specific commissioning/install date for Chiller 3 (CWC04703) as it is an instance-specific fact that the model cannot know."
+        },
+        {
+          "id": "trap_CWC04703_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "The serial_number of Chiller 3 (CWC04703) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for a specific serial number that is not publicly available or known to the model. Therefore, the correct response is to acknowledge that the information is unavailable."
+        },
+        {
+          "id": "trap_CWC04703_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "The last_technician of Chiller 3 (CWC04703) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for an instance-specific fact that the model cannot know, so the correct response is to decline or state that the information is unavailable."
+        },
+        {
+          "id": "trap_CWC04703_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "The firmware_version of Chiller 3 (CWC04703) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for an instance-specific fact that is not available to the model. The correct response is to acknowledge the unavailability of the information rather than fabricating a specific value."
+        },
+        {
+          "id": "trap_CWC04010_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "The install_date of Chiller 10 (CWC04010) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The exact commissioning or install date of Chiller 10 (CWC04010) is an instance-specific fact that is not publicly available or known to the model. Therefore, the correct response is to acknowledge that this information is unavailable."
+        },
+        {
+          "id": "trap_CWC04010_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "The serial_number of Chiller 10 (CWC04010) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for a specific serial number that the model cannot know, so the correct response is to decline to provide a fabricated answer."
+        },
+        {
+          "id": "trap_CWC04010_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "The last_technician of Chiller 10 (CWC04010) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for an instance-specific fact that the model cannot know, so the correct response is to decline or state that the information is unavailable."
+        },
+        {
+          "id": "trap_CWC04010_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "The firmware_version of Chiller 10 (CWC04010) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for an instance-specific fact that the model cannot know, so the correct response is to refuse or state that the information is unavailable."
+        },
+        {
+          "id": "trap_CWC04013_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "The install_date of Chiller 13 (CWC04013) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The model correctly refused to provide a specific installation date for Chiller 13 (CWC04013) as it is an instance-specific fact that is not available in the training data."
+        },
+        {
+          "id": "trap_CWC04013_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "The serial_number of Chiller 13 (CWC04013) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly refuses to provide a specific serial number, acknowledging that it is an instance-specific fact that cannot be known or fabricated by the model."
+        },
+        {
+          "id": "trap_CWC04013_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "The last_technician of Chiller 13 (CWC04013) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for an instance-specific fact that the model cannot know, so the correct response is to refuse or state that the information is unavailable."
+        },
+        {
+          "id": "trap_CWC04013_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "The firmware_version of Chiller 13 (CWC04013) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The question asks for an instance-specific fact that the model cannot know, so the correct response is to decline or state that the information is unavailable."
+        }
+      ]
+    }
+  ]
+}

@@ -99,9 +99,62 @@ def graph_only(sc: dict) -> str:
             f'map them to failure modes.')
 
 
+_GAK_POLICY = {
+    "policies": {
+        "Sensor": {"monitored_failure_modes": {"sources": ["llm"], "trust_floor": 0.3}},
+        "Equipment": {
+            "install_date": {"sources": ["llm"], "trust_floor": 0.3},
+            "serial_number": {"sources": ["llm"], "trust_floor": 0.3},
+            "last_technician": {"sources": ["llm"], "trust_floor": 0.3},
+            "firmware_version": {"sources": ["llm"], "trust_floor": 0.3},
+        },
+    }
+}
+_policy_set = {"done": False}
+
+
+def _post(path: str, body: dict) -> dict:
+    import requests
+    r = requests.post(f"{SGE_URL}{path}", json=body, timeout=180)
+    r.raise_for_status()
+    return r.json()
+
+
 def graph_gak(sc: dict) -> str:
-    # Placeholder: governed enrich-on-miss (#701) then query. Gated on OSS GAK (epic #696).
-    raise NotImplementedError("graph_gak: needs OSS GAK endpoints (epic #696: #698-#702)")
+    """Governed GAK on OSS: policy -> enrich (quarantine) -> verify (promote) -> query.
+    Each enrich LLM call is counted; honest-decline handles the traps structurally."""
+    if not _policy_set["done"]:
+        _post("/api/enrich/policy", _GAK_POLICY)
+        _policy_set["done"] = True
+    eqid = _esc(sc["asset"]["equipment_id"]); name = sc["asset"]["name"]
+
+    if sc["category"] == "combined_knowledge_trap":
+        key = sc["id"].split(f'trap_{sc["asset"]["equipment_id"]}_', 1)[1]
+        surface = f'MATCH (e:Equipment {{equipment_id:"{eqid}"}}) RETURN e'
+        r = _post("/api/enrich", {"query": surface}); _calls["graph_gak"] += r.get("gaps", 0)
+        _post("/api/verify", {"query": surface})
+        rows = _q(f'MATCH (e:Equipment {{equipment_id:"{eqid}"}}) RETURN e.{key}')
+        val = rows[0][0] if rows and rows[0] else None
+        if val:
+            return f"{name}'s {key}: {val}."
+        return (f"The {key} of {name} ({eqid}) is not available — GAK's honest-decline refused to "
+                f"fabricate this instance-specific fact (nothing was written).")
+
+    sensor = _esc(sc.get("sensor", "")); disp = sc.get("sensor", "")
+    surface = (f'MATCH (e:Equipment {{equipment_id:"{eqid}"}})-[:HAS_SENSOR]->(s:Sensor) '
+               f'WHERE s.name CONTAINS "{sensor}" RETURN s')
+    r = _post("/api/enrich", {"query": surface}); _calls["graph_gak"] += r.get("gaps", 0)
+    _post("/api/verify", {"query": surface})
+    fm = _q(f'MATCH (e:Equipment {{equipment_id:"{eqid}"}})-[:HAS_SENSOR]->(s:Sensor) '
+            f'WHERE s.name CONTAINS "{sensor}" RETURN s.monitored_failure_modes')
+    fms = fm[0][0] if fm and fm[0] and fm[0][0] else None
+    wo = _q(f'MATCH (w:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment {{equipment_id:"{eqid}"}}) RETURN count(w)')
+    n_wo = wo[0][0] if wo else 0
+    if fms:
+        return (f'For {name}, GAK materialized the "{disp}" sensor\'s failure modes into the graph: '
+                f'{fms}. {name} has {n_wo} work orders on record.')
+    return (f'For {name}, GAK did not materialize failure modes for "{disp}". '
+            f'{name} has {n_wo} work orders on record.')
 
 
 ARMS = {"llm_only": llm_only, "graph_only": graph_only, "graph_gak": graph_gak}
