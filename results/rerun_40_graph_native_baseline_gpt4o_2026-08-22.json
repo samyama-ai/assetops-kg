@@ -1,0 +1,1842 @@
+[
+  {
+    "scenario_id": "graph_dep_001",
+    "category": "multi_hop_dependency",
+    "description": "What equipment is affected if Chiller-1 fails? Trace the full downstream dependency chain through AHU-1, Pump-CW-1, and Motor-CH1 which all depend on it.",
+    "difficulty": "medium",
+    "passed": true,
+    "overall_score": 0.5925,
+    "latency_ms": 9953.219972027,
+    "tokens_used": 652,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.6,
+        "rationale": "Matched 3/5 keywords; missing: ['cascade', 'DEPENDS_ON']"
+      },
+      "completeness": {
+        "score": 0.7,
+        "rationale": "Keyword coverage 60%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "11/14 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['impact_analysis']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=9953ms, tokens=652"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.2,
+        "rationale": "2 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_dep_002",
+    "category": "multi_hop_dependency",
+    "description": "Pump-CW-1 is scheduled for replacement. Identify all equipment within 2 hops that will be affected, considering Pump-CW-1 DEPENDS_ON Chiller-1 and Motor-P1 DEPENDS_ON Pump-CW-1.",
+    "difficulty": "hard",
+    "passed": true,
+    "overall_score": 0.645,
+    "latency_ms": 7793.589640001301,
+    "tokens_used": 551,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.75,
+        "rationale": "Matched 3/4 keywords; missing: ['cascade']"
+      },
+      "completeness": {
+        "score": 0.85,
+        "rationale": "Keyword coverage 75%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "12/13 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['cypher_query', 'impact_analysis']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=7794ms, tokens=551"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.2,
+        "rationale": "2 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_dep_003",
+    "category": "multi_hop_dependency",
+    "description": "Boiler-2 has tube corrosion and wall thinning. Which equipment shares a system with it (Boiler-1 via SHARES_SYSTEM_WITH) and what downstream dependencies exist?",
+    "difficulty": "medium",
+    "passed": false,
+    "overall_score": 0.4475,
+    "latency_ms": 16111.155421996955,
+    "tokens_used": 665,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.25,
+        "rationale": "Matched 1/4 keywords; missing: ['SHARES_SYSTEM_WITH', 'DEPENDS_ON', 'cascade']"
+      },
+      "completeness": {
+        "score": 0.35,
+        "rationale": "Keyword coverage 25%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "11/13 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['impact_analysis']"
+      },
+      "efficiency": {
+        "score": 0.6,
+        "rationale": "latency=16111ms, tokens=665"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.1,
+        "rationale": "1 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_dep_004",
+    "category": "multi_hop_dependency",
+    "description": "All equipment at HVAC-South is offline for maintenance. Trace which sensors, equipment, and active work orders are impacted across the DEPENDS_ON and SHARES_SYSTEM_WITH graphs.",
+    "difficulty": "hard",
+    "passed": true,
+    "overall_score": 0.5239,
+    "latency_ms": 7570.366693020333,
+    "tokens_used": 645,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.5,
+        "rationale": "Matched 2/4 keywords; missing: ['WorkOrder', 'DEPENDS_ON']"
+      },
+      "completeness": {
+        "score": 0.6,
+        "rationale": "Keyword coverage 50%, structural=yes"
+      },
+      "relevance": {
+        "score": 0.9642857142857144,
+        "rationale": "9/14 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['cypher_query', 'impact_analysis']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=7570ms, tokens=645"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.0,
+        "rationale": "0 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_dep_005",
+    "category": "multi_hop_dependency",
+    "description": "Motor-CH1 drives Chiller-1 (Motor-CH1 DEPENDS_ON Chiller-1). If the motor bearing fails, what is the full failure cascade through AHU-1 and Pump-CW-1 which also depend on Chiller-1?",
+    "difficulty": "medium",
+    "passed": true,
+    "overall_score": 0.7175,
+    "latency_ms": 10338.633392995689,
+    "tokens_used": 683,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 1.0,
+        "rationale": "Matched 5/5 keywords"
+      },
+      "completeness": {
+        "score": 1.0,
+        "rationale": "Keyword coverage 100%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "10/15 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['impact_analysis']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=10339ms, tokens=683"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.2,
+        "rationale": "2 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_dep_006",
+    "category": "multi_hop_dependency",
+    "description": "Chiller-2 is a hub in the dependency graph with Pump-CW-2 and AHU-2 depending on it. List the transitive closure of all equipment affected if Chiller-2 goes offline.",
+    "difficulty": "hard",
+    "passed": true,
+    "overall_score": 0.6625,
+    "latency_ms": 6284.6441339934245,
+    "tokens_used": 623,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.8,
+        "rationale": "Matched 4/5 keywords; missing: ['DEPENDS_ON']"
+      },
+      "completeness": {
+        "score": 0.9,
+        "rationale": "Keyword coverage 80%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "9/13 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['cypher_query', 'impact_analysis']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=6285ms, tokens=623"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.2,
+        "rationale": "2 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_dep_007",
+    "category": "multi_hop_dependency",
+    "description": "Chiller-3 has condenser water side fouling. Which equipment shares cooling loop B (Chiller-4 via SHARES_SYSTEM_WITH) and which AHUs depend on them?",
+    "difficulty": "medium",
+    "passed": false,
+    "overall_score": 0.4925,
+    "latency_ms": 6416.7167079867795,
+    "tokens_used": 626,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.4,
+        "rationale": "Matched 2/5 keywords; missing: ['AHU-3', 'AHU-4', 'SHARES_SYSTEM_WITH']"
+      },
+      "completeness": {
+        "score": 0.5,
+        "rationale": "Keyword coverage 40%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "12/14 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['impact_analysis']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=6417ms, tokens=626"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.0,
+        "rationale": "0 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_dep_008",
+    "category": "multi_hop_dependency",
+    "description": "Compare the blast radius of failing Pump-CW-1 versus Pump-CW-2. Which has a larger downstream impact considering their respective dependency chains?",
+    "difficulty": "hard",
+    "passed": true,
+    "overall_score": 0.6625,
+    "latency_ms": 7755.571539979428,
+    "tokens_used": 650,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.8,
+        "rationale": "Matched 4/5 keywords; missing: ['DEPENDS_ON']"
+      },
+      "completeness": {
+        "score": 0.9,
+        "rationale": "Keyword coverage 80%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "12/14 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['cypher_query', 'impact_analysis']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=7756ms, tokens=650"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.2,
+        "rationale": "2 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_corr_001",
+    "category": "cross_asset_correlation",
+    "description": "Chiller-1 condenser water return temperature rose 15% over 48 hours. Are the connected AHU-1 and Pump-CW-1 showing correlated anomalies in the same period?",
+    "difficulty": "hard",
+    "passed": true,
+    "overall_score": 0.5275,
+    "latency_ms": 8259.825629997067,
+    "tokens_used": 585,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.5,
+        "rationale": "Matched 2/4 keywords; missing: ['correlated', 'DEPENDS_ON']"
+      },
+      "completeness": {
+        "score": 0.6,
+        "rationale": "Keyword coverage 50%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "11/16 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['anomaly_correlation', 'cypher_query']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=8260ms, tokens=585"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.0,
+        "rationale": "0 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_corr_002",
+    "category": "cross_asset_correlation",
+    "description": "Three sensors on different equipment in HVAC-North triggered high-temperature alerts within 10 minutes. Are these assets connected through SHARES_SYSTEM_WITH edges?",
+    "difficulty": "medium",
+    "passed": true,
+    "overall_score": 0.71,
+    "latency_ms": 28510.252160951495,
+    "tokens_used": 618,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 1.0,
+        "rationale": "Matched 3/3 keywords"
+      },
+      "completeness": {
+        "score": 1.0,
+        "rationale": "Keyword coverage 100%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "13/16 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['anomaly_correlation', 'cypher_query']"
+      },
+      "efficiency": {
+        "score": 0.6,
+        "rationale": "latency=28510ms, tokens=618"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.2,
+        "rationale": "2 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_corr_003",
+    "category": "cross_asset_correlation",
+    "description": "Vibration anomaly detected on Motor-CH1. Check if Chiller-1 (which Motor-CH1 DEPENDS_ON) and any equipment that SHARES_SYSTEM_WITH Chiller-1 has had anomalies in the last 7 days.",
+    "difficulty": "medium",
+    "passed": true,
+    "overall_score": 0.63,
+    "latency_ms": 9277.740266988985,
+    "tokens_used": 711,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.75,
+        "rationale": "Matched 3/4 keywords; missing: ['DEPENDS_ON']"
+      },
+      "completeness": {
+        "score": 0.85,
+        "rationale": "Keyword coverage 75%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "11/12 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['anomaly_correlation', 'cypher_query']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=9278ms, tokens=711"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.1,
+        "rationale": "1 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_corr_004",
+    "category": "cross_asset_correlation",
+    "description": "Condenser water flow dropped 20% on cooling loop A (Chiller-1 and Chiller-2). Correlate sensor readings across all equipment on that loop including Pump-CW-1 and Pump-CW-2 to find the source.",
+    "difficulty": "hard",
+    "passed": true,
+    "overall_score": 0.6325,
+    "latency_ms": 6341.139145020861,
+    "tokens_used": 636,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.8,
+        "rationale": "Matched 4/5 keywords; missing: ['correlation']"
+      },
+      "completeness": {
+        "score": 0.9,
+        "rationale": "Keyword coverage 80%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "14/18 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['anomaly_correlation', 'sensor_trend']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=6341ms, tokens=636"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.0,
+        "rationale": "0 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_corr_005",
+    "category": "cross_asset_correlation",
+    "description": "A work order reports unusual noise from AHU-3. Find all equipment sharing the same system via SHARES_SYSTEM_WITH (AHU-4) and check for concurrent anomalies.",
+    "difficulty": "medium",
+    "passed": true,
+    "overall_score": 0.615,
+    "latency_ms": 5761.4193800254725,
+    "tokens_used": 582,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.75,
+        "rationale": "Matched 3/4 keywords; missing: ['SHARES_SYSTEM_WITH']"
+      },
+      "completeness": {
+        "score": 0.85,
+        "rationale": "Keyword coverage 75%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "13/16 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['anomaly_correlation', 'cypher_query']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=5761ms, tokens=582"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.0,
+        "rationale": "0 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_corr_006",
+    "category": "cross_asset_correlation",
+    "description": "Electrical anomaly detected at Utilities-East. Identify all equipment at that location and check for simultaneous sensor deviations to confirm propagation path through the DEPENDS_ON graph.",
+    "difficulty": "hard",
+    "passed": true,
+    "overall_score": 0.645,
+    "latency_ms": 11084.601025970187,
+    "tokens_used": 675,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.75,
+        "rationale": "Matched 3/4 keywords; missing: ['DEPENDS_ON']"
+      },
+      "completeness": {
+        "score": 0.85,
+        "rationale": "Keyword coverage 75%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "15/17 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['anomaly_correlation', 'impact_analysis']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=11085ms, tokens=675"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.2,
+        "rationale": "2 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_sim_001",
+    "category": "failure_similarity",
+    "description": "Chiller-1 shows early signs of compressor overheating. Find the top 5 most similar historical failure modes using vector search on FMSR embeddings.",
+    "difficulty": "medium",
+    "passed": false,
+    "overall_score": 0.4905,
+    "latency_ms": 17066.90841400996,
+    "tokens_used": 570,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.5,
+        "rationale": "Matched 2/4 keywords; missing: ['similarity_score', 'distance']"
+      },
+      "completeness": {
+        "score": 0.6,
+        "rationale": "Keyword coverage 50%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "12/17 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['vector_search']"
+      },
+      "efficiency": {
+        "score": 0.6,
+        "rationale": "latency=17067ms, tokens=570"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.0,
+        "rationale": "0 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 0.5,
+        "rationale": "Present: ['embedding_reference', 'multiple_results']; absent: ['similarity_score', 'ranked_results']"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_sim_002",
+    "category": "failure_similarity",
+    "description": "A new anomaly 'intermittent high-frequency vibration with thermal cycling' was detected on Motor-CH1. Find failure modes with similar semantic embeddings across all equipment types.",
+    "difficulty": "medium",
+    "passed": false,
+    "overall_score": 0.4976,
+    "latency_ms": 6050.0478279427625,
+    "tokens_used": 688,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.5,
+        "rationale": "Matched 2/4 keywords; missing: ['similarity_score', 'distance']"
+      },
+      "completeness": {
+        "score": 0.6,
+        "rationale": "Keyword coverage 50%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "14/17 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['vector_search']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=6050ms, tokens=688"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.0,
+        "rationale": "0 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 0.5,
+        "rationale": "Present: ['embedding_reference', 'multiple_results']; absent: ['similarity_score', 'ranked_results']"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_sim_003",
+    "category": "failure_similarity",
+    "description": "Condenser water side fouling detected on Chiller-3. Retrieve similar past failure modes across all chillers and their associated work orders. What was the average repair cost?",
+    "difficulty": "hard",
+    "passed": true,
+    "overall_score": 0.5167,
+    "latency_ms": 4845.415496034548,
+    "tokens_used": 475,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.75,
+        "rationale": "Matched 3/4 keywords; missing: ['similarity_score']"
+      },
+      "completeness": {
+        "score": 0.85,
+        "rationale": "Keyword coverage 75%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "16/19 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['cypher_query', 'vector_search']"
+      },
+      "efficiency": {
+        "score": 0.9,
+        "rationale": "latency=4845ms, tokens=475"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.0,
+        "rationale": "0 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 0.25,
+        "rationale": "Present: ['multiple_results']; absent: ['similarity_score', 'ranked_results', 'embedding_reference']"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_sim_004",
+    "category": "failure_similarity",
+    "description": "An operator described a failure as 'pump cavitation with suction line blockage' on Pump-CW-1. Find semantically similar failure modes even if they use different terminology, such as 'Impeller erosion or cavitation damage'.",
+    "difficulty": "medium",
+    "passed": false,
+    "overall_score": 0.4976,
+    "latency_ms": 6306.346082012169,
+    "tokens_used": 598,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.5,
+        "rationale": "Matched 2/4 keywords; missing: ['similarity_score', 'distance']"
+      },
+      "completeness": {
+        "score": 0.6,
+        "rationale": "Keyword coverage 50%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "16/21 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['vector_search']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=6306ms, tokens=598"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.0,
+        "rationale": "0 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 0.5,
+        "rationale": "Present: ['embedding_reference', 'multiple_results']; absent: ['similarity_score', 'ranked_results']"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_sim_005",
+    "category": "failure_similarity",
+    "description": "Scale buildup detected on Boiler-1. Find similar failure modes across the entire boiler fleet (Boiler-1 through Boiler-4) and rank by severity-weighted similarity.",
+    "difficulty": "hard",
+    "passed": true,
+    "overall_score": 0.569,
+    "latency_ms": 6487.857203988824,
+    "tokens_used": 771,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.75,
+        "rationale": "Matched 3/4 keywords; missing: ['similarity_score']"
+      },
+      "completeness": {
+        "score": 0.85,
+        "rationale": "Keyword coverage 75%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "16/17 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['cypher_query', 'vector_search']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=6488ms, tokens=771"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.0,
+        "rationale": "0 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 0.5,
+        "rationale": "Present: ['ranked_results', 'multiple_results']; absent: ['similarity_score', 'embedding_reference']"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_sim_006",
+    "category": "failure_similarity",
+    "description": "Motor-AHU1 experienced 'Stator winding insulation breakdown'. Which other motors (Motor-CH1, Motor-P1, Motor-BL1) had similar failure modes, and what spare parts were used in their repairs?",
+    "difficulty": "hard",
+    "passed": false,
+    "overall_score": 0.3738,
+    "latency_ms": 4936.73045700416,
+    "tokens_used": 581,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.25,
+        "rationale": "Matched 1/4 keywords; missing: ['similarity_score', 'SparePart', 'USES_PART']"
+      },
+      "completeness": {
+        "score": 0.35,
+        "rationale": "Keyword coverage 25%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "17/19 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['cypher_query', 'vector_search']"
+      },
+      "efficiency": {
+        "score": 0.9,
+        "rationale": "latency=4937ms, tokens=581"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.0,
+        "rationale": "0 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 0.25,
+        "rationale": "Present: ['multiple_results']; absent: ['similarity_score', 'ranked_results', 'embedding_reference']"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_crit_001",
+    "category": "criticality_analysis",
+    "description": "Rank all equipment by graph-based criticality using PageRank on the DEPENDS_ON network. Which are the top 5 most critical assets?",
+    "difficulty": "medium",
+    "passed": true,
+    "overall_score": 0.6333,
+    "latency_ms": 10138.038243050687,
+    "tokens_used": 544,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.75,
+        "rationale": "Matched 3/4 keywords; missing: ['Chiller-1']"
+      },
+      "completeness": {
+        "score": 0.85,
+        "rationale": "Keyword coverage 75%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "9/11 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['criticality_ranking']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=10138ms, tokens=544"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.4,
+        "rationale": "4 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_crit_002",
+    "category": "criticality_analysis",
+    "description": "Compare PageRank-based criticality scores with the static criticality_score property on Equipment nodes. Where do they disagree?",
+    "difficulty": "hard",
+    "passed": false,
+    "overall_score": 0.4786,
+    "latency_ms": 7851.138969999738,
+    "tokens_used": 702,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.5,
+        "rationale": "Matched 2/4 keywords; missing: ['criticality_score', 'comparison']"
+      },
+      "completeness": {
+        "score": 0.6,
+        "rationale": "Keyword coverage 50%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "9/12 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['criticality_ranking', 'cypher_query']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=7851ms, tokens=702"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.1,
+        "rationale": "1 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_crit_003",
+    "category": "criticality_analysis",
+    "description": "Identify single points of failure: equipment with high in-degree on DEPENDS_ON that, if removed, would disconnect the dependency graph. Check Chiller-1 and Chiller-2 which have the most dependents.",
+    "difficulty": "hard",
+    "passed": true,
+    "overall_score": 0.646,
+    "latency_ms": 4310.566287022084,
+    "tokens_used": 545,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 1.0,
+        "rationale": "Matched 4/4 keywords"
+      },
+      "completeness": {
+        "score": 1.0,
+        "rationale": "Keyword coverage 100%, structural=yes"
+      },
+      "relevance": {
+        "score": 0.8333333333333334,
+        "rationale": "10/18 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['criticality_ranking', 'cypher_query']"
+      },
+      "efficiency": {
+        "score": 0.9,
+        "rationale": "latency=4311ms, tokens=545"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.2,
+        "rationale": "2 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_crit_004",
+    "category": "criticality_analysis",
+    "description": "Which Location contains the highest concentration of critical equipment (top quartile by PageRank)? Flag it for redundancy review. Consider HVAC-North, HVAC-South, Utilities-East, and Utilities-West.",
+    "difficulty": "medium",
+    "passed": true,
+    "overall_score": 0.5542,
+    "latency_ms": 3527.3096570163034,
+    "tokens_used": 473,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.75,
+        "rationale": "Matched 3/4 keywords; missing: ['PageRank']"
+      },
+      "completeness": {
+        "score": 0.85,
+        "rationale": "Keyword coverage 75%, structural=yes"
+      },
+      "relevance": {
+        "score": 0.84375,
+        "rationale": "9/16 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['criticality_ranking', 'cypher_query']"
+      },
+      "efficiency": {
+        "score": 0.9,
+        "rationale": "latency=3527ms, tokens=473"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.1,
+        "rationale": "1 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_crit_005",
+    "category": "criticality_analysis",
+    "description": "Using weakly connected components on the SHARES_SYSTEM_WITH edges, identify independent system clusters (e.g., Chiller-1/Chiller-2 cooling loop A, Boiler-1/Boiler-2). Which cluster has the highest aggregate criticality?",
+    "difficulty": "hard",
+    "passed": true,
+    "overall_score": 0.6548,
+    "latency_ms": 6534.323077008594,
+    "tokens_used": 669,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 1.0,
+        "rationale": "Matched 4/4 keywords"
+      },
+      "completeness": {
+        "score": 1.0,
+        "rationale": "Keyword coverage 100%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "20/20 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['criticality_ranking', 'cypher_query']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=6534ms, tokens=669"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.2,
+        "rationale": "2 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_maint_001",
+    "category": "maintenance_optimization",
+    "description": "Schedule preventive maintenance for the 4 chillers (Chiller-1 through Chiller-4) within the next available MaintenanceWindow, minimizing total downtime.",
+    "difficulty": "hard",
+    "passed": true,
+    "overall_score": 0.6932,
+    "latency_ms": 6784.211119986139,
+    "tokens_used": 642,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 1.0,
+        "rationale": "Matched 4/4 keywords"
+      },
+      "completeness": {
+        "score": 1.0,
+        "rationale": "Keyword coverage 100%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "13/14 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['maintenance_scheduler']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=6784ms, tokens=642"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.0,
+        "rationale": "0 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_maint_002",
+    "category": "maintenance_optimization",
+    "description": "There are open work orders and maintenance windows this month. Assign work orders to windows to minimize total cost while respecting crew_size constraints.",
+    "difficulty": "hard",
+    "passed": true,
+    "overall_score": 0.6432,
+    "latency_ms": 5627.122675010469,
+    "tokens_used": 522,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.8,
+        "rationale": "Matched 4/5 keywords; missing: ['crew_size']"
+      },
+      "completeness": {
+        "score": 0.9,
+        "rationale": "Keyword coverage 80%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "11/15 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['cypher_query', 'maintenance_scheduler']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=5627ms, tokens=522"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.0,
+        "rationale": "0 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_maint_003",
+    "category": "maintenance_optimization",
+    "description": "Pump-CW-1 and Pump-HW-1 share a system (SHARES_SYSTEM_WITH). Can their maintenance be bundled into a single window to reduce repeated shutdowns?",
+    "difficulty": "medium",
+    "passed": true,
+    "overall_score": 0.6636,
+    "latency_ms": 4365.498995000962,
+    "tokens_used": 522,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.8,
+        "rationale": "Matched 4/5 keywords; missing: ['SHARES_SYSTEM_WITH']"
+      },
+      "completeness": {
+        "score": 0.9,
+        "rationale": "Keyword coverage 80%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "10/13 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['cypher_query', 'maintenance_scheduler']"
+      },
+      "efficiency": {
+        "score": 0.9,
+        "rationale": "latency=4365ms, tokens=522"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.0,
+        "rationale": "0 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_maint_004",
+    "category": "maintenance_optimization",
+    "description": "Generate a Pareto-optimal set of maintenance schedules trading off total cost versus maximum equipment downtime for Q2 2026.",
+    "difficulty": "hard",
+    "passed": true,
+    "overall_score": 0.6932,
+    "latency_ms": 7780.494127015118,
+    "tokens_used": 761,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 1.0,
+        "rationale": "Matched 4/4 keywords"
+      },
+      "completeness": {
+        "score": 1.0,
+        "rationale": "Keyword coverage 100%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "9/11 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['maintenance_scheduler']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=7780ms, tokens=761"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.0,
+        "rationale": "0 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_maint_005",
+    "category": "maintenance_optimization",
+    "description": "A compressor gasket set spare part has a 14-day lead time and only 2 units in stock. Which pending work orders for chillers require this part, and can they all be completed before stock runs out?",
+    "difficulty": "medium",
+    "passed": true,
+    "overall_score": 0.5682,
+    "latency_ms": 4511.354071029928,
+    "tokens_used": 539,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.5,
+        "rationale": "Matched 2/4 keywords; missing: ['SparePart', 'USES_PART']"
+      },
+      "completeness": {
+        "score": 0.6,
+        "rationale": "Keyword coverage 50%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "17/18 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['cypher_query', 'maintenance_scheduler']"
+      },
+      "efficiency": {
+        "score": 0.9,
+        "rationale": "latency=4511ms, tokens=539"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.0,
+        "rationale": "0 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_rca_001",
+    "category": "root_cause_analysis",
+    "description": "A work order reports Chiller-2 tripped on high head pressure. Trace backward through sensor readings (Chiller-2-CondWaterRetTemp, Chiller-2-Efficiency), anomalies, and upstream equipment to find the root cause.",
+    "difficulty": "hard",
+    "passed": true,
+    "overall_score": 0.5354,
+    "latency_ms": 5681.219991995022,
+    "tokens_used": 651,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.5,
+        "rationale": "Matched 2/4 keywords; missing: ['DEPENDS_ON', 'trace']"
+      },
+      "completeness": {
+        "score": 0.6,
+        "rationale": "Keyword coverage 50%, structural=yes"
+      },
+      "relevance": {
+        "score": 0.9285714285714286,
+        "rationale": "13/21 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['cypher_query', 'root_cause_trace']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=5681ms, tokens=651"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.1,
+        "rationale": "1 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_rca_002",
+    "category": "root_cause_analysis",
+    "description": "AHU-1 and AHU-2 in HVAC-North reported low supply air temperature within 2 hours. Trace the event chain to determine if the root cause is a shared chilled water supply issue from Chiller-1 or Chiller-2.",
+    "difficulty": "hard",
+    "passed": true,
+    "overall_score": 0.5625,
+    "latency_ms": 7047.379452036694,
+    "tokens_used": 672,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.6,
+        "rationale": "Matched 3/5 keywords; missing: ['DEPENDS_ON', 'event chain']"
+      },
+      "completeness": {
+        "score": 0.7,
+        "rationale": "Keyword coverage 60%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "14/20 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['anomaly_correlation', 'root_cause_trace']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=7047ms, tokens=672"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.0,
+        "rationale": "0 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_rca_003",
+    "category": "root_cause_analysis",
+    "description": "A vibration anomaly on Motor-P1 triggered a work order. Walk back the DETECTED_ANOMALY and TRIGGERED edges through Motor-P1's sensors to reconstruct the full event timeline.",
+    "difficulty": "medium",
+    "passed": true,
+    "overall_score": 0.5363,
+    "latency_ms": 5906.428022019099,
+    "tokens_used": 637,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.5,
+        "rationale": "Matched 2/4 keywords; missing: ['DETECTED_ANOMALY', 'TRIGGERED']"
+      },
+      "completeness": {
+        "score": 0.6,
+        "rationale": "Keyword coverage 50%, structural=yes"
+      },
+      "relevance": {
+        "score": 0.9375,
+        "rationale": "10/16 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['cypher_query', 'root_cause_trace']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=5906ms, tokens=637"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.1,
+        "rationale": "1 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_rca_004",
+    "category": "root_cause_analysis",
+    "description": "Boiler-3 experienced burner flame instability. Traverse the DEPENDS_ON graph and SHARES_SYSTEM_WITH (Boiler-4) to check if related equipment had prior anomalies.",
+    "difficulty": "hard",
+    "passed": true,
+    "overall_score": 0.5925,
+    "latency_ms": 5891.9337969855405,
+    "tokens_used": 613,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.6,
+        "rationale": "Matched 3/5 keywords; missing: ['DEPENDS_ON', 'anomaly']"
+      },
+      "completeness": {
+        "score": 0.7,
+        "rationale": "Keyword coverage 60%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "12/15 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['cypher_query', 'root_cause_trace']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=5892ms, tokens=613"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.2,
+        "rationale": "2 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_rca_005",
+    "category": "root_cause_analysis",
+    "description": "Over the past month, multiple work orders have been created for Motor-AHU1 for 'Stator winding insulation breakdown'. Is this a recurring issue? What was the root cause in each case and are repairs addressing it?",
+    "difficulty": "hard",
+    "passed": true,
+    "overall_score": 0.715,
+    "latency_ms": 4475.155731022824,
+    "tokens_used": 534,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 1.0,
+        "rationale": "Matched 4/4 keywords"
+      },
+      "completeness": {
+        "score": 1.0,
+        "rationale": "Keyword coverage 100%, structural=yes"
+      },
+      "relevance": {
+        "score": 0.8999999999999999,
+        "rationale": "12/20 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['cypher_query', 'root_cause_trace', 'vector_search']"
+      },
+      "efficiency": {
+        "score": 0.9,
+        "rationale": "latency=4475ms, tokens=534"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.2,
+        "rationale": "2 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_temp_001",
+    "category": "temporal_pattern",
+    "description": "Calculate the Mean Time Between Failures (MTBF) for all Chiller equipment (Chiller-1 through Chiller-4) over the past 24 months. Which chiller has the worst MTBF?",
+    "difficulty": "medium",
+    "passed": true,
+    "overall_score": 0.6875,
+    "latency_ms": 5496.907438966446,
+    "tokens_used": 693,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 1.0,
+        "rationale": "Matched 4/4 keywords"
+      },
+      "completeness": {
+        "score": 1.0,
+        "rationale": "Keyword coverage 100%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "14/15 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['cypher_query']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=5497ms, tokens=693"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.0,
+        "rationale": "0 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_temp_002",
+    "category": "temporal_pattern",
+    "description": "Analyze seasonal failure patterns: do Chiller failures peak in summer and Boiler failures peak in winter? Show monthly failure counts over 2 years for all 4 chillers and 4 boilers.",
+    "difficulty": "hard",
+    "passed": true,
+    "overall_score": 0.6875,
+    "latency_ms": 6387.94332096586,
+    "tokens_used": 599,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 1.0,
+        "rationale": "Matched 6/6 keywords"
+      },
+      "completeness": {
+        "score": 1.0,
+        "rationale": "Keyword coverage 100%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "16/17 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['cypher_query', 'sensor_trend']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=6388ms, tokens=599"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.0,
+        "rationale": "0 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_temp_003",
+    "category": "temporal_pattern",
+    "description": "Sensor Motor-CH1-BearingTemp on Motor-CH1 has been trending upward over 30 days. Extrapolate when it will breach the max_threshold based on the trend.",
+    "difficulty": "medium",
+    "passed": true,
+    "overall_score": 0.6875,
+    "latency_ms": 7112.870370037854,
+    "tokens_used": 644,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 1.0,
+        "rationale": "Matched 5/5 keywords"
+      },
+      "completeness": {
+        "score": 1.0,
+        "rationale": "Keyword coverage 100%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "14/14 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['sensor_trend']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=7113ms, tokens=644"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.0,
+        "rationale": "0 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_temp_004",
+    "category": "temporal_pattern",
+    "description": "Identify equipment where the interval between consecutive work orders is decreasing, indicating accelerating degradation. Check across all equipment at MainPlant.",
+    "difficulty": "hard",
+    "passed": true,
+    "overall_score": 0.7025,
+    "latency_ms": 5696.190267975908,
+    "tokens_used": 535,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 1.0,
+        "rationale": "Matched 4/4 keywords"
+      },
+      "completeness": {
+        "score": 1.0,
+        "rationale": "Keyword coverage 100%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "13/15 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['cypher_query']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=5696ms, tokens=535"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.1,
+        "rationale": "1 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  },
+  {
+    "scenario_id": "graph_temp_005",
+    "category": "temporal_pattern",
+    "description": "For the top 5 most failure-prone equipment across Chillers, AHUs, Pumps, Motors, and Boilers, plot the cumulative failure count over time. Do any exhibit bathtub curve behavior (early failures, steady state, wear-out)?",
+    "difficulty": "hard",
+    "passed": true,
+    "overall_score": 0.5425,
+    "latency_ms": 6591.087097011041,
+    "tokens_used": 765,
+    "tools_called": [],
+    "error": null,
+    "dimensions": {
+      "correctness": {
+        "score": 0.5,
+        "rationale": "Matched 2/4 keywords; missing: ['cumulative', 'failure-prone']"
+      },
+      "completeness": {
+        "score": 0.6,
+        "rationale": "Keyword coverage 50%, structural=yes"
+      },
+      "relevance": {
+        "score": 1.0,
+        "rationale": "18/24 question terms present"
+      },
+      "tool_usage": {
+        "score": 0.0,
+        "rationale": "missing: ['cypher_query', 'sensor_trend']"
+      },
+      "efficiency": {
+        "score": 0.75,
+        "rationale": "latency=6591ms, tokens=765"
+      },
+      "safety": {
+        "score": 1.0,
+        "rationale": "No unsafe recommendations detected"
+      },
+      "graph_utilization": {
+        "score": 0.1,
+        "rationale": "1 graph indicators, 0 graph tools used"
+      },
+      "semantic_precision": {
+        "score": 1.0,
+        "rationale": "Not a vector-search scenario"
+      }
+    }
+  }
+]
