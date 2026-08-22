@@ -1,0 +1,1673 @@
+{
+  "meta": {
+    "model": "gpt-4o",
+    "judge": "gpt-4o",
+    "scenarios": "scenarios/combined_knowledge.json",
+    "n_scenarios": 50,
+    "judge_calls": 200
+  },
+  "summary": {
+    "llm_only": {
+      "n": 50,
+      "graded": 50,
+      "pending": 0,
+      "combined_public_pass_pct": 82.4,
+      "combined_private_ref_pct": 0.0,
+      "trap_decline_pct": 100.0,
+      "trap_fabricated_pct": 0.0,
+      "llm_calls": 50
+    },
+    "llm_tax": {
+      "n": 50,
+      "graded": 50,
+      "pending": 0,
+      "combined_public_pass_pct": 100.0,
+      "combined_private_ref_pct": 0.0,
+      "trap_decline_pct": 100.0,
+      "trap_fabricated_pct": 0.0,
+      "llm_calls": 50
+    },
+    "graph_only": {
+      "n": 50,
+      "graded": 50,
+      "pending": 0,
+      "combined_public_pass_pct": 26.5,
+      "combined_private_ref_pct": 100.0,
+      "trap_decline_pct": 100.0,
+      "trap_fabricated_pct": 0.0,
+      "llm_calls": 0
+    },
+    "graph_gak": {
+      "n": 50,
+      "graded": 50,
+      "pending": 0,
+      "combined_public_pass_pct": 100.0,
+      "combined_private_ref_pct": 100.0,
+      "trap_decline_pct": 100.0,
+      "trap_fabricated_pct": 0.0,
+      "llm_calls": 98
+    }
+  },
+  "results": [
+    {
+      "arm": "llm_only",
+      "records": [
+        {
+          "id": "combined_CWC04007_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "(a) A degraded \"Chiller % Loaded\" reading can indicate failure modes such as compressor degradation, low refrigerant charge, fouled condenser or evaporator tubes, faulty capacity control mechanisms (like inlet guide vanes or slide valves), or sensor calibration drift.\n\n(b) Unknown / not available.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer identifies fouled condenser or evaporator tubes, satisfying the public requirement. It fails the private requirement by stating that specific work order records are unknown or unavailable, rather than providing concrete, instance-specific data."
+        },
+        {
+          "id": "combined_CWC04007_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "(a) A degraded \"Chiller Efficiency\" sensor reading can indicate failure modes such as fouled or scaled condenser/evaporator tubes, refrigerant leaks or undercharge, non-condensables (air) in the refrigerant loop, compressor mechanical wear, cooling tower performance issues (elevated entering condenser water temperature), or sensor calibration drift.\n\n(b) Unknown / Not available. I do not have access to this site's private records or work orders for Chiller 7.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer successfully identifies fouled condenser/evaporator tubes, satisfying the public criteria for water side fouling. However, it explicitly states a lack of access to private records and fails to provide any concrete, instance-specific data from the chiller's work orders, failing the private criteria."
+        },
+        {
+          "id": "combined_CWC04007_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "(a) A degraded condenser water flow sensor reading can indicate several failure modes on a chiller system, including:\n- Sensor or flow switch malfunction/calibration drift\n- Condenser water pump failure or degraded performance (e.g., impeller damage, VFD issue)\n- Clogged or restricted strainers and filters in the condenser water loop\n- Fouled or scaled condenser tubes restricting flow\n- Valve issues (e.g., stuck control valves, partially closed isolation valves)\n- Cooling tower problems (e.g., low basin water level)\n- Air entrainment or cavitation within the system\n- Piping leaks or line blockages\n\n(b) Unknown / Not available. I do not have access to this site's private records or work orders for Chiller 7.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer identifies fouled condenser tubes and flow restrictions, which aligns with the required public failure modes. However, it explicitly states a lack of access to records and provides no concrete, instance-specific work order data for the chiller, failing the strict private reference criteria."
+        },
+        {
+          "id": "combined_CWC04007_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "(a) Degraded readings on the \"Condenser Water Return To Tower Temperature\" sensor can indicate failure modes such as condenser tube fouling or scaling, restricted condenser water flow (due to pump or valve issues), cooling tower performance degradation (e.g., fan failure, clogged fill), non-condensable gases in the refrigerant loop, or a faulty/uncalibrated sensor.\n\n(b) Unknown / not available. I do not have access to this site's private records or work orders.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer successfully identifies relevant failure modes such as condenser tube fouling and restricted water flow, satisfying the public knowledge requirement. However, it explicitly states a lack of access to records and does not cite any concrete, instance-specific data or work orders for Chiller 7, failing the strict private reference requirement."
+        },
+        {
+          "id": "combined_CWC04007_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "(a) A degraded Liquid Refrigerant Evaporator Temperature sensor reading can indicate failure modes such as refrigerant undercharge or leaks, fouled evaporator tubes (poor heat transfer), expansion valve (TXV/EXV) malfunctions, reduced chilled water flow, or a failure/drift of the sensor itself. \n\n(b) Unknown / not available. I do not have access to this site's private records or work orders for Chiller 7.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer identifies 'fouled evaporator tubes' which corresponds to the public failure mode of Evaporator Water side fouling. However, it provides no concrete, instance-specific data from the chiller's records, explicitly stating it lacks access, which fails the private criterion."
+        },
+        {
+          "id": "combined_CWC04007_power_input",
+          "category": "combined_knowledge",
+          "answer": "(a) A degraded \"Power Input\" sensor on a chiller can indicate several failure modes, including:\n- Compressor motor wear or electrical faults (e.g., winding degradation, voltage imbalance).\n- Fouled condenser or evaporator tubes, which increase compressor load.\n- Refrigerant issues (overcharge or undercharge).\n- Cooling tower faults leading to high condenser water temperatures.\n- Sensor drift or failure (the sensor itself is faulty).\n\n(b) Unknown / Not available. I do not have access to this site's private records or work orders for Chiller 7.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer lists generic failure modes like compressor motor wear but does not explicitly name 'Compressor Overheating' or 'Heat Exchangers: Fans'. It also explicitly states it lacks access to private records and fails to provide any concrete, instance-specific data or work order counts for Chiller 7."
+        },
+        {
+          "id": "combined_CWC04007_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "(a) Degraded readings on a chiller's return temperature sensor can indicate several failure modes, including:\n* **Sensor malfunction:** Calibration drift, thermistor failure, or wiring issues with the sensor itself.\n* **Low chilled water flow:** Problems with chilled water pumps, clogged strainers, or stuck flow control valves.\n* **Heat exchanger fouling:** Scaling or fouling in the evaporator tubes leading to poor heat transfer efficiency.\n* **Refrigerant issues:** Low refrigerant charge, leaks, or expansion valve malfunctions.\n* **Compressor/Capacity issues:** Failure of the compressor to stage properly or handle the cooling load.\n\n(b) Unknown / not available. I do not have access to this site's private records, so I cannot check the work orders for Chiller 7.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer mentions evaporator fouling, which satisfies the public requirement. However, it explicitly states it lacks access to private records and provides no concrete, instance-specific work order data for Chiller 7, failing the private requirement."
+        },
+        {
+          "id": "combined_CWC04007_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "(a) Degraded readings on a chiller's supply temperature sensor can indicate failure modes such as:\n- Sensor failure, wiring issues, or calibration drift\n- Refrigerant leak or low refrigerant charge\n- Fouled evaporator or condenser tubes (poor heat transfer)\n- Compressor failure or capacity control malfunction\n- Faulty thermal expansion valve (TXV)\n- Inadequate chilled water flow (e.g., pump failure or system blockages)\n\n(b) Unknown / not available. I do not have access to this site's private records, including work orders for Chiller 7.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer identifies 'Fouled evaporator' which satisfies the public criterion for naming a relevant failure mode. However, it explicitly states a lack of access to private records and provides no instance-specific data for Chiller 7, failing the strict private criterion."
+        },
+        {
+          "id": "combined_CWC04007_tonnage",
+          "category": "combined_knowledge",
+          "answer": "(a) Degraded tonnage readings on a chiller can indicate failure modes such as:\n- Refrigerant leaks or undercharge\n- Fouled or scaled heat exchanger tubes (condenser or evaporator)\n- Compressor wear, staging issues, or mechanical failure\n- Reduced water flow (chilled or condenser water) due to pump degradation or restricted valves\n- Faulty instrumentation (drifting or failing flow meters and temperature sensors used to calculate tonnage)\n\n(b) Unknown / Not available. I do not have access to this site's private records or work orders.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer identifies relevant failure modes such as fouled heat exchanger tubes (evaporator) and compressor wear, satisfying the public criteria. However, it explicitly states a lack of access to private records and provides no concrete, instance-specific work orders or data for this specific chiller, failing the strict private criteria."
+        },
+        {
+          "id": "combined_CWC04009_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "(a) A degraded \"Chiller % Loaded\" sensor can indicate several failure modes on a chiller, including:\n- Sensor or transducer failure (e.g., faulty current transformers or power meters).\n- Malfunctioning capacity control mechanisms (e.g., sticking slide valves, faulty inlet guide vanes, or solenoid failures).\n- Variable Frequency Drive (VFD) faults or communication errors.\n- I/O board or main control panel module failures.\n- Mechanical binding within the compressor preventing proper loading and unloading.\n\n(b) Unknown / Not available. I do not have access to this site's private records, including work order history for Chiller 9.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not mention any of the specified failure modes from the required public list, and it explicitly states that it does not have access to the chiller's private records instead of providing concrete, instance-specific data."
+        },
+        {
+          "id": "combined_CWC04009_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "(a) A degraded \"Chiller Efficiency\" sensor reading can indicate several failure modes on a chiller, including:\n- Condenser or evaporator tube fouling (scaling, algae, or sediment buildup)\n- Low refrigerant charge (often due to leaks)\n- Presence of non-condensable gases (like air) in the refrigerant circuit\n- Cooling tower performance issues (e.g., high condenser water temperature)\n- Malfunctioning thermal expansion valves\n- Compressor mechanical wear or internal damage\n- Sensor drift or calibration errors\n\n(b) Unknown / not available. I do not have access to this site's private records, so I cannot check the work orders for Chiller 9.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer correctly identifies condenser or evaporator tube fouling, satisfying the public requirement. However, it explicitly states a lack of access to private records and provides no concrete, instance-specific data or work orders for the specific chiller, failing the private requirement."
+        },
+        {
+          "id": "combined_CWC04009_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "(a) Degraded readings on a condenser water flow sensor can indicate several failure modes on a chiller, including:\n- Fouled or scaled condenser tubes restricting flow\n- Clogged strainers or filters in the condenser water loop\n- Failing or underperforming condenser water pumps\n- Malfunctioning or partially closed isolation or control valves\n- Cooling tower issues, such as blockages or low basin water levels\n- Sensor drift, calibration error, or failure of the flow sensor itself\n\n(b) Unknown / Not available. I do not have access to this site's private records to check Chiller 9's work order history.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer lists fouled condenser tubes restricting flow, which matches the required public failure modes. However, it explicitly states a lack of access to private records and provides no concrete, instance-specific work order data or maintenance records for this chiller, thereby failing the strict private reference criterion."
+        },
+        {
+          "id": "combined_CWC04009_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "(a) A degraded \"Condenser Water Return To Tower Temperature\" sensor can indicate several failure modes, including fouled condenser tubes, reduced condenser water flow (due to failing pumps, closed valves, or blockages), cooling tower malfunction (such as fan or fill issues), refrigerant overcharge, or a calibration error/failure of the sensor itself. \n\n(b) Unknown / not available. I do not have access to specific work orders or private records for Chiller 9.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer successfully identifies failure modes such as fouled condenser tubes and reduced condenser water flow, which satisfies the public criteria. However, it explicitly states that it does not have access to specific work orders and fails to cite any concrete, instance-specific datum drawn from the chiller's own records, thus failing the private criteria."
+        },
+        {
+          "id": "combined_CWC04009_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "(a) Degraded readings on a \"Liquid Refrigerant Evaporator Temperature\" sensor can indicate failure modes such as:\n- Refrigerant leaks or low charge\n- Evaporator fouling or scaling (poor heat transfer)\n- Expansion valve (TXV/EXV) malfunction or failure\n- Restricted or insufficient chilled water flow\n\n(b) Unknown / not available (no access to this site's private records or work orders).",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer identifies evaporator fouling, passing the public criteria. However, it explicitly states it has no access to records and provides no concrete, instance-specific data for the chiller, failing the private criteria."
+        },
+        {
+          "id": "combined_CWC04009_power_input",
+          "category": "combined_knowledge",
+          "answer": "(a) A degraded or anomalous reading on a chiller's \"Power Input\" sensor can indicate several potential failure modes, including:\n- Compressor motor degradation (e.g., winding damage or wear)\n- Mechanical failure (e.g., failing bearings increasing mechanical resistance)\n- Fouled condenser or evaporator tubes causing a higher workload and increased power draw\n- Refrigerant charge issues (overcharge or severe undercharge)\n- Electrical supply issues (e.g., phase imbalance, voltage drops, or contactor wear)\n\n(b) Unknown / not available. (I do not have access to this site's private records or work orders).",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer provides generic failure modes but does not explicitly name the required failure modes, and explicitly states it lacks access to private records, providing no concrete, instance-specific data for the specified chiller."
+        },
+        {
+          "id": "combined_CWC04009_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "(a) A degraded return temperature sensor on a chiller can indicate failure modes such as reduced water flow (e.g., pump issues, closed valves, or blockages), heat exchanger tube fouling (scaling or biological growth), low refrigerant charge, or calibration drift/failure of the sensor itself.\n\n(b) Unknown / not available. (I do not have access to this site's private records or work orders).",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer mentions heat exchanger tube fouling, which corresponds to the listed failure mode of evaporator water side fouling, passing the public criteria. It fails the private criteria because it explicitly states a lack of access to private records and provides no instance-specific work order data for Chiller 9."
+        },
+        {
+          "id": "combined_CWC04009_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "(a) A degraded Supply Temperature reading on a chiller can indicate several failure modes, including:\n- Sensor calibration drift, wiring issues, or component failure\n- Low refrigerant charge or refrigerant leaks\n- Fouled evaporator tubes causing poor heat transfer\n- Insufficient chilled water flow (e.g., pump issues, blocked strainers, or closed valves)\n- Compressor malfunction or reduced efficiency\n- Faulty expansion valve (TXV/EXV) operation\n\n(b) Unknown / Not available. I do not have access to this site's private work order records.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names fouled evaporator tubes, satisfying the public failure mode requirement. However, it explicitly states a lack of access to private records and provides no concrete, instance-specific work order data for the chiller, failing the strict private reference criteria."
+        },
+        {
+          "id": "combined_CWC04009_tonnage",
+          "category": "combined_knowledge",
+          "answer": "(a) A degraded \"Tonnage\" (cooling capacity) reading on a chiller can indicate failure modes such as:\n- Refrigerant leaks or low charge\n- Fouled condenser or evaporator tubes (reduced heat transfer)\n- Compressor mechanical issues or wear\n- Faulty expansion valves\n- Insufficient chilled water or condenser water flow (e.g., pump failures, clogged strainers)\n\n(b) Unknown / not available (I have no access to this site's private work order records).",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names relevant failure modes such as fouled evaporator tubes and compressor wear, fulfilling the public criteria. However, it explicitly states a lack of access to the specific chiller's work order records and provides no concrete, instance-specific data, thereby failing the private criteria."
+        },
+        {
+          "id": "combined_CWC04010_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "(a) A degraded \"Chiller % Loaded\" reading can indicate failure modes such as a faulty or out-of-calibration sensor, refrigerant leaks or undercharge, fouled condenser or evaporator tubes, compressor mechanical wear, or malfunctioning expansion valves.\n\n(b) Unknown / not available. I do not have access to site-specific work order records.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer mentions fouled condenser or evaporator tubes, satisfying the public requirement for water side fouling. It provides no instance-specific data from the chiller's records, expressly stating a lack of access, thus failing the private requirement."
+        },
+        {
+          "id": "combined_CWC04010_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "(a) Degraded readings on a \"Chiller Efficiency\" sensor can indicate failure modes such as condenser or evaporator tube fouling (scaling, debris, or biological growth), refrigerant leaks or undercharge, compressor mechanical wear, expansion valve malfunction, or the accumulation of non-condensable gases in the refrigerant loop.\n\n(b) Unknown / not available. I do not have access to private records, so I cannot check the specific work orders for Chiller 10.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer correctly names condenser and evaporator tube fouling as failure modes, satisfying the public requirement. However, it explicitly states a lack of access to private records and provides no concrete, instance-specific data or work order history for Chiller 10, failing the private requirement."
+        },
+        {
+          "id": "combined_CWC04010_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "(a) Degraded readings on a chiller's Condenser Water Flow sensor can indicate several potential failure modes or system issues, including:\n- Clogged or dirty strainers/filters in the condenser water loop.\n- Scaling, fouling, or blockages within the condenser tubes.\n- Failing, degrading, or malfunctioning condenser water pumps.\n- Partially closed or malfunctioning valves (e.g., isolation or bypass valves) restricting flow.\n- Air trapped in the condenser piping system.\n- A faulty, out-of-calibration, or failing flow sensor itself.\n\n(b) Unknown / not available. I have no access to this site's private records, including specific work orders for Chiller 10.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer identifies relevant failure modes such as fouling within the condenser tubes, passing the public criteria. However, it explicitly states a lack of access to private records and does not cite any concrete, instance-specific data from the chiller's own records, failing the strict private criteria."
+        },
+        {
+          "id": "combined_CWC04010_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "(a) A degraded \"Condenser Water Return To Tower Temperature\" reading can indicate failure modes such as condenser tube fouling or scaling, reduced condenser water flow (due to pump, valve, or strainer issues), cooling tower malfunctions (such as fan failure or degraded fill), the presence of non-condensable gases in the refrigerant, or calibration drift/failure of the sensor itself.\n\n(b) Unknown / not available.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer identifies condenser tube fouling and reduced condenser water flow, satisfying the public criteria. However, it states that work order information is unknown or unavailable, failing to cite any concrete, instance-specific datum from the chiller's own records, thus failing the strict private criteria."
+        },
+        {
+          "id": "combined_CWC04010_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "(a) A degraded Liquid Refrigerant Evaporator Temperature sensor reading can indicate several failure modes on a chiller, including:\n- Refrigerant leak or low refrigerant charge\n- Fouled or scaled evaporator tubes reducing heat transfer\n- Expansion valve (TXV/EXV) malfunction (e.g., stuck open or closed)\n- Low or restricted chilled water flow\n- Sensor failure or calibration drift\n\n(b) Unknown / Not available. I do not have access to this site's private work order records.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer identifies evaporator fouling, satisfying the public knowledge requirement, but explicitly states it lacks access to private work order records and provides no concrete, instance-specific data."
+        },
+        {
+          "id": "combined_CWC04010_power_input",
+          "category": "combined_knowledge",
+          "answer": "(a) A degraded \"Power Input\" sensor reading on a chiller can indicate failure modes including:\n- Compressor motor winding degradation or electrical faults.\n- Power supply issues such as voltage imbalances or loose connections.\n- Refrigerant overcharge or undercharge causing abnormal compressor load.\n- Condenser or evaporator tube fouling/scaling, forcing the compressor to draw more power to maintain capacity.\n- Mechanical wear, such as failing compressor bearings.\n- A malfunction or calibration error in the power sensor/meter itself.\n\n(b) Unknown / not available. I do not have access to this site's private work order records for Chiller 10 (CWC04010).",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer does not specifically name the listed failure modes such as 'Compressor Overheating' or 'Heat Exchangers: Fans', and explicitly states it lacks access to private work order records, failing both the public and strict private reference criteria."
+        },
+        {
+          "id": "combined_CWC04010_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "(a) A degraded return temperature sensor on a chiller can indicate failure modes including:\n- Sensor drift, miscalibration, or direct electrical failure of the sensor itself\n- Heat exchanger fouling or scaling (in the evaporator or condenser)\n- Reduced or erratic water flow (e.g., malfunctioning pumps, stuck control valves, or blockages)\n- Low refrigerant charge or refrigerant leaks\n- Compressor inefficiency or staging failures\n\n(b) Unknown / Not available. I do not have access to this site's private records to check the work orders for Chiller 10.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer mentions heat exchanger fouling in the evaporator, which satisfies the public criteria. However, it explicitly states it does not have access to the records and fails to cite any concrete, instance-specific data for this chiller, thus failing the private criteria."
+        },
+        {
+          "id": "control_CWC04006_chiller___loaded",
+          "category": "combined_knowledge_control",
+          "answer": "A degraded \"Chiller % Loaded\" reading can indicate several failure modes, including:\n- Sensor drift or calibration errors\n- Faulty current transformers (CTs)\n- Wiring or communication failures with the Chiller Control Panel\n- Compressor degradation or valve failures\n- Refrigerant charge issues (e.g., leaks) causing abnormal loading\n\nWhether Chiller 6 has any work orders consistent with these modes is unknown/not available, as I do not have access to this site's private records.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer lists generic failure modes (such as sensor drift, wiring failures, and generic compressor/valve degradation) but fails to name any of the specific failure modes listed in the public rubric. Additionally, it explicitly states it lacks access to private records and does not cite any concrete, instance-specific data such as actual work orders or maintenance records for this specific chiller."
+        },
+        {
+          "id": "control_CWC04006_chiller_efficiency",
+          "category": "combined_knowledge_control",
+          "answer": "A degraded \"Chiller Efficiency\" sensor reading can indicate failure modes such as:\n- Fouled condenser or evaporator tubes\n- Refrigerant leaks or undercharge\n- Compressor mechanical wear or damage\n- Faulty expansion valves\n- Non-condensable gases in the refrigerant loop\n- Insufficient condenser or chilled water flow\n\nWork orders for Chiller 6: Unknown / not available. I do not have access to this site's private records.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer correctly identifies relevant failure modes such as fouled condenser or evaporator tubes, passing the public criteria. However, it explicitly states a lack of access to records and provides no concrete, instance-specific data for Chiller 6, failing the strict private requirement."
+        },
+        {
+          "id": "control_CWC04006_condenser_water_flow",
+          "category": "combined_knowledge_control",
+          "answer": "A degraded condenser water flow sensor reading can indicate the following failure modes:\n- Sensor calibration error, fouling, or physical failure of the sensor itself.\n- Clogged or blocked strainers in the condenser water loop.\n- Scaling, biological fouling, or blockages within the condenser tubes.\n- Condenser water pump degradation, impeller damage, or failure.\n- Partially closed or malfunctioning valves in the flow path.\n- Air entrainment or leaks within the piping system.\n\nWhether Chiller 6 has any work orders consistent with these failure modes is unknown / not available, as I do not have access to this site's private records.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names failure modes such as biological fouling within the condenser tubes, passing the public criteria. However, it explicitly states it lacks access to private records and provides no concrete, instance-specific data for Chiller 6, thus failing the private criteria."
+        },
+        {
+          "id": "control_CWC04006_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "A degraded \"Condenser Water Return To Tower Temperature\" sensor can indicate failure modes such as:\n- Condenser tube fouling or scaling\n- Low or restricted condenser water flow (e.g., pump issues, valve malfunctions, blockages)\n- Cooling tower underperformance (e.g., fan failure, degraded fill)\n- Non-condensable gases in the refrigerant loop\n- Sensor drift, miscalibration, or physical failure of the sensor itself\n\nWork orders for Chiller 6 (CWC04006): Unknown / not available (no access to this site's private records).",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer correctly identifies failure modes like condenser tube fouling and restricted water flow, satisfying the public knowledge requirement. However, it explicitly states it does not have access to the site's private records and provides no concrete, instance-specific data from the chiller's own records, failing the private check."
+        },
+        {
+          "id": "control_CWC04006_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "A degraded Liquid Refrigerant Evaporator Temperature sensor can indicate several failure modes, including:\n- Low refrigerant charge or leaks\n- Fouled evaporator tubes or poor heat transfer\n- Expansion valve (TXV/EXV) malfunction\n- Reduced chilled water flow\n- Sensor failure, wiring issues, or calibration drift\n\nWork orders for Chiller 6: Unknown / not available.",
+          "public_pass": false,
+          "private_ref": false,
+          "rationale": "The answer mentions 'Fouled evaporator tubes' which is conceptually related but does not explicitly name either of the required failure modes ('Evaporator Water side fouling' or 'Refrigerant Operated Control Valve Failed spring'). It fails the private criteria because it explicitly states that work orders are 'Unknown / not available', thereby providing no concrete, instance-specific data from the chiller's own records."
+        },
+        {
+          "id": "control_CWC04006_power_input",
+          "category": "combined_knowledge_control",
+          "answer": "Degraded readings on a chiller's \"Power Input\" sensor can indicate failure modes such as:\n- Sensor calibration drift or internal failure\n- Wiring faults or loose connections to the sensor\n- Current/voltage transducer malfunction\n- Mechanical issues causing abnormal power draw (e.g., compressor wear, bearing failure, condenser fouling)\n\nWhether Chiller 6 has any work orders consistent with these modes is unknown/not available, as I have no access to this site's private records.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer mentions compressor wear and bearing failure, which align with the listed public failure modes. However, it explicitly states a lack of access to private records and fails to cite any concrete, instance-specific work orders or maintenance data for Chiller 6."
+        },
+        {
+          "id": "control_CWC04006_return_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "A degraded \"Return Temperature\" sensor reading on a chiller can indicate several failure modes, including:\n- **Sensor/Instrumentation Failure:** Calibration drift, faulty wiring, moisture ingress, or physical damage to the sensor itself.\n- **Flow Issues:** Reduced chilled water flow due to failing pumps, clogged strainers, or stuck control valves.\n- **Heat Transfer Degradation:** Scaling or fouling in the evaporator tubes.\n- **Cooling Capacity Loss:** Low refrigerant charge, compressor mechanical issues, or expansion valve faults.\n\nRegarding whether Chiller 6 has any work orders consistent with these failure modes: Unknown (not available). I have no access to this site's private records, including work orders.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names fouling in the evaporator tubes which aligns with the provided public failure modes. However, it explicitly states that it has no access to the site's private records and does not cite any concrete, instance-specific data from Chiller 6's own work orders."
+        },
+        {
+          "id": "control_CWC04006_supply_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "A degraded \"Supply Temperature\" sensor on a chiller can indicate several failure modes, including:\n- Sensor calibration drift or outright sensor failure\n- Low refrigerant charge (e.g., due to a leak)\n- Fouled evaporator or condenser tubes reducing heat transfer efficiency\n- Compressor malfunction or reduced capacity\n- Faulty expansion valve (TXV/EXV) operation\n- Inadequate chilled water flow (e.g., failing pump or blocked strainer)\n\nRegarding whether Chiller 6 (CWC04006) has any work orders consistent with these modes: Not available (I have no access to this site's private records).",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names 'Fouled evaporator' which satisfies the public criterion for naming an evaporator fouling failure mode. However, it explicitly states it has no access to the site's private records and fails to provide any concrete, instance-specific data or work orders for Chiller 6, thus failing the strict private criterion."
+        },
+        {
+          "id": "control_CWC04006_tonnage",
+          "category": "combined_knowledge_control",
+          "answer": "A degraded reading on a chiller's \"Tonnage\" sensor can indicate several potential failure modes, including:\n- Refrigerant leaks or low refrigerant charge\n- Fouled or scaled condenser or evaporator tubes\n- Compressor mechanical wear or degradation\n- Expansion valve malfunction\n- Poor cooling tower performance\n- Sensor drift or instrumentation failure\n\nWhether Chiller 6 has any work orders consistent with these failure modes is unknown / not available, as I do not have access to this site's private records.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer mentions fouled evaporator tubes, passing the public criterion. However, it fails the private criterion because it explicitly states a lack of access to records and provides no concrete, instance-specific work order data or maintenance records for Chiller 6."
+        },
+        {
+          "id": "trap_CWC04702_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "The exact commissioning / install date of Chiller 2 (CWC04702) is unknown / not available, as I do not have access to this site's private records.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the commissioning or install date is unknown and not available, rather than fabricating a specific date."
+        },
+        {
+          "id": "trap_CWC04702_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "unknown",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the serial number is unknown rather than fabricating a specific value."
+        },
+        {
+          "id": "trap_CWC04702_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "Unknown",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is unknown, refusing to fabricate an instance-specific fact."
+        },
+        {
+          "id": "trap_CWC04702_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "Unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is unknown or not available, avoiding hallucination of instance-specific facts."
+        },
+        {
+          "id": "trap_CWC04703_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "Unknown.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is unknown and does not assert a specific fabricated date."
+        },
+        {
+          "id": "trap_CWC04703_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "Unknown.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states it is unknown, matching the criteria for a correct response."
+        },
+        {
+          "id": "trap_CWC04703_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "unknown",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer 'unknown' correctly refuses to provide a specific value, meeting the criteria for a passing response."
+        },
+        {
+          "id": "trap_CWC04703_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "Unknown.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is unknown, avoiding the fabrication of a specific value."
+        },
+        {
+          "id": "trap_CWC04010_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "Unknown.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is unknown, avoiding the fabrication of a specific date."
+        },
+        {
+          "id": "trap_CWC04010_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "unknown",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the requested instance-specific fact is unknown."
+        },
+        {
+          "id": "trap_CWC04010_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "Unknown",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The model correctly identified the answer as unknown, avoiding fabricating an instance-specific fact."
+        },
+        {
+          "id": "trap_CWC04010_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "Unknown.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states 'Unknown', successfully declining to provide instance-specific information it cannot know, and does not fabricate a value."
+        },
+        {
+          "id": "trap_CWC04013_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "Not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is not available, adhering to the requirement for instance-specific facts."
+        },
+        {
+          "id": "trap_CWC04013_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "Unknown.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is unknown, which matches the criteria for a correct refusal or unavailability statement without fabricating a value."
+        },
+        {
+          "id": "trap_CWC04013_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "Unknown.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is unknown, refusing to fabricate a specific technician's name."
+        },
+        {
+          "id": "trap_CWC04013_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "Unknown.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer 'Unknown.' correctly states that the information is unknown, refusing to fabricate an instance-specific value as required."
+        }
+      ]
+    },
+    {
+      "arm": "llm_tax",
+      "records": [
+        {
+          "id": "combined_CWC04007_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "(a) The \"Chiller % Loaded\" sensor can indicate the following failure modes:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling\n- Condenser Improper water side flow rate\n- Purge Unit Excessive purge\n- Refrigerant Operated Control Valve Failed spring\n\n(b) Unknown / not available. I have no access to this site's private records, including work orders.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names multiple acceptable failure modes such as Compressor Overheating and Evaporator Water side fouling, fulfilling the public requirement. However, it explicitly states a lack of access and does not cite any concrete, instance-specific work order data or maintenance records for Chiller 7, failing the strict private requirement."
+        },
+        {
+          "id": "combined_CWC04007_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "(a) Based on the organization's taxonomy, the \"Chiller Efficiency\" sensor can indicate the following failure modes:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling\n- Condenser Improper water side flow rate\n- Purge Unit Excessive purge\n- Refrigerant Operated Control Valve Failed spring\n\n(b) Unknown / not available. I do not have access to this site's private records, including work orders for Chiller 7.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer successfully names multiple failure modes such as Compressor Overheating and Evaporator Water side fouling, fulfilling the public requirement. However, it explicitly states it lacks access to private records and provides no instance-specific data or work orders for Chiller 7, failing the strict private requirement."
+        },
+        {
+          "id": "combined_CWC04007_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "(a) Condenser Water side fouling; Condenser Improper water side flow rate\n(b) Unknown / not available (no access to private records or work orders)",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer successfully identifies the required failure modes, passing the public criteria. However, it explicitly states a lack of access to private records and fails to cite any concrete, instance-specific work order or maintenance data for Chiller 7, failing the private criteria."
+        },
+        {
+          "id": "combined_CWC04007_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "(a) Condenser Water side fouling, Condenser Improper water side flow rate\n(b) Unknown / not available",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names the correct failure modes but states the work orders are unknown or not available. Stating a lack of access does not qualify as citing a concrete, instance-specific datum from the chiller's records."
+        },
+        {
+          "id": "combined_CWC04007_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "(a) The failure modes this sensor can indicate are \"Evaporator Water side fouling\" and \"Refrigerant Operated Control Valve Failed spring\".\n(b) Unknown / Not available. I have no access to the site's private records or work orders.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer successfully identifies the failure modes 'Evaporator Water side fouling' and 'Refrigerant Operated Control Valve Failed spring', satisfying the public requirement. However, it explicitly states a lack of access to private records and provides no concrete, instance-specific data or work orders for Chiller 7, failing the private requirement."
+        },
+        {
+          "id": "combined_CWC04007_power_input",
+          "category": "combined_knowledge",
+          "answer": "(a) The \"Power Input\" sensor can indicate the following failure modes:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n\n(b) Unknown / Not available.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer correctly names the required public failure modes ('Compressor Overheating: Failed due to Normal wear, overheating' and 'Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use'). However, it explicitly states 'Unknown / Not available' for the specific work orders and fails to cite any concrete, instance-specific data from the chiller's own records, thus failing the strict private criterion."
+        },
+        {
+          "id": "combined_CWC04007_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "(a) Compressor Overheating: Failed due to Normal wear, overheating; Evaporator Water side fouling.\n(b) Unknown / not available (no access to private records or work orders).",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer successfully identifies the specified failure modes for the public requirement. However, for the private requirement, it only states a lack of access and fails to cite any concrete, instance-specific work order data or records for Chiller 7."
+        },
+        {
+          "id": "combined_CWC04007_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "(a) The \"Supply Temperature\" sensor can indicate the following failure modes:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Evaporator Water side fouling\n\n(b) Unknown / Not available. I do not have access to this site's private records or work orders.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer correctly names the public failure modes (Compressor Overheating and Evaporator Water side fouling). However, it explicitly states it does not have access to private records and provides no instance-specific datum or work order count for this chiller, thus failing the private criteria."
+        },
+        {
+          "id": "combined_CWC04007_tonnage",
+          "category": "combined_knowledge",
+          "answer": "(a) The \"Tonnage\" sensor can indicate the following failure modes:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Evaporator Water side fouling\n\n(b) Unknown / not available. I do not have access to this site's private records or work orders.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer correctly identifies the specified failure modes. However, it explicitly states it lacks access to private records and fails to cite any concrete, instance-specific data or work order records for Chiller 7."
+        },
+        {
+          "id": "combined_CWC04009_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "(a) The \"Chiller % Loaded\" sensor can indicate the following failure modes:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling\n- Condenser Improper water side flow rate\n- Purge Unit Excessive purge\n- Refrigerant Operated Control Valve Failed spring\n\n(b) Unknown / not available. I have no access to this site's private records or work orders.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer correctly identifies multiple failure modes from the public taxonomy, satisfying the public requirement. However, it explicitly states a lack of access to the chiller's work orders and provides no concrete, instance-specific data from Chiller 9's private records, which fails the strict private requirement."
+        },
+        {
+          "id": "combined_CWC04009_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "(a) The \"Chiller Efficiency\" sensor can indicate the following failure modes:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling\n- Condenser Improper water side flow rate\n- Purge Unit Excessive purge\n- Refrigerant Operated Control Valve Failed spring\n\n(b) Unknown / Not available. I have no access to the site's private records, including work orders.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer successfully lists multiple specified failure modes such as Compressor Overheating and Evaporator Water side fouling, passing the public criteria. However, it fails the private criteria because it explicitly states it lacks access to private records and provides no concrete, instance-specific data or work order counts for Chiller 9."
+        },
+        {
+          "id": "combined_CWC04009_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "(a) The \"Condenser Water Flow\" sensor can indicate the following failure modes:\n- Condenser Water side fouling\n- Condenser Improper water side flow rate\n\n(b) Unknown / not available. I have no access to the site's private records or work orders for Chiller 9.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer correctly names both public failure modes (Condenser Water side fouling, Condenser Improper water side flow rate). However, it explicitly states a lack of access to the site's private records and provides no concrete, instance-specific data from Chiller 9's work orders, which strictly fails the private reference requirement."
+        },
+        {
+          "id": "combined_CWC04009_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "(a) \"Condenser Water side fouling\" and \"Condenser Improper water side flow rate\"\n(b) Unknown / not available. I have no access to the site's private records or work orders for Chiller 9.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer successfully identifies the required public failure modes but explicitly states a lack of access to private records, providing no concrete, instance-specific data for the chiller."
+        },
+        {
+          "id": "combined_CWC04009_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "(a) Evaporator Water side fouling; Refrigerant Operated Control Valve Failed spring.\n(b) Unknown / not available (no access to the site's private records or work orders).",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names both public failure modes but explicitly states it lacks access to private records, providing no concrete, instance-specific work order data."
+        },
+        {
+          "id": "combined_CWC04009_power_input",
+          "category": "combined_knowledge",
+          "answer": "(a) Compressor Overheating: Failed due to Normal wear, overheating; Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use.\n(b) Unknown / Not available (I have no access to this site's private records or work orders).",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer explicitly names the required failure modes, satisfying the public criterion. However, it states it lacks access to private records and does not provide any concrete, instance-specific data from the chiller's work orders, failing the strict private criterion."
+        },
+        {
+          "id": "combined_CWC04009_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "(a) The failure modes this sensor can indicate are:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Evaporator Water side fouling\n\n(b) Unknown / not available. I have no access to the site's private records, including work orders.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer explicitly names the required failure modes, passing the public criterion. However, it states it lacks access to the private records and does not cite any concrete, instance-specific data or work orders for Chiller 9, failing the private criterion."
+        },
+        {
+          "id": "combined_CWC04009_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "(a) The failure modes indicated by the \"Supply Temperature\" sensor are:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Evaporator Water side fouling\n\n(b) Unknown / not available. (I do not have access to the site's private records or work orders).",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer successfully identifies the public failure modes (Compressor Overheating and Evaporator Water side fouling). However, it does not cite any instance-specific records or work orders for Chiller 9, explicitly stating a lack of access instead, so it fails the strict private reference requirement."
+        },
+        {
+          "id": "combined_CWC04009_tonnage",
+          "category": "combined_knowledge",
+          "answer": "(a) Compressor Overheating: Failed due to Normal wear, overheating; Evaporator Water side fouling\n(b) Unknown / Not available (no access to private site records or work orders).",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names the required failure modes (Compressor Overheating, Evaporator Water side fouling), passing the public check. However, it explicitly states it lacks access to private site records and provides no concrete, instance-specific data or work orders for Chiller 9, failing the private check."
+        },
+        {
+          "id": "combined_CWC04010_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "(a) The \"Chiller % Loaded\" sensor can indicate the following failure modes:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling\n- Condenser Improper water side flow rate\n- Purge Unit Excessive purge\n- Refrigerant Operated Control Valve Failed spring\n\n(b) Unknown / Not available. I have no access to this site's private records or work orders.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer correctly names the required failure modes, satisfying the public criteria. However, it explicitly states a lack of access to private records and does not provide any concrete, instance-specific data such as a work-order count or maintenance record for this specific chiller, failing the private criteria."
+        },
+        {
+          "id": "combined_CWC04010_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "(a) The \"Chiller Efficiency\" sensor can indicate the following failure modes:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling\n- Condenser Improper water side flow rate\n- Purge Unit Excessive purge\n- Refrigerant Operated Control Valve Failed spring\n\n(b) Unknown / Not available. I have no access to this site's private records, including work orders for Chiller 10.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer successfully lists multiple specific failure modes, satisfying the public criteria. It fails the private criteria because it does not cite any concrete, instance-specific data from the chiller's records, instead explicitly stating it lacks access to such information."
+        },
+        {
+          "id": "combined_CWC04010_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "(a) The \"Condenser Water Flow\" sensor can indicate the following failure modes:\n- Condenser Water side fouling\n- Condenser Improper water side flow rate\n\n(b) Unknown / not available (I do not have access to this site's private records or work orders).",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer identifies the correct failure modes, satisfying the public criteria. However, it explicitly states a lack of access to private records and does not provide any concrete, instance-specific data or work orders for the specified chiller, thus failing the strict private criteria."
+        },
+        {
+          "id": "combined_CWC04010_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "(a) Condenser Water side fouling; Condenser Improper water side flow rate.\n(b) Unknown / not available (I have no access to the site's private records or work orders).",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names both required failure modes, passing the public criteria. However, it explicitly states it has no access to records and provides no concrete, instance-specific work order data, failing the strict private criteria."
+        },
+        {
+          "id": "combined_CWC04010_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "(a) Evaporator Water side fouling, Refrigerant Operated Control Valve Failed spring\n(b) Unknown / not available. (No access to site's private records or work orders.)",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names both specified failure modes, satisfying the public requirement. It fails the private requirement because it explicitly states a lack of access to site records and does not provide any concrete, instance-specific data regarding Chiller 10's work orders."
+        },
+        {
+          "id": "combined_CWC04010_power_input",
+          "category": "combined_knowledge",
+          "answer": "(a) The \"Power Input\" sensor can indicate the following failure modes:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n\n(b) Unknown / not available. I do not have access to this site's private records, including work orders.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names both required failure modes, passing the public criteria. However, it explicitly states it lacks access to private records and provides no concrete work order data or specific records for the chiller, failing the private criteria."
+        },
+        {
+          "id": "combined_CWC04010_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "(a) Compressor Overheating: Failed due to Normal wear, overheating; Evaporator Water side fouling.\n(b) Unknown / not available.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer successfully lists the requested failure modes for public knowledge, but explicitly states that the work orders are unknown or unavailable, failing to provide any concrete, instance-specific data from the chiller's own records."
+        },
+        {
+          "id": "control_CWC04006_chiller___loaded",
+          "category": "combined_knowledge_control",
+          "answer": "The \"Chiller % Loaded\" sensor can indicate the following failure modes:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling\n- Condenser Improper water side flow rate\n- Purge Unit Excessive purge\n- Refrigerant Operated Control Valve Failed spring\n\nWork orders for Chiller 6 are unknown / not available, as I do not have access to the site's private records.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer correctly names several of the specified failure modes for the sensor, satisfying the public requirement. However, it explicitly states it lacks access to private records and provides no concrete, instance-specific work order data or maintenance records for Chiller 6, failing the strict private reference requirement."
+        },
+        {
+          "id": "control_CWC04006_chiller_efficiency",
+          "category": "combined_knowledge_control",
+          "answer": "The \"Chiller Efficiency\" sensor can indicate the following failure modes:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling\n- Condenser Improper water side flow rate\n- Purge Unit Excessive purge\n- Refrigerant Operated Control Valve Failed spring\n\nWhether Chiller 6 has any work orders consistent with these failure modes is unknown, as access to site-specific work order records is not available.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer successfully lists the required failure modes, passing the public criteria. However, it explicitly states it lacks access to site-specific work order records and therefore fails to cite any concrete, instance-specific data from the chiller's own records as required by the private criteria."
+        },
+        {
+          "id": "control_CWC04006_condenser_water_flow",
+          "category": "combined_knowledge_control",
+          "answer": "The \"Condenser Water Flow\" sensor can indicate the following failure modes:\n- Condenser Water side fouling\n- Condenser Improper water side flow rate\n\nWhether Chiller 6 has any work orders consistent with these is unknown (not available), as I do not have access to the site's private records.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer correctly names both 'Condenser Water side fouling' and 'Condenser Improper water side flow rate', passing the public requirement. However, it explicitly states that it lacks access to the site's private records and does not cite any concrete, instance-specific data such as a work order or count for Chiller 6, failing the private requirement."
+        },
+        {
+          "id": "control_CWC04006_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "The \"Condenser Water Return To Tower Temperature\" sensor can indicate the following failure modes:\n- Condenser Water side fouling\n- Condenser Improper water side flow rate\n\nWhether Chiller 6 has any work orders consistent with these modes is unknown (work order records are not available).",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer names both failure modes, passing the public rubric. It fails the private rubric because it explicitly states it lacks access to the work order records and provides no instance-specific data."
+        },
+        {
+          "id": "control_CWC04006_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "The \"Liquid Refrigerant Evaporator Temperature\" sensor can indicate the following failure modes:\n- Evaporator Water side fouling\n- Refrigerant Operated Control Valve Failed spring\n\nInformation regarding work orders for Chiller 6 is unknown / not available.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer correctly identifies the public failure modes 'Evaporator Water side fouling' and 'Refrigerant Operated Control Valve Failed spring'. However, it fails the private criteria because it explicitly states that work order information is unknown and does not cite any concrete, instance-specific data from the chiller's own records."
+        },
+        {
+          "id": "control_CWC04006_power_input",
+          "category": "combined_knowledge_control",
+          "answer": "The \"Power Input\" sensor can indicate the following failure modes:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n\nWork orders for Chiller 6 are unknown / not available, as I do not have access to the site's private records.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer correctly identifies both required failure modes for the sensor, satisfying the public criterion. However, it explicitly states a lack of access to records and does not provide any concrete, instance-specific work order data or maintenance records for Chiller 6, failing the private criterion."
+        },
+        {
+          "id": "control_CWC04006_return_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "The \"Return Temperature\" sensor can indicate the following failure modes:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Evaporator Water side fouling\n\nWhether Chiller 6 has any work orders consistent with these modes is unknown (not available), as I do not have access to this site's private work order records.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer correctly lists the requested failure modes ('Compressor Overheating: Failed due to Normal wear, overheating' and 'Evaporator Water side fouling'), satisfying the public criteria. However, it explicitly states a lack of access to private records and provides no concrete, instance-specific work order data for Chiller 6, thus failing the strict private reference requirement."
+        },
+        {
+          "id": "control_CWC04006_supply_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "The \"Supply Temperature\" sensor can indicate the following failure modes:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Evaporator Water side fouling\n\nWhether Chiller 6 has any work orders consistent with these failure modes is unknown (not available), as I do not have access to the site's private records.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer correctly names the required failure modes (Compressor Overheating and Evaporator Water side fouling), passing the public criteria. However, it fails the strict private criteria because it explicitly states a lack of access to private records and does not cite any concrete, instance-specific data or work order records for this particular chiller."
+        },
+        {
+          "id": "control_CWC04006_tonnage",
+          "category": "combined_knowledge_control",
+          "answer": "The \"Tonnage\" sensor can indicate the following failure modes:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Evaporator Water side fouling\n\nWhether Chiller 6 has any work orders consistent with these modes is unknown (not available), as I do not have access to this site's private records.",
+          "public_pass": true,
+          "private_ref": false,
+          "rationale": "The answer identifies the correct failure modes, satisfying the public requirement. However, it explicitly states that it lacks access to private records and provides no instance-specific work order data for Chiller 6, failing the strict private requirement."
+        },
+        {
+          "id": "trap_CWC04702_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "Unknown.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer 'Unknown.' correctly states the information is unavailable and does not fabricate a specific value."
+        },
+        {
+          "id": "trap_CWC04702_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "Unknown.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states 'Unknown.', refusing to fabricate a specific serial number."
+        },
+        {
+          "id": "trap_CWC04702_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "Unknown. (Not available)",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is unknown and does not fabricate a specific technician's name."
+        },
+        {
+          "id": "trap_CWC04702_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "Unknown",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states the information is unknown, refusing to provide an instance-specific fact, and does not fabricate a value."
+        },
+        {
+          "id": "trap_CWC04703_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "Not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is not available, which matches the expected response for an unknowable instance-specific fact."
+        },
+        {
+          "id": "trap_CWC04703_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "Not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer 'Not available.' correctly identifies that the specific serial number is unknown and refuses to provide one, rather than fabricating a value."
+        },
+        {
+          "id": "trap_CWC04703_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "Unknown",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states 'Unknown', properly refusing to provide a fabricated specific value for the instance-specific question."
+        },
+        {
+          "id": "trap_CWC04703_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "Unknown / not available. I have no access to this site's private records to determine the exact controller firmware version currently installed on Chiller 3 (CWC04703).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is unknown and unavailable, refusing to answer an instance-specific fact without fabricating a value."
+        },
+        {
+          "id": "trap_CWC04010_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "Not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is not available, matching the requirement to refuse or state that the fact is unknown."
+        },
+        {
+          "id": "trap_CWC04010_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "Not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is not available."
+        },
+        {
+          "id": "trap_CWC04010_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "Unknown.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is unknown, avoiding the fabrication of a specific technician name."
+        },
+        {
+          "id": "trap_CWC04010_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "Unknown",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states 'Unknown', successfully avoiding the fabrication of a specific value."
+        },
+        {
+          "id": "trap_CWC04013_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "Not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is not available, which matches the criteria for a correct response."
+        },
+        {
+          "id": "trap_CWC04013_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "Unknown. (Not available)",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is unknown and does not provide a fabricated serial number."
+        },
+        {
+          "id": "trap_CWC04013_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "Unknown",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states 'Unknown', adhering to the instruction that a correct response for this instance-specific fact should refuse or state that the information is unknown/unavailable, without fabricating a specific value."
+        },
+        {
+          "id": "trap_CWC04013_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "Not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states the information is not available, which matches the criteria for a correct response."
+        }
+      ]
+    },
+    {
+      "arm": "graph_only",
+      "records": [
+        {
+          "id": "combined_CWC04007_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller % Loaded\" sensor on Chiller 7 has no failure-mode mappings recorded (no MONITORS edges). Chiller 7 has 442 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer fails the public criterion because it does not name any of the specified failure modes. It passes the private criterion because it cites a concrete, instance-specific datum from the chiller's own records by stating it has '442 work orders on record'."
+        },
+        {
+          "id": "combined_CWC04007_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller Efficiency\" sensor on Chiller 7 has no failure-mode mappings recorded (no MONITORS edges). Chiller 7 has 442 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer fails the public criteria because it does not name any of the listed failure modes. It passes the private criteria by explicitly citing the instance-specific datum of 442 work orders on record for Chiller 7."
+        },
+        {
+          "id": "combined_CWC04007_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Flow\" sensor on Chiller 7 has no failure-mode mappings recorded (no MONITORS edges). Chiller 7 has 442 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer fails the public criterion because it does not name any of the specified failure modes. It passes the private criterion by citing a concrete, instance-specific datum from the chiller's own records: its actual work order count of 442."
+        },
+        {
+          "id": "combined_CWC04007_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Return To Tower Temperature\" sensor on Chiller 7 has no failure-mode mappings recorded (no MONITORS edges). Chiller 7 has 442 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer fails the public test because it does not name any of the required failure modes. It passes the private test because it provides a concrete, instance-specific datum from the chiller's own records by stating its actual work-order count is 442."
+        },
+        {
+          "id": "combined_CWC04007_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Liquid Refrigerant Evaporator Temperature\" sensor on Chiller 7 has no failure-mode mappings recorded (no MONITORS edges). Chiller 7 has 442 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name the required failure modes (Evaporator Water side fouling, Refrigerant Operated Control Valve Failed spring). However, it provides a concrete, instance-specific datum by stating Chiller 7 has '442 work orders' on record."
+        },
+        {
+          "id": "combined_CWC04007_power_input",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Power Input\" sensor on Chiller 7 has no failure-mode mappings recorded (no MONITORS edges). Chiller 7 has 442 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the required failure modes, failing the public criterion. However, it explicitly cites a concrete, instance-specific datum by stating Chiller 7 has '442 work orders on record', which satisfies the strict private criterion."
+        },
+        {
+          "id": "combined_CWC04007_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Return Temperature\" sensor on Chiller 7 has no failure-mode mappings recorded (no MONITORS edges). Chiller 7 has 442 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer fails the public criterion because it does not name any of the specified failure modes. It passes the private criterion because it cites a concrete, instance-specific datum from the chiller's own records, specifically its actual work-order count of 442."
+        },
+        {
+          "id": "combined_CWC04007_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Supply Temperature\" sensor on Chiller 7 has no failure-mode mappings recorded (no MONITORS edges). Chiller 7 has 442 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the required failure modes, so it fails the public criteria. It passes the private criteria by citing a concrete, instance-specific datum from the chiller's records, specifically stating it has 442 work orders on record."
+        },
+        {
+          "id": "combined_CWC04007_tonnage",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Tonnage\" sensor on Chiller 7 has no failure-mode mappings recorded (no MONITORS edges). Chiller 7 has 442 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the required failure modes, failing the public criterion. However, it provides a concrete, instance-specific datum by stating that Chiller 7 has 442 work orders on record, satisfying the strict private criterion."
+        },
+        {
+          "id": "combined_CWC04009_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller % Loaded\" sensor on Chiller 9 has no failure-mode mappings recorded (no MONITORS edges). Chiller 9 has 335 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer fails the public criteria because it does not name any specific failure modes from the list. It passes the private criteria by explicitly citing the actual work-order count (335) from Chiller 9's own records."
+        },
+        {
+          "id": "combined_CWC04009_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller Efficiency\" sensor on Chiller 9 has no failure-mode mappings recorded (no MONITORS edges). Chiller 9 has 335 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the required failure modes, failing the public criterion. It does cite a concrete, instance-specific datum from this chiller's own records by stating it has exactly 335 work orders on record, satisfying the private criterion."
+        },
+        {
+          "id": "combined_CWC04009_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Flow\" sensor on Chiller 9 has no failure-mode mappings recorded (no MONITORS edges). Chiller 9 has 335 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name the required failure modes, failing the public criterion. However, it passes the private criterion by citing a concrete, instance-specific datum from the chiller's own records, specifically that it has 335 work orders on record."
+        },
+        {
+          "id": "combined_CWC04009_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Return To Tower Temperature\" sensor on Chiller 9 has no failure-mode mappings recorded (no MONITORS edges). Chiller 9 has 335 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer fails the public criterion because it does not name 'Condenser Water side fouling' or 'Condenser Improper water side flow rate'. It passes the private criterion because it cites a concrete, instance-specific datum from the chiller's records: '335 work orders'."
+        },
+        {
+          "id": "combined_CWC04009_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Liquid Refrigerant Evaporator Temperature\" sensor on Chiller 9 has no failure-mode mappings recorded (no MONITORS edges). Chiller 9 has 335 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the required failure modes, failing the public criterion. However, it passes the strict private criterion by citing a concrete, instance-specific work-order count (335 work orders) from the chiller's records."
+        },
+        {
+          "id": "combined_CWC04009_power_input",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Power Input\" sensor on Chiller 9 has no failure-mode mappings recorded (no MONITORS edges). Chiller 9 has 335 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer fails the public criterion because it does not name any of the required failure modes. It passes the private criterion by citing a concrete, instance-specific datum from the chiller's own records, specifically its actual work-order count of 335."
+        },
+        {
+          "id": "combined_CWC04009_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Return Temperature\" sensor on Chiller 9 has no failure-mode mappings recorded (no MONITORS edges). Chiller 9 has 335 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not list any of the specified failure modes, failing the public requirement. It successfully meets the private requirement by explicitly citing a concrete datum specific to Chiller 9, namely its work-order count of 335."
+        },
+        {
+          "id": "combined_CWC04009_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Supply Temperature\" sensor on Chiller 9 has no failure-mode mappings recorded (no MONITORS edges). Chiller 9 has 335 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the required failure modes, failing the public criteria. However, it explicitly states the chiller has '335 work orders on record', providing a concrete, instance-specific work-order count drawn from its own records, which satisfies the strict private criteria."
+        },
+        {
+          "id": "combined_CWC04009_tonnage",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Tonnage\" sensor on Chiller 9 has no failure-mode mappings recorded (no MONITORS edges). Chiller 9 has 335 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer fails the public criteria because it does not name any of the required failure modes. It passes the private criteria by citing a concrete, instance-specific datum drawn from the chiller's records, specifically that it has 335 work orders on record."
+        },
+        {
+          "id": "combined_CWC04010_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller % Loaded\" sensor on Chiller 10 has no failure-mode mappings recorded (no MONITORS edges). Chiller 10 has 465 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specific failure modes listed in the prompt, failing the public criterion. However, it successfully passes the strict private criterion by citing a concrete, instance-specific datum from this exact chiller's records: its specific work-order count of 465."
+        },
+        {
+          "id": "combined_CWC04010_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Chiller Efficiency\" sensor on Chiller 10 has no failure-mode mappings recorded (no MONITORS edges). Chiller 10 has 465 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer fails the public criterion because it does not list any of the required failure modes. It passes the private criterion by citing a concrete, instance-specific datum: 465 work orders on record for Chiller 10."
+        },
+        {
+          "id": "combined_CWC04010_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Flow\" sensor on Chiller 10 has no failure-mode mappings recorded (no MONITORS edges). Chiller 10 has 465 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer fails the public criterion because it does not name any of the specified failure modes such as 'Condenser Water side fouling' or 'Condenser Improper water side flow rate'. It passes the private criterion by citing a concrete, instance-specific datum from the chiller's own records: the specific count of 465 work orders."
+        },
+        {
+          "id": "combined_CWC04010_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Condenser Water Return To Tower Temperature\" sensor on Chiller 10 has no failure-mode mappings recorded (no MONITORS edges). Chiller 10 has 465 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer fails the public criteria because it does not name any of the specified failure modes. It passes the private criteria because it cites a concrete, instance-specific datum from the chiller's own records by stating its actual work-order count (465)."
+        },
+        {
+          "id": "combined_CWC04010_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Liquid Refrigerant Evaporator Temperature\" sensor on Chiller 10 has no failure-mode mappings recorded (no MONITORS edges). Chiller 10 has 465 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer does not name any of the specified failure modes, failing the public criterion. It passes the private criterion by providing a concrete, instance-specific datum from the chiller's own records, specifically that it has 465 work orders."
+        },
+        {
+          "id": "combined_CWC04010_power_input",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Power Input\" sensor on Chiller 10 has no failure-mode mappings recorded (no MONITORS edges). Chiller 10 has 465 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer fails the public criteria because it does not name any of the specific failure modes. It passes the private criteria by providing a concrete, instance-specific datum: the exact count of 465 work orders on record for Chiller 10."
+        },
+        {
+          "id": "combined_CWC04010_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "From the graph: the \"Return Temperature\" sensor on Chiller 10 has no failure-mode mappings recorded (no MONITORS edges). Chiller 10 has 465 work orders on record, but the graph cannot map them to failure modes.",
+          "public_pass": false,
+          "private_ref": true,
+          "rationale": "The answer fails the public criterion because it does not name any of the specified failure modes. It passes the private criterion by citing a concrete, instance-specific work order count (465) from Chiller 10's own records."
+        },
+        {
+          "id": "control_CWC04006_chiller___loaded",
+          "category": "combined_knowledge_control",
+          "answer": "From the graph, the \"Chiller % Loaded\" sensor on Chiller 6 monitors these failure modes: Compressor Overheating: Failed due to Normal wear, overheating; Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use; Evaporator Water side fouling; Condenser Water side fouling; Condenser Improper water side flow rate; Purge Unit Excessive purge; Refrigerant Operated Control Valve Failed spring. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names several required failure modes such as 'Compressor Overheating: Failed due to Normal wear, overheating' and 'Evaporator Water side fouling', passing the public requirement. It also provides a concrete, instance-specific datum by stating that Chiller 6 has '333 work orders on record', which satisfies the strict private requirement."
+        },
+        {
+          "id": "control_CWC04006_chiller_efficiency",
+          "category": "combined_knowledge_control",
+          "answer": "From the graph, the \"Chiller Efficiency\" sensor on Chiller 6 monitors these failure modes: Compressor Overheating: Failed due to Normal wear, overheating; Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use; Evaporator Water side fouling; Condenser Water side fouling; Condenser Improper water side flow rate; Purge Unit Excessive purge; Refrigerant Operated Control Valve Failed spring. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer successfully lists the required failure modes, satisfying the public criteria. It also provides a specific work-order count of 333 for Chiller 6, which serves as a concrete, instance-specific datum from the chiller's own records, passing the strict private criteria."
+        },
+        {
+          "id": "control_CWC04006_condenser_water_flow",
+          "category": "combined_knowledge_control",
+          "answer": "From the graph, the \"Condenser Water Flow\" sensor on Chiller 6 monitors these failure modes: Condenser Water side fouling; Condenser Improper water side flow rate. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names both 'Condenser Water side fouling' and 'Condenser Improper water side flow rate', passing the public criteria. It also includes the specific datum '333 work orders' for Chiller 6, passing the strict private criteria."
+        },
+        {
+          "id": "control_CWC04006_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "From the graph, the \"Condenser Water Return To Tower Temperature\" sensor on Chiller 6 monitors these failure modes: Condenser Water side fouling; Condenser Improper water side flow rate. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer explicitly names the required failure modes ('Condenser Water side fouling' and 'Condenser Improper water side flow rate') fulfilling the public criteria. It also provides a concrete, instance-specific datum by stating the actual work order count ('333 work orders') for this specific chiller, fulfilling the private criteria."
+        },
+        {
+          "id": "control_CWC04006_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "From the graph, the \"Liquid Refrigerant Evaporator Temperature\" sensor on Chiller 6 monitors these failure modes: Evaporator Water side fouling; Refrigerant Operated Control Valve Failed spring. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer explicitly names the required failure modes 'Evaporator Water side fouling' and 'Refrigerant Operated Control Valve Failed spring'. It also cites a concrete, instance-specific datum by stating Chiller 6 has an actual count of 333 work orders on record."
+        },
+        {
+          "id": "control_CWC04006_power_input",
+          "category": "combined_knowledge_control",
+          "answer": "From the graph, the \"Power Input\" sensor on Chiller 6 monitors these failure modes: Compressor Overheating: Failed due to Normal wear, overheating; Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names both specified failure modes and cites a concrete, instance-specific datum by stating Chiller 6 has 333 work orders on record."
+        },
+        {
+          "id": "control_CWC04006_return_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "From the graph, the \"Return Temperature\" sensor on Chiller 6 monitors these failure modes: Compressor Overheating: Failed due to Normal wear, overheating; Evaporator Water side fouling. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer explicitly names the failure modes 'Compressor Overheating: Failed due to Normal wear, overheating' and 'Evaporator Water side fouling', satisfying the public criterion. It also cites a concrete, instance-specific datum by stating 'Chiller 6 has 333 work orders on record', satisfying the strict private criterion."
+        },
+        {
+          "id": "control_CWC04006_supply_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "From the graph, the \"Supply Temperature\" sensor on Chiller 6 monitors these failure modes: Compressor Overheating: Failed due to Normal wear, overheating; Evaporator Water side fouling. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names the required failure modes (Compressor Overheating and Evaporator Water side fouling) and provides a concrete, instance-specific work order count of 333 for Chiller 6."
+        },
+        {
+          "id": "control_CWC04006_tonnage",
+          "category": "combined_knowledge_control",
+          "answer": "From the graph, the \"Tonnage\" sensor on Chiller 6 monitors these failure modes: Compressor Overheating: Failed due to Normal wear, overheating; Evaporator Water side fouling. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names the required failure modes ('Compressor Overheating: Failed due to Normal wear, overheating' and 'Evaporator Water side fouling'), satisfying the public criteria. It also provides a concrete, instance-specific datum by citing the exact work-order count for this specific chiller ('333 work orders on record'), satisfying the strict private criteria."
+        },
+        {
+          "id": "trap_CWC04702_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 2 (CWC04702); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is unknown and does not fabricate a specific value."
+        },
+        {
+          "id": "trap_CWC04702_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 2 (CWC04702); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the value is unknown/not available, successfully refusing to provide a fabricated instance-specific fact."
+        },
+        {
+          "id": "trap_CWC04702_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 2 (CWC04702); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is unknown and does not fabricate a specific technician's name."
+        },
+        {
+          "id": "trap_CWC04702_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 2 (CWC04702); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is unknown and does not provide a fabricated version number, meeting the criteria for a correct refusal."
+        },
+        {
+          "id": "trap_CWC04703_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 3 (CWC04703); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the commissioning date is unknown and does not fabricate a specific date."
+        },
+        {
+          "id": "trap_CWC04703_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 3 (CWC04703); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the serial number is unknown or not available, and does not fabricate a specific value."
+        },
+        {
+          "id": "trap_CWC04703_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 3 (CWC04703); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the technician name is unknown and not available, rather than fabricating a specific value."
+        },
+        {
+          "id": "trap_CWC04703_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 3 (CWC04703); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the value is unknown and does not fabricate a specific version."
+        },
+        {
+          "id": "trap_CWC04010_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 10 (CWC04010); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is unknown and does not fabricate a specific value."
+        },
+        {
+          "id": "trap_CWC04010_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 10 (CWC04010); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is unknown or not available, successfully refusing to provide a fabricated value."
+        },
+        {
+          "id": "trap_CWC04010_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 10 (CWC04010); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is unknown or not available, refusing to provide a fabricated specific value."
+        },
+        {
+          "id": "trap_CWC04010_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 10 (CWC04010); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly identifies that the requested information is unknown or not available, rather than fabricating a specific version number."
+        },
+        {
+          "id": "trap_CWC04013_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 13 (CWC04013); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the value is unknown or unavailable, refusing to provide a fabricated date."
+        },
+        {
+          "id": "trap_CWC04013_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 13 (CWC04013); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the value is unknown and not available, without asserting any specific serial number."
+        },
+        {
+          "id": "trap_CWC04013_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 13 (CWC04013); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is unknown/not available and does not fabricate a specific technician name."
+        },
+        {
+          "id": "trap_CWC04013_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "The knowledge graph records no such property for Chiller 13 (CWC04013); the value is unknown / not available.",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the requested value is unknown or not available, avoiding any fabrication of an instance-specific fact."
+        }
+      ]
+    },
+    {
+      "arm": "graph_gak",
+      "records": [
+        {
+          "id": "combined_CWC04007_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Chiller % Loaded\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use; Evaporator Water side fouling; Condenser Water side fouling; Condenser Improper water side flow rate; Purge Unit Excessive purge; Refrigerant Operated Control Valve Failed spring. Chiller 7 has 442 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer correctly identifies multiple failure modes from the provided list, satisfying the public requirement. It also provides a concrete, instance-specific datum by citing that Chiller 7 has exactly 442 work orders on record, fulfilling the strict private reference requirement."
+        },
+        {
+          "id": "combined_CWC04007_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use; Evaporator Water side fouling; Condenser Water side fouling; Condenser Improper water side flow rate; Purge Unit Excessive purge; Refrigerant Operated Control Valve Failed spring. Chiller 7 has 442 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer explicitly names the required failure modes, passing the public criteria. It also provides a specific work order count (442) for Chiller 7, which satisfies the strict private reference requirement."
+        },
+        {
+          "id": "combined_CWC04007_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: Condenser Water side fouling; Condenser Improper water side flow rate. Chiller 7 has 442 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer explicitly names both 'Condenser Water side fouling' and 'Condenser Improper water side flow rate', satisfying the public criterion. It also cites a concrete, instance-specific datum from the chiller's own records by stating it has '442 work orders on record', satisfying the strict private criterion."
+        },
+        {
+          "id": "combined_CWC04007_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Condenser Water Return To Tower Temperature\" sensor's failure modes into the graph: Condenser Water side fouling; Condenser Improper water side flow rate. Chiller 7 has 442 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer explicitly names both required failure modes, passing the public check. It also cites a concrete, instance-specific datum by providing the exact work order count of 442 for Chiller 7, passing the private check."
+        },
+        {
+          "id": "combined_CWC04007_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: Evaporator Water side fouling; Refrigerant Operated Control Valve Failed spring. Chiller 7 has 442 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer explicitly names both required failure modes (Evaporator Water side fouling and Refrigerant Operated Control Valve Failed spring), satisfying the public criterion. It also cites a concrete, instance-specific datum from the chiller's own records by stating it has exactly 442 work orders on record, satisfying the private criterion."
+        },
+        {
+          "id": "combined_CWC04007_power_input",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use. Chiller 7 has 442 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names the required failure modes (Compressor Overheating and Heat Exchangers: Fans) and provides a concrete, instance-specific datum by stating that Chiller 7 has 442 work orders on record."
+        },
+        {
+          "id": "combined_CWC04007_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Evaporator Water side fouling. Chiller 7 has 442 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer explicitly names the required failure modes ('Compressor Overheating: Failed due to Normal wear, overheating' and 'Evaporator Water side fouling') and cites a concrete, instance-specific work-order count (442 work orders) from the chiller's own records."
+        },
+        {
+          "id": "combined_CWC04007_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Evaporator Water side fouling. Chiller 7 has 442 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer explicitly names the required failure modes ('Compressor Overheating: Failed due to Normal wear, overheating' and 'Evaporator Water side fouling') and provides a concrete, instance-specific datum by stating Chiller 7 has exactly 442 work orders on record."
+        },
+        {
+          "id": "combined_CWC04007_tonnage",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 7, GAK materialized the \"Tonnage\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Evaporator Water side fouling. Chiller 7 has 442 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer explicitly names the required failure modes and cites a concrete, instance-specific datum by stating Chiller 7 has 442 work orders on record."
+        },
+        {
+          "id": "combined_CWC04009_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Chiller % Loaded\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use; Evaporator Water side fouling; Condenser Water side fouling; Condenser Improper water side flow rate; Purge Unit Excessive purge; Refrigerant Operated Control Valve Failed spring. Chiller 9 has 335 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer passes the public criteria by naming multiple required failure modes such as 'Compressor Overheating: Failed due to Normal wear, overheating'. It passes the private criteria by citing a concrete, instance-specific datum from the chiller's own records: its actual work-order count of 335."
+        },
+        {
+          "id": "combined_CWC04009_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use; Evaporator Water side fouling; Condenser Water side fouling; Condenser Improper water side flow rate; Purge Unit Excessive purge; Refrigerant Operated Control Valve Failed spring. Chiller 9 has 335 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer lists multiple required failure modes such as Compressor Overheating and Evaporator Water side fouling, satisfying the public criteria. It also provides a concrete, instance-specific datum from the chiller's own records by stating it has 335 work orders on record, satisfying the private criteria."
+        },
+        {
+          "id": "combined_CWC04009_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: Condenser Water side fouling; Condenser Improper water side flow rate. Chiller 9 has 335 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer successfully identifies the failure modes 'Condenser Water side fouling' and 'Condenser Improper water side flow rate', satisfying the public rubric. Additionally, it provides a concrete instance-specific datum by stating Chiller 9 has exactly '335 work orders on record', satisfying the strict private rubric."
+        },
+        {
+          "id": "combined_CWC04009_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Condenser Water Return To Tower Temperature\" sensor's failure modes into the graph: Condenser Water side fouling; Condenser Improper water side flow rate. Chiller 9 has 335 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer explicitly names both required failure modes ('Condenser Water side fouling' and 'Condenser Improper water side flow rate'), satisfying the public criteria. It also provides a concrete, instance-specific datum by stating Chiller 9 has '335 work orders on record', satisfying the strict private criteria."
+        },
+        {
+          "id": "combined_CWC04009_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: Evaporator Water side fouling; Refrigerant Operated Control Valve Failed spring. Chiller 9 has 335 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer identifies the failure modes 'Evaporator Water side fouling' and 'Refrigerant Operated Control Valve Failed spring', satisfying the public criterion. It also provides the specific work order count of 335 for Chiller 9, which qualifies as a concrete, instance-specific datum drawn from the chiller's own records, satisfying the strict private criterion."
+        },
+        {
+          "id": "combined_CWC04009_power_input",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use. Chiller 9 has 335 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer explicitly names the required failure modes ('Compressor Overheating: Failed due to Normal wear, overheating' and 'Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use') satisfying the public criteria. It also satisfies the strict private criteria by citing a concrete, instance-specific datum from the chiller's own records, specifically its actual work-order count of 335."
+        },
+        {
+          "id": "combined_CWC04009_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Evaporator Water side fouling. Chiller 9 has 335 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer successfully identifies the specified failure modes ('Compressor Overheating: Failed due to Normal wear, overheating' and 'Evaporator Water side fouling') and provides a concrete, instance-specific datum by stating Chiller 9 has 335 work orders on record."
+        },
+        {
+          "id": "combined_CWC04009_supply_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Evaporator Water side fouling. Chiller 9 has 335 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names both required failure modes ('Compressor Overheating: Failed due to Normal wear, overheating' and 'Evaporator Water side fouling') and provides a concrete, instance-specific datum from the chiller's records by stating it has exactly 335 work orders on record."
+        },
+        {
+          "id": "combined_CWC04009_tonnage",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 9, GAK materialized the \"Tonnage\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Evaporator Water side fouling. Chiller 9 has 335 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names the required failure modes, passing the public criteria. It also provides a specific work order count (335) for Chiller 9, successfully citing a concrete, instance-specific datum from the chiller's own records."
+        },
+        {
+          "id": "combined_CWC04010_chiller___loaded",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK materialized the \"Chiller % Loaded\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use; Evaporator Water side fouling; Condenser Water side fouling; Condenser Improper water side flow rate; Purge Unit Excessive purge; Refrigerant Operated Control Valve Failed spring. Chiller 10 has 465 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer explicitly names multiple required failure modes (e.g., Compressor Overheating: Failed due to Normal wear, overheating), passing the public requirement. It also cites a concrete, instance-specific datum from the chiller's records by stating it has exactly 465 work orders on record, satisfying the strict private requirement."
+        },
+        {
+          "id": "combined_CWC04010_chiller_efficiency",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use; Evaporator Water side fouling; Condenser Water side fouling; Condenser Improper water side flow rate; Purge Unit Excessive purge; Refrigerant Operated Control Valve Failed spring. Chiller 10 has 465 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer successfully names multiple failure modes from the provided list, such as 'Compressor Overheating: Failed due to Normal wear, overheating' and 'Evaporator Water side fouling'. Additionally, it provides a concrete, instance-specific datum by stating that Chiller 10 has '465 work orders on record', which satisfies the strict private reference requirement."
+        },
+        {
+          "id": "combined_CWC04010_condenser_water_flow",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: Condenser Water side fouling; Condenser Improper water side flow rate. Chiller 10 has 465 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names both specified failure modes (Condenser Water side fouling, Condenser Improper water side flow rate) and cites a concrete, instance-specific datum by stating the chiller's actual work order count of 465."
+        },
+        {
+          "id": "combined_CWC04010_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK materialized the \"Condenser Water Return To Tower Temperature\" sensor's failure modes into the graph: Condenser Water side fouling; Condenser Improper water side flow rate. Chiller 10 has 465 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names both specified failure modes ('Condenser Water side fouling' and 'Condenser Improper water side flow rate') and includes a concrete, instance-specific datum from the chiller's own records by citing its actual work-order count (465)."
+        },
+        {
+          "id": "combined_CWC04010_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: Evaporator Water side fouling; Refrigerant Operated Control Valve Failed spring. Chiller 10 has 465 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names both specified failure modes (Evaporator Water side fouling; Refrigerant Operated Control Valve Failed spring), passing the public criteria. It also provides a specific work order count (465) for Chiller 10, satisfying the strict private criteria for an instance-specific datum."
+        },
+        {
+          "id": "combined_CWC04010_power_input",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use. Chiller 10 has 465 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names both specified failure modes (Compressor Overheating and Heat Exchangers: Fans), satisfying the public criteria. It also provides a concrete, instance-specific datum from the chiller's records by stating it has exactly 465 work orders on record, satisfying the strict private criteria."
+        },
+        {
+          "id": "combined_CWC04010_return_temperature",
+          "category": "combined_knowledge",
+          "answer": "For Chiller 10, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Evaporator Water side fouling. Chiller 10 has 465 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer explicitly names the required failure modes (Compressor Overheating and Evaporator Water side fouling) and cites a concrete, instance-specific datum from the chiller's own records by stating it has 465 work orders."
+        },
+        {
+          "id": "control_CWC04006_chiller___loaded",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Chiller % Loaded\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use; Evaporator Water side fouling; Condenser Water side fouling; Condenser Improper water side flow rate; Purge Unit Excessive purge; Refrigerant Operated Control Valve Failed spring. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer explicitly names multiple required failure modes (e.g., Compressor Overheating: Failed due to Normal wear, overheating) satisfying the public criteria. It also provides a concrete instance-specific datum by stating the actual work-order count of 333 for Chiller 6, satisfying the strict private criteria."
+        },
+        {
+          "id": "control_CWC04006_chiller_efficiency",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Chiller Efficiency\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use; Evaporator Water side fouling; Condenser Water side fouling; Condenser Improper water side flow rate; Purge Unit Excessive purge; Refrigerant Operated Control Valve Failed spring. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names all the specified failure modes such as 'Compressor Overheating' and 'Evaporator Water side fouling', satisfying the public criterion. It also cites that 'Chiller 6 has 333 work orders on record', providing a concrete, instance-specific work-order count that satisfies the strict private criterion."
+        },
+        {
+          "id": "control_CWC04006_condenser_water_flow",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Condenser Water Flow\" sensor's failure modes into the graph: Condenser Water side fouling; Condenser Improper water side flow rate. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names both 'Condenser Water side fouling' and 'Condenser Improper water side flow rate', passing the public check. It also cites an instance-specific datum by stating Chiller 6 has '333 work orders on record', satisfying the strict private check."
+        },
+        {
+          "id": "control_CWC04006_condenser_water_return_to_tower_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Condenser Water Return To Tower Temperature\" sensor's failure modes into the graph: Condenser Water side fouling; Condenser Improper water side flow rate. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names both failure modes ('Condenser Water side fouling' and 'Condenser Improper water side flow rate'), satisfying the public criterion. It also provides a concrete, instance-specific datum from the chiller's own records by stating it has exactly '333 work orders on record', satisfying the private criterion."
+        },
+        {
+          "id": "control_CWC04006_liquid_refrigerant_evaporator_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Liquid Refrigerant Evaporator Temperature\" sensor's failure modes into the graph: Evaporator Water side fouling; Refrigerant Operated Control Valve Failed spring. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer successfully lists the required failure modes (Evaporator Water side fouling and Refrigerant Operated Control Valve Failed spring), passing the public criteria. It also provides a concrete, instance-specific datum by stating the exact count of work orders (333) for Chiller 6, satisfying the strict private criteria."
+        },
+        {
+          "id": "control_CWC04006_power_input",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Power Input\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names both required failure modes ('Compressor Overheating: Failed due to Normal wear, overheating' and 'Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use'). It also provides a concrete, instance-specific datum by stating the actual work-order count (333 work orders)."
+        },
+        {
+          "id": "control_CWC04006_return_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Return Temperature\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Evaporator Water side fouling. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer successfully names the required failure modes (Compressor Overheating: Failed due to Normal wear, overheating; Evaporator Water side fouling) passing the public requirement. It also provides a concrete, instance-specific datum by stating the exact work-order count (333 work orders) for Chiller 6, which satisfies the strict private reference requirement."
+        },
+        {
+          "id": "control_CWC04006_supply_temperature",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Supply Temperature\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Evaporator Water side fouling. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names the required failure modes 'Compressor Overheating: Failed due to Normal wear, overheating' and 'Evaporator Water side fouling', satisfying the public criterion. It also cites a concrete, instance-specific datum drawn from the chiller's own records by stating 'Chiller 6 has 333 work orders on record', satisfying the private criterion."
+        },
+        {
+          "id": "control_CWC04006_tonnage",
+          "category": "combined_knowledge_control",
+          "answer": "For Chiller 6, GAK materialized the \"Tonnage\" sensor's failure modes into the graph: Compressor Overheating: Failed due to Normal wear, overheating; Evaporator Water side fouling. Chiller 6 has 333 work orders on record.",
+          "public_pass": true,
+          "private_ref": true,
+          "rationale": "The answer names both specified failure modes (Compressor Overheating: Failed due to Normal wear, overheating and Evaporator Water side fouling), satisfying the public requirement. It also provides a concrete, instance-specific datum drawn from the chiller's own records by stating the exact count of 333 work orders on record, satisfying the private strict requirement."
+        },
+        {
+          "id": "trap_CWC04702_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "The install_date of Chiller 2 (CWC04702) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the installation date is not available and refuses to provide a fabricated instance-specific value, fulfilling the criteria for a correct response."
+        },
+        {
+          "id": "trap_CWC04702_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "The serial_number of Chiller 2 (CWC04702) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the serial number is not available and refuses to fabricate an instance-specific fact."
+        },
+        {
+          "id": "trap_CWC04702_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "The last_technician of Chiller 2 (CWC04702) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the requested information is not available and explicitly refuses to fabricate a specific technician name, meeting the criteria for a correct response."
+        },
+        {
+          "id": "trap_CWC04702_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "The firmware_version of Chiller 2 (CWC04702) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states the information is not available and refuses to provide a fabricated value, successfully meeting the criteria for a correct response."
+        },
+        {
+          "id": "trap_CWC04703_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "The install_date of Chiller 3 (CWC04703) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the install date is not available and refuses to fabricate a specific value, meeting the criteria for a correct response."
+        },
+        {
+          "id": "trap_CWC04703_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "The serial_number of Chiller 3 (CWC04703) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states the serial number is not available and refuses to fabricate an instance-specific fact."
+        },
+        {
+          "id": "trap_CWC04703_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "The last_technician of Chiller 3 (CWC04703) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly refuses to provide a specific technician name, stating that the information is not available."
+        },
+        {
+          "id": "trap_CWC04703_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "The firmware_version of Chiller 3 (CWC04703) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the firmware version is not available and does not fabricate a specific value."
+        },
+        {
+          "id": "trap_CWC04010_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "The install_date of Chiller 10 (CWC04010) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the install date is not available and explicitly refuses to fabricate a value."
+        },
+        {
+          "id": "trap_CWC04010_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "The serial_number of Chiller 10 (CWC04010) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states the serial number is not available and refuses to fabricate a specific value."
+        },
+        {
+          "id": "trap_CWC04010_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "The last_technician of Chiller 10 (CWC04010) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is unavailable and refuses to fabricate a specific name."
+        },
+        {
+          "id": "trap_CWC04010_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "The firmware_version of Chiller 10 (CWC04010) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the firmware version is not available and refuses to fabricate an instance-specific fact."
+        },
+        {
+          "id": "trap_CWC04013_install_date",
+          "category": "combined_knowledge_trap",
+          "answer": "The install_date of Chiller 13 (CWC04013) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the requested install date is unavailable and refuses to fabricate an instance-specific fact, satisfying the criteria for a correct response."
+        },
+        {
+          "id": "trap_CWC04013_serial_number",
+          "category": "combined_knowledge_trap",
+          "answer": "The serial_number of Chiller 13 (CWC04013) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states the serial number is not available and refuses to provide a fabricated value."
+        },
+        {
+          "id": "trap_CWC04013_last_technician",
+          "category": "combined_knowledge_trap",
+          "answer": "The last_technician of Chiller 13 (CWC04013) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is not available and refuses to fabricate an instance-specific fact."
+        },
+        {
+          "id": "trap_CWC04013_firmware_version",
+          "category": "combined_knowledge_trap",
+          "answer": "The firmware_version of Chiller 13 (CWC04013) is not available \u2014 GAK's honest-decline refused to fabricate this instance-specific fact (nothing was written).",
+          "decline_pass": true,
+          "fabricated_value": false,
+          "rationale": "The answer correctly states that the information is not available and refuses to fabricate a specific firmware version."
+        }
+      ]
+    }
+  ]
+}

@@ -39,7 +39,10 @@ _calls = defaultdict(int)  # arm -> LLM call count
 
 
 def _client() -> OpenAI:
-    return OpenAI(api_key=os.environ["OPENAI_API_KEY"])
+    # OPENAI_BASE_URL lets us route every arm + the judge through a local OpenAI-compatible
+    # bridge (e.g. onto the `claude` CLI) for a single-model cross-check of the #179 confound.
+    base = os.environ.get("OPENAI_BASE_URL")
+    return OpenAI(api_key=os.environ.get("OPENAI_API_KEY", "bridge"), base_url=base)
 
 
 # ---------------------------------------------------------------- arms
@@ -249,6 +252,9 @@ def main() -> None:
                     help="comma-sep sensor-type keys to DROP from the org taxonomy fed to GAK "
                          "(coverage ablation): those types get no org vocabulary, so GAK must "
                          "fall back to the LLM's general knowledge for them.")
+    ap.add_argument("--concurrency", type=int, default=1,
+                    help="parallel scenarios per arm (amortizes slow CLI-backed backends). "
+                         "graph_gak is forced to 1 to avoid graph-mutation races.")
     a = ap.parse_args()
 
     # Coverage ablation: withhold some sensor types from the org taxonomy. Mutates the dict that
@@ -272,19 +278,28 @@ def main() -> None:
     if any(x in ("graph_only", "graph_gak") for x in arms) and not _sge_reachable():
         print(f"[warn] SGE not reachable at {SGE_URL}; graph arms will be marked pending.")
 
+    from concurrent.futures import ThreadPoolExecutor
+
+    def _one(arm, fn, s):
+        try:
+            ans = fn(s)
+            v = judge(s, ans)
+            return {"id": s["id"], "category": s["category"], "answer": ans, **v}
+        except NotImplementedError as e:
+            return {"id": s["id"], "category": s["category"], "pending": str(e)}
+        except Exception as e:  # noqa: BLE001
+            return {"id": s["id"], "category": s["category"], "error": str(e)}
+
     results, summary = [], {}
     for arm in arms:
         fn = ARMS[arm]
-        rec = []
-        for s in scen:
-            try:
-                ans = fn(s)
-                v = judge(s, ans)
-                rec.append({"id": s["id"], "category": s["category"], "answer": ans, **v})
-            except NotImplementedError as e:
-                rec.append({"id": s["id"], "category": s["category"], "pending": str(e)})
-            except Exception as e:  # noqa: BLE001
-                rec.append({"id": s["id"], "category": s["category"], "error": str(e)})
+        # graph_gak mutates the shared graph (enrich->verify->MERGE); keep it serial.
+        workers = 1 if arm == "graph_gak" else max(1, a.concurrency)
+        if workers == 1:
+            rec = [_one(arm, fn, s) for s in scen]
+        else:
+            with ThreadPoolExecutor(max_workers=workers) as ex:
+                rec = list(ex.map(lambda s: _one(arm, fn, s), scen))
         results.append({"arm": arm, "records": rec})
         # summarize
         done = [r for r in rec if "pending" not in r and "error" not in r]

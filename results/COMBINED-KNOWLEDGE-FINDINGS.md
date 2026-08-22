@@ -120,3 +120,38 @@ GAK reaches both axes,"* not *"GAK gets 100%."*
 
 **Caveat for reuse:** single gpt-4o judge; the cross-model confound (samyama-research #179) still
 applies — re-run all arms under one model before the numbers go in the talk.
+
+## Cross-model check — #179 confound directionally cleared (2026-08-22)
+
+The results above use a single gpt-4o judge. To test whether the headline is a gpt-4o artifact
+(samyama-research #179), we re-ran the full arm set under a **second, independent model** — Gemini 3.1
+Pro — with the model driving *both* the arm answers and the judge. Mechanics: a local
+OpenAI-compatible bridge (`benchmark/llm_bridge.py`) backends onto the `agy` (Gemini) or `claude` CLI,
+so the runner and the engine's enrich worker hit the same endpoint; `--concurrency` amortizes CLI
+latency. (An all-Claude run was attempted but abandoned — `claude -p` at ~5-8 s/call over the full 115
+was too slow to finish; Gemini via `agy` was run on a 50-scenario subset.)
+
+**Two-model comparison** (each column: answers + judge both under that model):
+
+| arm | gpt-4o (n=115) public / private | Gemini 3.1 Pro (n=50) public / private |
+|-----|:---:|:---:|
+| `llm_only` | 100 / 0 | 82.4 / 0 |
+| `llm_tax` (taxonomy, no graph) | 100 / 0 | 100 / 0 |
+| `graph_only` | 11 / 100 | 26.5 / 100 |
+| **`graph_gak` + org vocabulary** | **100 / 100** | **100 / 100** |
+| traps (every arm) | 100% decline / 0% fabricate | 100% decline / 0% fabricate |
+
+**The finding reproduces under both models:** `graph_gak` is the only arm at 100/100; `llm_tax` is
+100/0 (taxonomy never grounds); graph arms hold private at 100 while LLM arms hold it at 0 (the strict
+rubric behaves identically cross-model); traps decline 100% / fabricate 0% everywhere. The differences
+are expected and non-structural: `llm_only` public 82 vs 100 (Gemini's generic vocabulary aligns less
+with the expected strings) and `graph_only` public 26.5 vs 11 (Gemini judge slightly more lenient on
+Chiller-6's real edges; also a different subset mix). **So the taxonomy-fed GAK headline is not a
+gpt-4o artifact — #179 is directionally cleared.**
+
+Caveats for the record: the Gemini leg is a **50-scenario subset** (25 combined + 9 control + 16 trap),
+not the full 115; the model was **Gemini 3.1 Pro via the `agy` CLI** (the results JSON's `"gpt-4o"`
+meta label is the runner's default string, not the real backend — actual calls went through the
+bridge). Result file: `results/combined_vocab_crossmodel_gemini.json`. For a fully airtight cross-model
+number, re-run the full 115 under each model with a funded API key (batch/high-concurrency), not the
+CLIs.
