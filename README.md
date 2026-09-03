@@ -11,31 +11,34 @@
 
 ## Demo
 
-A narrated walkthrough (load the ISO 14224 + ISA-95 asset graph → most-critical
-equipment → DEPENDS_ON failure-impact propagation → triage of priority-1 work
-orders raised by high-severity anomalies):
+A narrated walkthrough on the full IBM graph (load 12,647 nodes → sensors and the
+failure-mode taxonomy → sensor-to-failure-mode coverage → work orders, priority-1
+triage, alert rules and KPI anomalies per chiller). Needs the IBM AssetOpsBench
+clone at `ASSETOPSBENCH_DIR` on its `archive/legacy-tmp` branch (see Getting Started):
 
 ```bash
-python -m demo.demo                                                            # run live
-asciinema rec --overwrite --cols 92 --rows 32 --idle-time-limit 2.0 \
-  -c "bash -c 'source ~/projects/venv/bin/activate && PYTHONUNBUFFERED=1 python -m demo.demo'" \
-  demo/assetops.cast                                                           # re-record
-agg demo/assetops.cast demo/assetops.gif                                       # convert
+python -m demo.demo                                # run live against the engine on SGE_URL (default :8080)
+demo/record.sh                                     # re-record demo/assetops.cast + demo/assetops.gif
 ```
 
 ### Generation-Augmented Knowledge (GAK)
 
 ![Generation-Augmented Knowledge demo](demo/assetops_gak.gif)
 
-When the graph *doesn't* have an asset type — here an **electric motor**, absent from the
-chiller+AHU graph — the engine's LLM agent writes the missing failure modes **into** the graph
-as provenance-tagged nodes (`source:"LLM-derived"`), which the re-query then answers
+When the graph *doesn't* know, an LLM writes the missing knowledge **into** it as
+provenance-tagged nodes and edges (`source:"LLM-derived"`), and the re-query then answers
 deterministically. It's the inverse of RAG (write structured facts in, vs. retrieve text out) —
-Architecture D from the VLDB 2026 paper.
+Architecture D from the VLDB 2026 paper. Ten questions on the full IBM graph, each in three
+phases — ask the graph (miss) → the LLM fills the gap, given the graph schema → ask again
+(answer): the sensor → failure-mode map for a chiller that has none (only Chiller 6 is mapped
+in the data), failure modes of an asset type the graph never saw, first checks for a failure
+mode, work-order codes and anomaly KPIs tied to the taxonomy, spare parts, the sensors an AHU
+needs, ISO 14224 mechanisms — and two instance-specific facts the LLM is *not* allowed to
+invent (honest decline, nothing written).
 
 ```bash
-python -m demo.demo_gak                                                         # run live (needs SGE + an enrich LLM on the tenant)
-agg demo/assetops_gak.cast demo/assetops_gak.gif                                # convert
+python -m demo.demo_gak                            # run live (graph loaded; OPENAI_API_KEY unless the engine has /api/enrich)
+demo/record.sh gak                                 # re-record demo/assetops_gak.cast + demo/assetops_gak.gif
 ```
 
 ---

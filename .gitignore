@@ -23,3 +23,4 @@ results/*.log
 # G-07 build artifact (rebuilt from the graph by build_sqlite_mirror.py)
 *.sqlite
 *.schema.txt
+samyama_data/
