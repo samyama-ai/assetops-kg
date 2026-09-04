@@ -31,9 +31,11 @@ from benchmark.run_ibm_scenarios import (
     load_ibm_data,
     run_scenario,
 )
+from benchmark.scenario_types import canonical_type
 
-# HF `type` -> the loader's category key (drives handler dispatch).
-TYPE_TO_CAT = {"IoT": "iot", "FMSA": "fmsr", "TSFM": "tsfm",
+# Canonical HF `type` -> the loader's category key (drives handler dispatch).
+# Keyed on canonical_type(), so the FMSA/FMSR rename cannot misroute anything.
+TYPE_TO_CAT = {"IoT": "iot", "FMSR": "fmsr", "TSFM": "tsfm",
                "Workorder": "wo", "multiagent": "multi"}
 
 
@@ -44,7 +46,7 @@ def load_hf_scenarios(data_dir: str, deterministic_only: bool) -> list[dict[str,
     for item in rows:
         if deterministic_only and not item.get("deterministic"):
             continue
-        cat = TYPE_TO_CAT.get(item.get("type", ""), "multi")
+        cat = TYPE_TO_CAT[canonical_type(item)]  # KeyError beats a silent "multi"
         item["scenario_type"] = _classify_scenario(item, cat)
         item["source_file"] = cat
         out.append(item)

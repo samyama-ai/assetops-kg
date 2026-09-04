@@ -6,7 +6,7 @@ readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"
 dependencies = [
-    "samyama>=0.6.0",
+    "samyama==0.6.1",  # pinned, not a floor -- see requirements.txt
     "pyyaml>=6.0",
     "pydantic>=2.0",
     "sentence-transformers>=2.2.0",

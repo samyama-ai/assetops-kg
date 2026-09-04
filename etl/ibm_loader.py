@@ -22,6 +22,16 @@ from samyama import SamyamaClient
 
 logger = logging.getLogger(__name__)
 
+# Inputs the ETL could not find, recorded rather than only logged. A partial
+# graph is how a deterministic re-run loses 32 of 47 work-order scenarios while
+# every step still reports success -- see the 2026-09-04 reproduction analysis.
+SKIPPED_INPUTS: list[str] = []
+
+
+def note_skipped(kind: str, path) -> None:
+    SKIPPED_INPUTS.append(f"{kind}:{path}")
+    logger.warning("%s not found at %s — skipping (graph will be INCOMPLETE)", kind, path)
+
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
@@ -318,7 +328,7 @@ def _load_work_orders(
         "aobench", "datalayer", "eamlite", "db", "data", "workorders.csv",
     )
     if not os.path.isfile(csv_path):
-        logger.warning("workorders.csv not found at %s — skipping", csv_path)
+        note_skipped("workorders.csv", csv_path)
         return {"work_orders": 0, "wo_edges": 0}
 
     wo_count = 0
@@ -397,7 +407,7 @@ def _load_alert_events(
         "src", "tmp", "assetopsbench", "sample_data", "alert_events.csv",
     )
     if not os.path.isfile(csv_path):
-        logger.warning("alert_events.csv not found at %s — skipping", csv_path)
+        note_skipped("alert_events.csv", csv_path)
         return {"alert_events": 0, "alert_edges": 0}
 
     alert_count = 0
@@ -447,7 +457,7 @@ def _load_unified_events(
         "src", "tmp", "assetopsbench", "sample_data", "event.csv",
     )
     if not os.path.isfile(csv_path):
-        logger.warning("event.csv not found at %s — skipping", csv_path)
+        note_skipped("event.csv", csv_path)
         return {"unified_events": 0, "unified_event_edges": 0}
 
     event_count = 0
@@ -492,7 +502,7 @@ def _load_anomaly_events(
         "src", "tmp", "assetopsbench", "sample_data", "anomaly_events.csv",
     )
     if not os.path.isfile(csv_path):
-        logger.warning("anomaly_events.csv not found at %s — skipping", csv_path)
+        note_skipped("anomaly_events.csv", csv_path)
         return {"anomaly_events": 0, "anomaly_edges": 0}
 
     # Build a lowercase equipment name -> equipment_id lookup

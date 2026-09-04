@@ -39,6 +39,8 @@ DEFAULT_DATA_DIR = os.path.expanduser(
     "~/projects/Madhulatha-Sandeep/AssetOpsBench"
 )
 
+from benchmark.scenario_types import canonical_type  # noqa: E402
+
 SCENARIO_FILES = {
     "iot": "src/tmp/assetopsbench/scenarios/single_agent/iot_utterance_meta.json",
     "fmsr": "src/tmp/assetopsbench/scenarios/single_agent/fmsr_utterance.json",
@@ -135,8 +137,14 @@ def load_ibm_scenarios(
     for cat_key, rel_path in files_to_load.items():
         fpath = Path(data_dir) / rel_path
         if not fpath.exists():
-            print(f"[WARN] Scenario file not found: {fpath}", file=sys.stderr)
-            continue
+            raise FileNotFoundError(
+                f"Scenario file not found: {fpath}\n"
+                "IBM removed the legacy src/tmp/ tree in cbff39f (2026-04-09); "
+                "these paths no longer exist upstream. Use the HuggingFace "
+                "layout instead: --scenarios <AssetOpsBench>/data/hf_scenarios.json\n"
+                "This used to WARN and continue, which loaded ZERO scenarios and "
+                "reported a clean run."
+            )
 
         with open(fpath) as f:
             data = json.load(f)
@@ -149,13 +157,49 @@ def load_ibm_scenarios(
     return scenarios
 
 
+# HF canonical `type` -> this loader's category key.
+HF_TYPE_TO_CAT = {"IoT": "iot", "FMSR": "fmsr", "TSFM": "tsfm",
+                  "Workorder": "wo", "multiagent": "multi"}
+
+
+def load_hf_scenarios(path: str, category: str | None = None) -> list[dict[str, Any]]:
+    """Load scenarios from the HuggingFace layout (one JSON object per line).
+
+    The legacy five-file `src/tmp/` layout was removed upstream in cbff39f
+    (2026-04-09); this is the layout that still exists. Same scenarios: a diff
+    of the 152 rows against the March 2026 staged copy differs only in the
+    FMSA -> FMSR rename, which `canonical_type` folds away.
+    """
+    fpath = Path(path)
+    if not fpath.exists():
+        raise FileNotFoundError(f"Scenario file not found: {fpath}")
+
+    scenarios: list[dict[str, Any]] = []
+    for line in fpath.read_text().splitlines():
+        if not line.strip():
+            continue
+        item = json.loads(line)
+        cat = HF_TYPE_TO_CAT[canonical_type(item)]
+        if category and cat != category:
+            continue
+        item["scenario_type"] = _classify_scenario(item, cat)
+        item["source_file"] = cat
+        scenarios.append(item)
+
+    if not scenarios:
+        raise ValueError(f"{fpath} yielded no scenarios (category={category!r})")
+    return scenarios
+
+
 def _classify_scenario(item: dict, cat_key: str) -> str:
     """Classify a scenario into a handler type."""
-    stype = item.get("type", "").strip()
+    stype = canonical_type(item)
 
     if cat_key == "iot" or stype == "IoT":
         return "iot"
     if cat_key == "fmsr":
+        return "fmsr"
+    if stype == "FMSR":
         return "fmsr"
     if cat_key == "wo" or stype == "Workorder":
         return "wo"
@@ -2064,6 +2108,59 @@ def format_results_table(results: list[dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
+def run_provenance(scenario_path: str | None, data_dir: str) -> dict[str, Any]:
+    """Everything needed to tell WHY a later run differs from this one.
+
+    Without this a re-run that lands on 82.9% instead of 84.2% cannot be
+    attributed: engine change, scenario change, model change and noise all stay
+    available as explanations, so none of them is testable.
+    """
+    import hashlib
+    import platform
+    import subprocess
+    from datetime import datetime, timezone
+
+    def _sha256(path: str | None) -> str | None:
+        if not path or not Path(path).exists():
+            return None
+        return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+    def _git_head(path: str) -> str | None:
+        try:
+            return subprocess.run(
+                ["git", "-C", path, "rev-parse", "HEAD"],
+                capture_output=True, text=True, timeout=10, check=True,
+            ).stdout.strip()
+        except Exception:  # noqa: BLE001 -- provenance must never fail a run
+            return None
+
+    try:
+        from importlib.metadata import version as _dist_version
+        samyama_version = _dist_version("samyama")
+    except Exception:  # noqa: BLE001 -- provenance must never fail a run
+        samyama_version = None
+
+    return {
+        "run_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "samyama_version": samyama_version,
+        "python": platform.python_version(),
+        "assetops_kg_commit": _git_head(str(Path(__file__).resolve().parents[1])),
+        "assetopsbench_commit": _git_head(data_dir),
+        "scenario_path": scenario_path,
+        "scenario_sha256": _sha256(scenario_path),
+        "skipped_etl_inputs": list(_skipped_etl_inputs()),
+    }
+
+
+def _skipped_etl_inputs() -> list[str]:
+    """Inputs the ETL could not find. Non-empty means the graph is PARTIAL."""
+    try:
+        from etl.ibm_loader import SKIPPED_INPUTS
+        return SKIPPED_INPUTS
+    except Exception:  # noqa: BLE001
+        return []
+
+
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
@@ -2082,6 +2179,12 @@ def main() -> None:
         help="Run only one category of scenarios",
     )
     parser.add_argument(
+        "--scenarios", type=str, default=None,
+        help="Path to the HuggingFace-layout scenario file "
+             "(<AssetOpsBench>/data/hf_scenarios.json). Prefer this: the legacy "
+             "five-file src/tmp/ layout was removed upstream in cbff39f.",
+    )
+    parser.add_argument(
         "--output", type=str, default=None,
         help="Path to write JSON results",
     )
@@ -2094,9 +2197,18 @@ def main() -> None:
     args = parser.parse_args()
 
     # Load scenarios
-    print(f"Loading IBM scenarios from {args.data_dir}...")
-    scenarios = load_ibm_scenarios(args.data_dir, args.category)
+    if args.scenarios:
+        print(f"Loading IBM scenarios from {args.scenarios} (HF layout)...")
+        scenarios = load_hf_scenarios(args.scenarios, args.category)
+    else:
+        print(f"Loading IBM scenarios from {args.data_dir} (legacy layout)...")
+        scenarios = load_ibm_scenarios(args.data_dir, args.category)
     print(f"Loaded {len(scenarios)} scenarios")
+
+    provenance = run_provenance(args.scenarios, args.data_dir)
+    print(f"  samyama {provenance['samyama_version']} · "
+          f"scenarios sha256 {(provenance['scenario_sha256'] or '-')[:12]}")
+
 
     if not scenarios:
         print("[ERROR] No scenarios loaded. Check --data-dir path.", file=sys.stderr)
@@ -2134,17 +2246,28 @@ def main() -> None:
 
     # Print summary
     print()
+    # Refresh after the ETL has actually run -- a partial graph must not be
+    # discoverable only by reading the log.
+    provenance["skipped_etl_inputs"] = list(_skipped_etl_inputs())
+
     print("=" * 72)
     print("IBM AssetOpsBench Results (Samyama KG)")
     print("=" * 72)
     print(format_results_table(results))
+    if provenance["skipped_etl_inputs"]:
+        print(f"\n!! GRAPH IS PARTIAL — {len(provenance['skipped_etl_inputs'])} "
+              f"ETL input(s) missing, so these numbers are NOT comparable to a "
+              f"full-graph run:")
+        for miss in provenance["skipped_etl_inputs"]:
+            print(f"     {miss}")
 
     # Write JSON output
     if args.output:
         output_path = Path(args.output)
         output_path.parent.mkdir(parents=True, exist_ok=True)
         with open(output_path, "w") as f:
-            json.dump(results, f, indent=2, default=str)
+            json.dump({"provenance": provenance, "results": results},
+                      f, indent=2, default=str)
         print(f"\nResults written to {args.output}")
 
 

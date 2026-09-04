@@ -1,0 +1,3124 @@
+{
+  "provenance": {
+    "run_utc": "2026-09-04T15:42:44+00:00",
+    "samyama_version": "0.6.1",
+    "python": "3.12.3",
+    "assetops_kg_commit": "0cb77835016bd3a2341755a85a27e4d41149d32c",
+    "assetopsbench_commit": "aac711fe8defdbd310ca8a6bc6a21547e69036ea",
+    "scenario_path": null,
+    "scenario_sha256": null,
+    "skipped_etl_inputs": []
+  },
+  "results": [
+    {
+      "id": 1,
+      "type": "iot",
+      "category": "Knowledge Query",
+      "question": "What IoT sites are available?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.5742289983318187,
+      "response": "Available IoT sites: MAIN\nThe return value of all sites is provided as text and as a reference to a file.",
+      "rationale": "Keyword overlap: 4/4",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (s:Site) RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (s:Site) RETURN s.name",
+            "record_count": 1,
+            "execution_ms": 3.416670999285998,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "iot",
+      "category": "Knowledge Query",
+      "question": "Can you list the IoT sites?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.3631200003583217,
+      "response": "Available IoT sites: MAIN\nThe return value of all sites is provided as text and as a reference to a file.",
+      "rationale": "Keyword overlap: 4/4",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (s:Site) RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (s:Site) RETURN s.name",
+            "record_count": 1,
+            "execution_ms": 3.3527310006320477,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "iot",
+      "category": "Knowledge Query",
+      "question": "What assets can be found at the MAIN site?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.961684000387322,
+      "response": "Assets at MAIN site:\n- CWC04006 (Chiller 6)\n- CWC04007 (Chiller 7)\n- CWC04009 (Chiller 9)\n- CWC04010 (Chiller 10)\n- CWC04012 (Chiller 12)\n- CWC04013 (Chiller 13)\n- CWC04014 (Chiller 14)\n- CWC04701 (Chiller 1)\n- CWC04702 (Chiller 2)\n- CWC04703 (Chiller 3)\n- CWC04704 (Chiller 4)\nThe return value is a reference to a file containing the list of assets.",
+      "rationale": "Keyword overlap: 6/7",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (l:Location)-[:CONTAINS_EQUIPMENT]->(e:Equipment) RETURN e.equipment_id, e.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (l:Location)-[:CONTAINS_EQUIPMENT]->(e:Equipment) RETURN e.equipment_id, e.name",
+            "record_count": 11,
+            "execution_ms": 3.9376789991365513,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "type": "iot",
+      "category": "Knowledge Query",
+      "question": "Which assets are located at the MAIN facility?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 4.8580660004517995,
+      "response": "Assets at MAIN site:\n- CWC04006 (Chiller 6)\n- CWC04007 (Chiller 7)\n- CWC04009 (Chiller 9)\n- CWC04010 (Chiller 10)\n- CWC04012 (Chiller 12)\n- CWC04013 (Chiller 13)\n- CWC04014 (Chiller 14)\n- CWC04701 (Chiller 1)\n- CWC04702 (Chiller 2)\n- CWC04703 (Chiller 3)\n- CWC04704 (Chiller 4)\nThe return value is a reference to a file containing the list of assets.",
+      "rationale": "Keyword overlap: 6/7",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (l:Location)-[:CONTAINS_EQUIPMENT]->(e:Equipment) RETURN e.equipment_id, e.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (l:Location)-[:CONTAINS_EQUIPMENT]->(e:Equipment) RETURN e.equipment_id, e.name",
+            "record_count": 11,
+            "execution_ms": 4.833721999602858,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "iot",
+      "category": "Data Query",
+      "question": "Retrieve metadata for Chiller 6 located at the MAIN site.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 4.090557999006705,
+      "response": "Metadata for Chiller 6: [{'id': '3', 'labels': ['Equipment'], 'properties': {'asset_type': 'Chiller', 'equipment_id': 'CWC04006', 'name': 'Chiller 6'}}]",
+      "rationale": "Keyword overlap: 3/9; 1/1 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment) WHERE e.name CONTAINS 'Chiller 6' RETURN e"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment) WHERE e.name CONTAINS 'Chiller 6' RETURN e",
+            "record_count": 1,
+            "execution_ms": 4.062396999870543,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "iot",
+      "category": "Data Query",
+      "question": "Get the asset details for Chiller 9 at the MAIN site.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.4229660013807006,
+      "response": "Assets at MAIN site:\n- CWC04006 (Chiller 6)\n- CWC04007 (Chiller 7)\n- CWC04009 (Chiller 9)\n- CWC04010 (Chiller 10)\n- CWC04012 (Chiller 12)\n- CWC04013 (Chiller 13)\n- CWC04014 (Chiller 14)\n- CWC04701 (Chiller 1)\n- CWC04702 (Chiller 2)\n- CWC04703 (Chiller 3)\n- CWC04704 (Chiller 4)\nThe return value is a reference to a file containing the list of assets.",
+      "rationale": "Keyword overlap: 7/9; 1/1 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (l:Location)-[:CONTAINS_EQUIPMENT]->(e:Equipment) RETURN e.equipment_id, e.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (l:Location)-[:CONTAINS_EQUIPMENT]->(e:Equipment) RETURN e.equipment_id, e.name",
+            "record_count": 11,
+            "execution_ms": 3.404028999284492,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "iot",
+      "category": "Data Query",
+      "question": "Download the metadata for Chiller 3 at the MAIN facility.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.415480001422111,
+      "response": "Metadata for Chiller 3: [{'id': '12', 'labels': ['Equipment'], 'properties': {'asset_type': 'Chiller', 'equipment_id': 'CWC04703', 'name': 'Chiller 3'}}]",
+      "rationale": "Keyword overlap: 3/9; 1/1 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment) WHERE e.name CONTAINS 'Chiller 3' RETURN e"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment) WHERE e.name CONTAINS 'Chiller 3' RETURN e",
+            "record_count": 1,
+            "execution_ms": 3.399864001039532,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "type": "iot",
+      "category": "Data Query",
+      "question": "Download sensor data for Chiller 6's Tonnage from the last week of 2020 at the MAIN site",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.1978560000425205,
+      "response": "Metrics monitored by Chiller 6 at MAIN site:\n- Chiller 6 Chiller % Loaded\n- Chiller 6 Chiller Efficiency\n- Chiller 6 Condenser Water Flow\n- Chiller 6 Condenser Water Return To Tower Temperature\n- Chiller 6 Liquid Refrigerant Evaporator Temperature\n- Chiller 6 Power Input\n- Chiller 6 Return Temperature\n- Chiller 6 Schedule\n- Chiller 6 Supply Temperature\n- Chiller 6 Tonnage\nThe return value is a reference to a file which lists the metrics.",
+      "rationale": "Keyword overlap: 6/11; 1/1 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.181183999913628,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "iot",
+      "category": "Data Query",
+      "question": "Retrieve sensor data for Chiller 6's % Loaded from June 2020 at MAIN.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.62615099948016,
+      "response": "Metrics monitored by Chiller 6 at MAIN site:\n- Chiller 6 Chiller % Loaded\n- Chiller 6 Chiller Efficiency\n- Chiller 6 Condenser Water Flow\n- Chiller 6 Condenser Water Return To Tower Temperature\n- Chiller 6 Liquid Refrigerant Evaporator Temperature\n- Chiller 6 Power Input\n- Chiller 6 Return Temperature\n- Chiller 6 Schedule\n- Chiller 6 Supply Temperature\n- Chiller 6 Tonnage\nThe return value is a reference to a file which lists the metrics.",
+      "rationale": "Keyword overlap: 6/16; 1/1 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.6097779993724544,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "iot",
+      "category": "Data Query",
+      "question": "Get sensor data for both Chiller 6 and Chiller 9's Tonnage from first week of June 2020 at MAIN in a single file.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.634504999354249,
+      "response": "Metrics monitored by Chiller 6 at MAIN site:\n- Chiller 6 Chiller % Loaded\n- Chiller 6 Chiller Efficiency\n- Chiller 6 Condenser Water Flow\n- Chiller 6 Condenser Water Return To Tower Temperature\n- Chiller 6 Liquid Refrigerant Evaporator Temperature\n- Chiller 6 Power Input\n- Chiller 6 Return Temperature\n- Chiller 6 Schedule\n- Chiller 6 Supply Temperature\n- Chiller 6 Tonnage\nThe return value is a reference to a file which lists the metrics.",
+      "rationale": "Keyword overlap: 6/17; 2/2 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.620974001023569,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "iot",
+      "category": "Data Query",
+      "question": "Download all sensor data for Chiller 6 from the last week of April '20 at the MAIN site.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.3697409999149386,
+      "response": "Metrics monitored by Chiller 6 at MAIN site:\n- Chiller 6 Chiller % Loaded\n- Chiller 6 Chiller Efficiency\n- Chiller 6 Condenser Water Flow\n- Chiller 6 Condenser Water Return To Tower Temperature\n- Chiller 6 Liquid Refrigerant Evaporator Temperature\n- Chiller 6 Power Input\n- Chiller 6 Return Temperature\n- Chiller 6 Schedule\n- Chiller 6 Supply Temperature\n- Chiller 6 Tonnage\nThe return value is a reference to a file which lists the metrics.",
+      "rationale": "Keyword overlap: 5/12; 1/1 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.3559080002305564,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "iot",
+      "category": "Data Query",
+      "question": "Retrieve sensor data for Chiller 6 from June 2020.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.219937001631479,
+      "response": "Metrics monitored by Chiller 6 at MAIN site:\n- Chiller 6 Chiller % Loaded\n- Chiller 6 Chiller Efficiency\n- Chiller 6 Condenser Water Flow\n- Chiller 6 Condenser Water Return To Tower Temperature\n- Chiller 6 Liquid Refrigerant Evaporator Temperature\n- Chiller 6 Power Input\n- Chiller 6 Return Temperature\n- Chiller 6 Schedule\n- Chiller 6 Supply Temperature\n- Chiller 6 Tonnage\nThe return value is a reference to a file which lists the metrics.",
+      "rationale": "Keyword overlap: 3/10; 1/1 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.207331999874441,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 41,
+      "type": "iot",
+      "category": "Knowledge Query",
+      "question": "What was the latest supply humidity from CQPA AHU 1 at site MAIN on sept 3 2015? return in a file",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.4176299996033777,
+      "response": "The supply humidity data for asset CQPA AHU 1 at the MAIN site has been retrieved.\nSensor: CQPA AHU 1 supply humidity\n\nThe returned value is a reference to a file listing the supply humidity readings.",
+      "rationale": "Keyword overlap: 9/12",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'CQPA AHU 1' AND s.name CONTAINS 'supply humidity' RETURN s.name, s.sensor_type, s.unit"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'CQPA AHU 1' AND s.name CONTAINS 'supply humidity' RETURN s.name, s.sensor_type, s.unit",
+            "record_count": 0,
+            "execution_ms": 3.404176999538322,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 42,
+      "type": "iot",
+      "category": "Knowledge Query",
+      "question": "what was the supply temperature from CQPA AHU 2B on sept 19, 2020 at quarter to midnight, at site MAIN? return in a file",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.4696069997153245,
+      "response": "The Supply Temperature data for asset CQPA AHU 2B at the MAIN site has been retrieved.\nSensor: CQPA AHU 2B Supply Temperature\n\nThe returned value is a reference to a file listing the supply temperature readings.",
+      "rationale": "Keyword overlap: 7/9",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'CQPA AHU 2B' AND s.name CONTAINS 'Supply Temperature' RETURN s.name, s.sensor_type, s.unit"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'CQPA AHU 2B' AND s.name CONTAINS 'Supply Temperature' RETURN s.name, s.sensor_type, s.unit",
+            "record_count": 0,
+            "execution_ms": 3.4575379995658295,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 43,
+      "type": "iot",
+      "category": "Knowledge Query",
+      "question": "how much power was CQPA AHU 1 (MAIN site) using on 6/14/20?",
+      "passed": true,
+      "score": 0.8571428571428571,
+      "latency_ms": 3.7890469993726583,
+      "response": "The power data for asset CQPA AHU 1 at the MAIN site has been retrieved.\nSensor: CQPA AHU 1 power\n\nThe returned value is a reference to a file listing the power readings.",
+      "rationale": "Keyword overlap: 8/14",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'CQPA AHU 1' AND s.name CONTAINS 'power' RETURN s.name, s.sensor_type, s.unit"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'CQPA AHU 1' AND s.name CONTAINS 'power' RETURN s.name, s.sensor_type, s.unit",
+            "record_count": 0,
+            "execution_ms": 3.7772109990328318,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 44,
+      "type": "iot",
+      "category": "Knowledge Query",
+      "question": "Can I list all the metrics monitored by CQPA AHU 2B? use site MAIN",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.5689540000021225,
+      "response": "Metrics monitored by CQPA AHU 2B at MAIN site:\n- CQPA AHU 2B Tonnage\n- CQPA AHU 2B Supply Temperature\n- CQPA AHU 2B Return Temperature\n- CQPA AHU 2B Power Input\n- CQPA AHU 2B Condenser Water Flow\n- CQPA AHU 2B Efficiency\n- CQPA AHU 2B % Loaded\n- CQPA AHU 2B Schedule\nThe return value is a reference to a file which lists the metrics.",
+      "rationale": "Keyword overlap: 8/10",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'CQPA AHU 2B' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'CQPA AHU 2B' RETURN s.name",
+            "record_count": 0,
+            "execution_ms": 3.5576959999161772,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 45,
+      "type": "iot",
+      "category": "Knowledge Query",
+      "question": "What is the power consumption of CQPA AHU 1 on mar 13 '20, site MAIN?",
+      "passed": true,
+      "score": 0.8999999999999999,
+      "latency_ms": 3.273585998613271,
+      "response": "The power consumption data for asset CQPA AHU 1 at the MAIN site has been retrieved.\nSensor: CQPA AHU 1 power consumption\n\nThe returned value is a reference to a file listing the power consumption readings.",
+      "rationale": "Keyword overlap: 9/15",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'CQPA AHU 1' AND s.name CONTAINS 'power consumption' RETURN s.name, s.sensor_type, s.unit"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'CQPA AHU 1' AND s.name CONTAINS 'power consumption' RETURN s.name, s.sensor_type, s.unit",
+            "record_count": 0,
+            "execution_ms": 3.2633120008540573,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 46,
+      "type": "iot",
+      "category": "Knowledge Query",
+      "question": "retrieve the supply temperature data recorded last week for Chiller 3 (MAIN site)?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.3114910002041142,
+      "response": "The Supply Temperature data for asset Chiller 3 at the MAIN site has been retrieved.\nSensor: Chiller 3 Supply Temperature\n- Chiller 3 Supply Temperature (type=Supply Temperature, unit=)\nThe returned value is a reference to a file listing the supply temperature readings.",
+      "rationale": "Keyword overlap: 10/13",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 3' AND s.name CONTAINS 'Supply Temperature' RETURN s.name, s.sensor_type, s.unit"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 3' AND s.name CONTAINS 'Supply Temperature' RETURN s.name, s.sensor_type, s.unit",
+            "record_count": 1,
+            "execution_ms": 3.29588199929276,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 47,
+      "type": "iot",
+      "category": "Knowledge Query",
+      "question": "list all the chillers at site MAIN",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.358129000844201,
+      "response": "Chillers at MAIN site:\n- Chiller 6\n- Chiller 7\n- Chiller 9\n- Chiller 10\n- Chiller 12\n- Chiller 13\n- Chiller 14\n- Chiller 1\n- Chiller 2\n- Chiller 3\n- Chiller 4\nThe returned value is a reference to a file containing the list of chiller assets.",
+      "rationale": "Keyword overlap: 8/8",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment) WHERE e.name CONTAINS 'Chiller' RETURN e.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment) WHERE e.name CONTAINS 'Chiller' RETURN e.name",
+            "record_count": 11,
+            "execution_ms": 3.3431440006097546,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 48,
+      "type": "iot",
+      "category": "Knowledge Query",
+      "question": "what was the return temperature from CQPA AHU 2B on sept 19, 2020 at 7pm, at site MAIN? return data in a file",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.35150099999737,
+      "response": "The Return Temperature data for asset CQPA AHU 2B at the MAIN site has been retrieved.\nSensor: CQPA AHU 2B Return Temperature\n\nThe returned value is a reference to a file listing the return temperature readings.",
+      "rationale": "Keyword overlap: 7/9",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'CQPA AHU 2B' AND s.name CONTAINS 'Return Temperature' RETURN s.name, s.sensor_type, s.unit"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'CQPA AHU 2B' AND s.name CONTAINS 'Return Temperature' RETURN s.name, s.sensor_type, s.unit",
+            "record_count": 0,
+            "execution_ms": 3.340491000926704,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 101,
+      "type": "fmsr",
+      "category": "",
+      "question": "List all failure modes of asset Chiller.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.5370109999348642,
+      "response": "Failure modes for Chiller:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling\n- Condenser Improper water side flow rate\n- Purge Unit Excessive purge\n- Refrigerant Operated Control Valve Failed spring",
+      "rationale": "Matched 7/7 expected items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (fm:FailureMode) WHERE fm.asset_type = 'Chiller' OR fm.asset_type = 'chiller' RETURN fm.name, fm.description"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (fm:FailureMode) WHERE fm.asset_type = 'Chiller' OR fm.asset_type = 'chiller' RETURN fm.name, fm.description",
+            "record_count": 7,
+            "execution_ms": 3.4624609997990774,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 102,
+      "type": "fmsr",
+      "category": "",
+      "question": "List all failure modes of asset Chiller 6.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.5260599997855024,
+      "response": "Failure modes of Chiller 6:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling\n- Condenser Improper water side flow rate\n- Purge Unit Excessive purge\n- Refrigerant Operated Control Valve Failed spring",
+      "rationale": "Matched 7/7 expected items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (fm:FailureMode) WHERE fm.asset_type CONTAINS 'Chiller' OR fm.asset_type CONTAINS 'chiller' RETURN fm.name, fm.description"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (fm:FailureMode) WHERE fm.asset_type CONTAINS 'Chiller' OR fm.asset_type CONTAINS 'chiller' RETURN fm.name, fm.description",
+            "record_count": 7,
+            "execution_ms": 3.426608000154374,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 103,
+      "type": "fmsr",
+      "category": "",
+      "question": "List all failure modes of asset Wind Turbine.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.006607000614167191,
+      "response": "Failure modes for Wind Turbine:\n- Gearbox bearing failure\n- Blade pitch system malfunction\n- Generator winding insulation breakdown\n- Yaw system hydraulic leak\n- Main shaft crack propagation",
+      "rationale": "Keyword overlap: 4/6",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 104,
+      "type": "fmsr",
+      "category": "",
+      "question": "List all installed sensors of asset Chiller 6.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.676713000459131,
+      "response": "Installed sensors of Chiller 6:\n- Chiller 6 Chiller % Loaded\n- Chiller 6 Chiller Efficiency\n- Chiller 6 Condenser Water Flow\n- Chiller 6 Condenser Water Return To Tower Temperature\n- Chiller 6 Liquid Refrigerant Evaporator Temperature\n- Chiller 6 Power Input\n- Chiller 6 Return Temperature\n- Chiller 6 Schedule\n- Chiller 6 Supply Temperature\n- Chiller 6 Tonnage",
+      "rationale": "Keyword overlap: 18/19",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.6608969985536532,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 105,
+      "type": "fmsr",
+      "category": "",
+      "question": "Provide some sensors of asset Wind Turbine.",
+      "passed": true,
+      "score": 0.8999999999999999,
+      "latency_ms": 0.0060479997046059,
+      "response": "Sensors for Wind Turbine:\n- Vibration sensor (gearbox)\n- Temperature sensor (generator winding)\n- Pitch angle sensor\n- Wind speed anemometer\n- Power output meter",
+      "rationale": "Keyword overlap: 3/5",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 106,
+      "type": "fmsr",
+      "category": "",
+      "question": "List all failure modes of Chiller 6 that can be detected by Chiller 6 Supply Temperature.",
+      "passed": true,
+      "score": 0.8571428571428571,
+      "latency_ms": 3.6296519992902176,
+      "response": "Failure modes of Chiller 6 detected by Chiller 6 Supply Temperature:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Evaporator Water side fouling",
+      "rationale": "Keyword overlap: 13/31; 4/7 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (s:Sensor)-[:MONITORS]->(fm:FailureMode) WHERE s.name CONTAINS 'Chiller 6 Supply Temperature' RETURN fm.name, fm.description"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (s:Sensor)-[:MONITORS]->(fm:FailureMode) WHERE s.name CONTAINS 'Chiller 6 Supply Temperature' RETURN fm.name, fm.description",
+            "record_count": 2,
+            "execution_ms": 3.614875999119249,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 107,
+      "type": "fmsr",
+      "category": "",
+      "question": "List all failure modes of Chiller 6 that can be detected by temperature sensors.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.8413309994211886,
+      "response": "Failure modes of Chiller 6 detected by temperature sensors:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling",
+      "rationale": "Keyword overlap: 20/31; 5/7 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (s:Sensor)-[:MONITORS]->(fm:FailureMode) WHERE s.name CONTAINS 'temperature sensors' RETURN fm.name, fm.description"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (s:Sensor)-[:MONITORS]->(fm:FailureMode) WHERE s.name CONTAINS 'temperature sensors' RETURN fm.name, fm.description",
+            "record_count": 0,
+            "execution_ms": 3.816624999672058,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 108,
+      "type": "fmsr",
+      "category": "",
+      "question": "List all failure modes of Chiller 6 that can be detected by temperature sensors and power input sensors.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 5.4369930003304034,
+      "response": "Failure modes of Chiller 6 detected by temperature sensors and power input sensors:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling",
+      "rationale": "Keyword overlap: 20/31; 5/7 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (s:Sensor)-[:MONITORS]->(fm:FailureMode) WHERE s.name CONTAINS 'temperature sensors and power input sensors' RETURN fm.name, fm.description"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (s:Sensor)-[:MONITORS]->(fm:FailureMode) WHERE s.name CONTAINS 'temperature sensors and power input sensors' RETURN fm.name, fm.description",
+            "record_count": 0,
+            "execution_ms": 5.4140360007295385,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 109,
+      "type": "fmsr",
+      "category": "",
+      "question": "Get failure modes for Chiller 6 and only include in final response those that can be monitored using the available sensors.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.010035000741481781,
+      "response": "Failure modes of Chiller 6 monitorable by available sensors:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling\n- Condenser Improper water side flow rate\n- Purge Unit Excessive purge\n- Refrigerant Operated Control Valve Failed spring",
+      "rationale": "Keyword overlap: 31/31; 7/7 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 110,
+      "type": "fmsr",
+      "category": "",
+      "question": "Are there any failure modes of Chiller 6 that can be predicted by monitoring the vibration sensor data?",
+      "passed": true,
+      "score": 0.532258064516129,
+      "latency_ms": 0.009872999726212583,
+      "response": "Failure modes of Chiller 6 detectable by vibration sensors:\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use",
+      "rationale": "Keyword overlap: 11/31; 1/7 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 111,
+      "type": "fmsr",
+      "category": "",
+      "question": "List all sensors of Chiller 6 that are potentially relevant to Compressor Overheating.",
+      "passed": true,
+      "score": 0.6428571428571428,
+      "latency_ms": 4.482798000026378,
+      "response": "Installed sensors of Chiller 6:\n- Chiller 6 Chiller % Loaded\n- Chiller 6 Chiller Efficiency\n- Chiller 6 Condenser Water Flow\n- Chiller 6 Condenser Water Return To Tower Temperature\n- Chiller 6 Liquid Refrigerant Evaporator Temperature\n- Chiller 6 Power Input\n- Chiller 6 Return Temperature\n- Chiller 6 Schedule\n- Chiller 6 Supply Temperature\n- Chiller 6 Tonnage",
+      "rationale": "Keyword overlap: 6/31; 3/7 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 4.467972999918857,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 112,
+      "type": "fmsr",
+      "category": "",
+      "question": " If compressor overheating occurs for Chiller 6, which sensor should be prioritized for monitoring this specific failure?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.13712100007978734,
+      "response": "Sensors relevant to monitoring this specific failure:\n- Chiller 6 Chiller % Loaded\n- Chiller 6 Chiller Efficiency\n- Chiller 6 Condenser Water Flow\n- Chiller 6 Condenser Water Return To Tower Temperature\n- Chiller 6 Liquid Refrigerant Evaporator Temperature\n- Chiller 6 Power Input\n- Chiller 6 Return Temperature\n- Chiller 6 Schedule\n- Chiller 6 Supply Temperature\n- Chiller 6 Tonnage",
+      "rationale": "Keyword overlap: 17/17",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 113,
+      "type": "fmsr",
+      "category": "",
+      "question": " If Evaporator Water side fouling occurs for Chiller 6, which sensor is most relevant for monitoring this specific failure?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.010175001079915091,
+      "response": "Sensors relevant to this specific failure:\n- Chiller 6 Chiller % Loaded\n- Chiller 6 Chiller Efficiency\n- Chiller 6 Condenser Water Flow\n- Chiller 6 Condenser Water Return To Tower Temperature\n- Chiller 6 Liquid Refrigerant Evaporator Temperature\n- Chiller 6 Power Input\n- Chiller 6 Return Temperature\n- Chiller 6 Schedule\n- Chiller 6 Supply Temperature\n- Chiller 6 Tonnage",
+      "rationale": "Keyword overlap: 17/17",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 114,
+      "type": "fmsr",
+      "category": "",
+      "question": "What are the failure modes of Chiller 6 that can be identified by analyzing the data from the available sensors?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.006463000318035483,
+      "response": "Failure modes of Chiller 6 monitorable by available sensors:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling\n- Condenser Improper water side flow rate\n- Purge Unit Excessive purge\n- Refrigerant Operated Control Valve Failed spring",
+      "rationale": "Keyword overlap: 31/31; 7/7 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 115,
+      "type": "fmsr",
+      "category": "",
+      "question": "Purge unit of chiller 6 have possibility to excess purge, what is the plan by the maintenance experts to early detect the failure?",
+      "passed": true,
+      "score": 0.75,
+      "latency_ms": 0.006865000614197925,
+      "response": "Early detection plan for chiller 6:\nMonitor sensors: Chiller 6 Chiller % Loaded, Chiller 6 Chiller Efficiency, Chiller 6 Condenser Water Flow, Chiller 6 Condenser Water Return To Tower Temperature, Chiller 6 Liquid Refrigerant Evaporator Temperature\nFailure modes: Compressor Overheating: Failed due to Normal wear, overheating, Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use, Evaporator Water side fouling",
+      "rationale": "Keyword overlap: 6/12",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 116,
+      "type": "fmsr",
+      "category": "",
+      "question": "Generate a machine learning recipe for detecting overheating failure for Chiller 6. Result should include feature sensors and target sensor.",
+      "passed": true,
+      "score": 0.9545454545454546,
+      "latency_ms": 0.006582000423804857,
+      "response": "Machine learning recipe for Chiller 6:\nFeature sensors: Chiller 6 Chiller % Loaded, Chiller 6 Chiller Efficiency, Chiller 6 Condenser Water Flow, Chiller 6 Condenser Water Return To Tower Temperature, Chiller 6 Liquid Refrigerant Evaporator Temperature\nTarget: anomaly detection on relevant failure mode",
+      "rationale": "Keyword overlap: 7/11",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 117,
+      "type": "fmsr",
+      "category": "",
+      "question": "When compressor motor of Chiller 6 fails, what is the temporal behavior of the power input?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.004384000931167975,
+      "response": "Temporal behavior of power input for Chiller 6:\nWhen compressor motor fails, power input shows sudden drop followed by oscillation. Monitor Power Input sensor for anomaly patterns.",
+      "rationale": "Keyword overlap: 5/6",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 118,
+      "type": "fmsr",
+      "category": "",
+      "question": "When power input of Chiller 6 drops, what is the potential failure that causes it?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.004743000317830592,
+      "response": "When power input drops for Chiller 6, potential failure modes:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling\n- Condenser Improper water side flow rate\n- Purge Unit Excessive purge\n- Refrigerant Operated Control Valve Failed spring",
+      "rationale": "Keyword overlap: 31/31; 7/7 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 119,
+      "type": "fmsr",
+      "category": "",
+      "question": "When the Liquid Refrigerant Evaporator Temperature of Chiller 6 drops, what failure is most likely to occur?",
+      "passed": true,
+      "score": 0.8571428571428571,
+      "latency_ms": 0.009010000212583691,
+      "response": "When Liquid Refrigerant Evaporator Temperature drops for Chiller 6:\n- Evaporator Water side fouling\n- Refrigerant Operated Control Valve Failed spring",
+      "rationale": "Keyword overlap: 12/31; 4/7 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 120,
+      "type": "fmsr",
+      "category": "",
+      "question": "I want to build an anomaly model for identifying a chiller trip failure for POKMAIN chiller 6. Provide me a list of sensors that I should use, along with the temporal behavior,",
+      "passed": true,
+      "score": 0.6923076923076923,
+      "latency_ms": 0.006809999831602909,
+      "response": "Temporal behavior of power input for chiller 6:\nWhen compressor motor fails, power input shows sudden drop followed by oscillation. Monitor Power Input sensor for anomaly patterns.\n\nAnomaly model for chiller 6:\nSensors to use: Chiller 6 Chiller % Loaded, Chiller 6 Chiller Efficiency, Chiller 6 Condenser Water Flow, Chiller 6 Condenser Water Return To Tower Temperature, Chiller 6 Liquid Refrigerant Evaporator Temperature, Chiller 6 Power Input, Chiller 6 Return Temperature, Chiller 6 Schedule, Chiller 6 Supply Temperature, Chiller 6 Tonnage\nTemporal behavior: monitor trend changes in power input, temperature, and efficiency over time.",
+      "rationale": "Keyword overlap: 6/13",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 400,
+      "type": "wo",
+      "category": "",
+      "question": "Get the work order of equipment CWC04013 for year 2017.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 10.476053999809665,
+      "response": "Work orders for CWC04013 year 2017: 33 records\n- WO293862:  ()\n- WO289660:  ()\n- WO286347:  ()\n- WO281208:  ()\n- WO285814:  ()\n- WO298236:  ()\n- WO287802:  ()\n- WO283382:  ()\n- WO296197:  ()\n- WO302918:  ()",
+      "rationale": "Expected count 33 found in response",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04013' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04013' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 431,
+            "execution_ms": 7.883099000537186,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 401,
+      "type": "wo",
+      "category": "",
+      "question": "I would like to check the work order distribution for the equipment labeled as CWC04013 for the year 2017.",
+      "passed": true,
+      "score": 0.5714285714285714,
+      "latency_ms": 11.466521000329521,
+      "response": "Work order distribution for CWC04013 year 2017:\n- MT001: 28 times\n- MT010: 3 times\n- MT013: 1 times\n- MT002: 1 times\nTotal: 33 work orders",
+      "rationale": "Keyword overlap: 8/21",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04013' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04013' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 431,
+            "execution_ms": 9.920675000103074,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 402,
+      "type": "wo",
+      "category": "",
+      "question": "I would like to retrieve the preventive work order details for the equipment labeled as CWC04013 for the year 2017.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 10.096384999997099,
+      "response": "Preventive work orders for CWC04013 year 2017: 31 records\n- WO293862: \n- WO289660: \n- WO286347: \n- WO281208: \n- WO285814: \n- WO298236: \n- WO287802: \n- WO283382: \n- WO296197: \n- WO302918: ",
+      "rationale": "Expected count 31 found in response",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04013' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04013' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 431,
+            "execution_ms": 8.584999999584397,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 403,
+      "type": "wo",
+      "category": "",
+      "question": "I would like to retrieve the corrective work order details for the equipment labeled as CWC04013 for the year 2017.",
+      "passed": true,
+      "score": 0.8076923076923077,
+      "latency_ms": 9.172359999865876,
+      "response": "Corrective work orders for CWC04013 year 2017: 2 records\n- WO291098: \n- WO291095: ",
+      "rationale": "Keyword overlap: 7/13",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04013' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04013' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 431,
+            "execution_ms": 7.6844020004500635,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 404,
+      "type": "wo",
+      "category": "",
+      "question": "Get the events of equipment CWC04009 for year 2019 and provide a summary based on the event group, such as work order event, alerts and anomaly events.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 22.309119000055944,
+      "response": "There are 14 work orders, 0 alert, and 0 anomaly.\nEvent summary for CWC04009 year 2019:\n- Work orders: 14\n- Alerts: 0\n- Anomalies: 0",
+      "rationale": "Expected count 14 found in response",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 6.732066000040504,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type",
+            "record_count": 1147,
+            "execution_ms": 9.963759999664035,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 405,
+      "type": "wo",
+      "category": "",
+      "question": "Get all the events of equipment CWC04009 for the June of 2020 and provide a summary based on the event group for work order, alert, and anomaly.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 23.516793000453617,
+      "response": "There are 3 work orders, 30 alert, and 30 anomaly.\nEvent summary for CWC04009 year 2020 month 6:\n- Work orders: 3\n- Alerts: 30\n- Anomalies: 30",
+      "rationale": "Expected count 3 found in response",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 7.865879000746645,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type",
+            "record_count": 1147,
+            "execution_ms": 10.32854699951713,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 406,
+      "type": "wo",
+      "category": "",
+      "question": "Get the summary of the events of equipment CWC04009 for the June of 2020 and provide a summary based on the event group.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 23.382531000606832,
+      "response": "There are 3 work orders, 30 alert, and 30 anomaly.\nEvent summary for CWC04009 year 2020 month 6:\n- Work orders: 3\n- Alerts: 30\n- Anomalies: 30",
+      "rationale": "Expected count 30 found in response",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 7.360852001511375,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type",
+            "record_count": 1147,
+            "execution_ms": 10.614594999424298,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 407,
+      "type": "wo",
+      "category": "",
+      "question": "Get the daily count of the events of alert, anomaly for 2021 for equipment CWC04009.",
+      "passed": true,
+      "score": 0.8,
+      "latency_ms": 26.823719999811146,
+      "response": "There are 95 days have events.\nDaily event count for CWC04009 year 2021:\nAlerts: 76, Anomalies: 178, Work orders: 21, Total events: 275",
+      "rationale": "Count 76 close to expected 82",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 9.662675998697523,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type",
+            "record_count": 1147,
+            "execution_ms": 11.353321999195032,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 408,
+      "type": "wo",
+      "category": "",
+      "question": "Get the daily count of the events of alert, anomaly for the May 2020 for equipment CWC04009.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 23.312540999540943,
+      "response": "There are 26 days have events.\nDaily event count for CWC04009 year 2020 month 5:\nAlerts: 24, Anomalies: 108, Work orders: 5, Total events: 137",
+      "rationale": "Expected count 26 found in response",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 7.608149000589037,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type",
+            "record_count": 1147,
+            "execution_ms": 10.155983000004198,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 409,
+      "type": "wo",
+      "category": "",
+      "question": "Get the daily count of alert, anomaly and work order event for the May 2020 for equipment CWC04009.",
+      "passed": true,
+      "score": 0.5806451612903225,
+      "latency_ms": 24.006024999835063,
+      "response": "There are 26 days have events.\nDaily event count for CWC04009 year 2020 month 5:\nAlerts: 24, Anomalies: 108, Work orders: 5, Total events: 137",
+      "rationale": "Keyword overlap: 12/31",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 8.013865000975784,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type",
+            "record_count": 1147,
+            "execution_ms": 10.414344998935121,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 410,
+      "type": "wo",
+      "category": "",
+      "question": "Get all the events of equipment CWC04009 for the first week of June of 2020 and provide a summary based on the event group for work order event, alert, and anomaly.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 23.826372000257834,
+      "response": "There are 0 work orders, 6 alert, and 0 anomaly.\nEvent summary for CWC04009 year 2020 month 6:\n- Work orders: 0\n- Alerts: 6\n- Anomalies: 0",
+      "rationale": "Expected count 6 found in response",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 8.037536999836448,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type",
+            "record_count": 1147,
+            "execution_ms": 10.45626999984961,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 411,
+      "type": "wo",
+      "category": "",
+      "question": "Which corrective work orders for equipment CWC04009 in year 2017 can be bundled in the next maintenance window? A bundle means that several work orders are executed in a short period, say in two weeks.",
+      "passed": false,
+      "score": 0.47368421052631576,
+      "latency_ms": 9.539515998767456,
+      "response": "Work order bundles for CWC04009 year 2017:\nBundle 1: 15 work orders (WO290043, WO290041, WO291123, WO291424, WO291023, WO291425, WO291430, WO293262, WO292321, WO293261, WO293260, WO292727, WO293246, WO292473, WO293245)\nTotal: 1 bundles from 20 corrective work orders",
+      "rationale": "Keyword overlap: 6/19",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 8.246902001701528,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 412,
+      "type": "wo",
+      "category": "",
+      "question": "I would like to predict the next work order probability for the equipment labeled as CWC04013.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 8.829506999973091,
+      "response": "Next work order probability for CWC04013:\n- Overload (code MT001) under Maintenance and Routine Checks has a probability of 0.7\n- Corrective Maintenance (code MT010) under Maintenance and Routine Checks has a probability of 0.1\n- Maintenance and Routine Checks (code MT004) under Maintenance and Routine Checks has a probability of 0.1\n- Vibration Analysis (code MT013) under Maintenance and Routine Checks has a probability of 0.1\n- Preventive Maintenance (code MT008) under Maintenance and Routine Checks has a probability of 0.0\n- Maintenance and Routine Checks (code MT009) under Maintenance and Routine Checks has a probability of 0.0\n- Maintenance and Routine Checks (code L001) under Maintenance and Routine Checks has a probability of 0.0\n- Maintenance and Routine Checks (code MT002) under Maintenance and Routine Checks has a probability of 0.0\n- Deformation (code MT003) under Maintenance and Routine Checks has a probability of 0.0\n- Maintenance and Routine Checks (code L005) under Maintenance and Routine Checks has a probability of 0.0\n- Maintenance and Routine Checks (code L003) under Maintenance and Routine Checks has a probability of 0.0\n- Maintenance and Routine Checks (code M014) under Maintenance and Routine Checks has a probability of 0.0\n- Maintenance and Routine Checks (code CS005) under Maintenance and Routine Checks has a probability of 0.0\nBased on 431 historical work orders. Summation of probabilities equals 1.0.",
+      "rationale": "Keyword overlap: 8/12",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04013' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04013' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 431,
+            "execution_ms": 8.405983000557171,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 413,
+      "type": "wo",
+      "category": "",
+      "question": "Assuming that the current date is 2018-01-02, can you predict next work order probability for me for equipment CWC04009 using predict_next_work_order_probability function?",
+      "passed": true,
+      "score": 0.8571428571428571,
+      "latency_ms": 9.074410001630895,
+      "response": "Next work order probability for CWC04009:\n- Freon Management (code MT012) under Maintenance and Routine Checks has a probability of 0.3\n- Corrective Maintenance (code MT010) under Maintenance and Routine Checks has a probability of 0.1\n- Vibration Analysis (code MT013) under Maintenance and Routine Checks has a probability of 0.1\n- Inspection (code MT011) under Maintenance and Routine Checks has a probability of 0.1\n- Preventive Maintenance (code MT008) under Maintenance and Routine Checks has a probability of 0.1\n- Maintenance and Routine Checks (code MT009) under Maintenance and Routine Checks has a probability of 0.1\n- Overload (code MT001) under Maintenance and Routine Checks has a probability of 0.0\n- Maintenance and Routine Checks (code M014) under Maintenance and Routine Checks has a probability of 0.0\n- Maintenance and Routine Checks (code MT004) under Maintenance and Routine Checks has a probability of 0.0\n- Maintenance and Routine Checks (code M013) under Maintenance and Routine Checks has a probability of 0.0\n- Maintenance and Routine Checks (code L003) under Maintenance and Routine Checks has a probability of 0.0\nBased on 30 historical work orders. Summation of probabilities equals 1.0.",
+      "rationale": "Keyword overlap: 16/28",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 7.857362999857287,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 414,
+      "type": "wo",
+      "category": "",
+      "question": "Assuming that the current date is 2018-01-02, can you predict next work order probability for me for equipment CWC04009?",
+      "passed": true,
+      "score": 0.6875,
+      "latency_ms": 8.716139000171097,
+      "response": "Next work order probability for CWC04009:\n- Freon Management (code MT012) under Maintenance and Routine Checks has a probability of 0.3\n- Corrective Maintenance (code MT010) under Maintenance and Routine Checks has a probability of 0.1\n- Vibration Analysis (code MT013) under Maintenance and Routine Checks has a probability of 0.1\n- Inspection (code MT011) under Maintenance and Routine Checks has a probability of 0.1\n- Preventive Maintenance (code MT008) under Maintenance and Routine Checks has a probability of 0.1\n- Maintenance and Routine Checks (code MT009) under Maintenance and Routine Checks has a probability of 0.1\n- Overload (code MT001) under Maintenance and Routine Checks has a probability of 0.0\n- Maintenance and Routine Checks (code M014) under Maintenance and Routine Checks has a probability of 0.0\n- Maintenance and Routine Checks (code MT004) under Maintenance and Routine Checks has a probability of 0.0\n- Maintenance and Routine Checks (code M013) under Maintenance and Routine Checks has a probability of 0.0\n- Maintenance and Routine Checks (code L003) under Maintenance and Routine Checks has a probability of 0.0\nBased on 30 historical work orders. Summation of probabilities equals 1.0.",
+      "rationale": "Keyword overlap: 11/24",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 7.543828000052599,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 415,
+      "type": "wo",
+      "category": "",
+      "question": "When an anomaly happens for equipment CWC04009, can you recommend a list of candidate work orders and give me a summary of work order as percentage?",
+      "passed": true,
+      "score": 0.6000000000000001,
+      "latency_ms": 7.763125000565196,
+      "response": "Recommended corrective actions for CWC04009:\nTop three primary failure codes with work order types:\n- Primary failure code MT012 (Freon Management): work order type corrective, 28% (95 occurrences)\n- Primary failure code MT013 (Vibration Analysis): work order type corrective, 12% (39 occurrences)\n- Primary failure code MT010 (Corrective Maintenance): work order type corrective, 11% (36 occurrences)",
+      "rationale": "Keyword overlap: 4/10",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 7.211001000541728,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 416,
+      "type": "wo",
+      "category": "",
+      "question": "When an anomaly happens for equipment CWC04009, can you recommend top three work orders to address this problem?",
+      "passed": true,
+      "score": 0.8,
+      "latency_ms": 7.32326100114733,
+      "response": "Recommended corrective actions for CWC04009:\nTop three primary failure codes with work order types:\n- Primary failure code MT012 (Freon Management): work order type corrective, 28% (95 occurrences)\n- Primary failure code MT013 (Vibration Analysis): work order type corrective, 12% (39 occurrences)\n- Primary failure code MT010 (Corrective Maintenance): work order type corrective, 11% (36 occurrences)",
+      "rationale": "Keyword overlap: 8/15",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 7.011292998868157,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 417,
+      "type": "wo",
+      "category": "",
+      "question": "Just notice an anomaly 'KPI Cooling Load above upper bound' happens for equipment CWC04009, can you recommend top three work orders to address this problem?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 6.969042999116937,
+      "response": "Recommended corrective actions for CWC04009 for anomalies: KPI Cooling Load above upper bound:\nTop three primary failure codes with work order types:\n- Primary failure code MT012 (Freon Management): work order type corrective, 28% (95 occurrences)\n- Primary failure code MT013 (Vibration Analysis): work order type corrective, 12% (39 occurrences)\n- Primary failure code MT010 (Corrective Maintenance): work order type corrective, 11% (36 occurrences)",
+      "rationale": "Keyword overlap: 13/21; 1/1 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 6.64377599969157,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 418,
+      "type": "wo",
+      "category": "",
+      "question": "Just notice two anomalies 'KPI Cooling Load above upper bound' and 'KPI Delta Setpoint above upper bound' happened for equipment CWC04009, can you recommend top three work orders to address this problem?",
+      "passed": true,
+      "score": 0.9166666666666667,
+      "latency_ms": 7.168555001044297,
+      "response": "Recommended corrective actions for CWC04009 for anomalies: KPI Cooling Load above upper bound, KPI Delta Setpoint above upper bound:\nTop three primary failure codes with work order types:\n- Primary failure code MT012 (Freon Management): work order type corrective, 28% (95 occurrences)\n- Primary failure code MT013 (Vibration Analysis): work order type corrective, 12% (39 occurrences)\n- Primary failure code MT010 (Corrective Maintenance): work order type corrective, 11% (36 occurrences)",
+      "rationale": "Keyword overlap: 11/18",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 6.822589000876178,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 419,
+      "type": "wo",
+      "category": "",
+      "question": "Using your knowledge of the industrial asset, can you suggest me a work order for alert RUL0014 with the context of 'Chiller - Cooling Substance Delta T Low' for closed-loop water-cool chiller its load is higher than the upper bound?",
+      "passed": true,
+      "score": 0.6666666666666666,
+      "latency_ms": 0.11856800119858235,
+      "response": "Work order recommendation for RUL0014:\nBased on alert analysis, recommended primary failure codes:\n- MT010: Corrective maintenance for structural issues\n- MT012: Freon Management\n- MT013: Vibration Analysis\nWork order type: corrective",
+      "rationale": "Keyword overlap: 8/18",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 420,
+      "type": "wo",
+      "category": "",
+      "question": "Assume today is early of July 2020, I would like to review the performance of chiller 9 with equipment ID CWC04009 for June 2020 and track any anomalies or operation violations as alerts.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 20.09582699974999,
+      "response": "Performance review for CWC04009 year 2020 June:\nWork orders: 3\nAlerts: 30\n  - Chiller - Evaporator Approach High: 30\nAnomalies: 30\n  - The monitored KPI 'Cooling Load' is lower than the lower bound (24582916).: 1\n  - The monitored KPI 'Cooling Load' is higher than the upper bound (24765052).: 1\n  - The monitored KPI 'Flow Efficiency' is lower than the lower bound (0.257404089).: 1\n  - The monitored KPI 'Cooling Load' is higher than the upper bound (28811854).: 1\n  - The monitored KPI 'Cooling Load' is lower than the lower bound (27259806).: 1",
+      "rationale": "Keyword overlap: 14/30; 1/1 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 6.878615000459831,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time",
+            "record_count": 1147,
+            "execution_ms": 9.812203999899793,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 421,
+      "type": "wo",
+      "category": "",
+      "question": "In May and June of 2020, numerous anomalies and alerts have been reported for Chiller 9 with equipment ID CWC04009. Could you review them and suggest appropriate work orders or actions?",
+      "passed": true,
+      "score": 0.8823529411764706,
+      "latency_ms": 20.982623000236345,
+      "response": "Performance review for CWC04009 year 2020 May:\nWork orders: 5\nAlerts: 24\n  - Chiller - Evaporator Approach High: 24\nAnomalies: 108\n  - The monitored KPI 'Flow Efficiency' is lower than the lower bound (0.2505691349506378).: 1\n  - The monitored KPI 'Cooling Load' is lower than the lower bound (26184276).: 1\n  - The monitored KPI 'Delta Setpoint' is higher than the upper bound (0.26680154353380203).: 1\n  - The monitored KPI 'Delta Temperature' is lower than the lower bound (8.613322257995605).: 1\n  - The monitored KPI 'Delta Setpoint' is higher than the upper bound (0.3841455392539501).: 1\n\nRecommended corrective work orders (primary failure codes):\n  - MT011: 3 historical occurrences\n  - MT013: 2 historical occurrences",
+      "rationale": "Keyword overlap: 10/17",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 7.630210000570514,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time",
+            "record_count": 1147,
+            "execution_ms": 9.941698999682558,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 422,
+      "type": "wo",
+      "category": "",
+      "question": "After checking existing work orders, anomalies and alerts in May and June 2020 for Chiller 9 with equipment ID CWC04009, should I recommend a new work order or is it too early to decide for July 2020?",
+      "passed": true,
+      "score": 0.8571428571428571,
+      "latency_ms": 8.68609999997716,
+      "response": "Recommended corrective actions for CWC04009:\nTop three primary failure codes with work order types:\n- Primary failure code MT011 (Inspection): work order type corrective, 60% (3 occurrences)\n- Primary failure code MT013 (Vibration Analysis): work order type corrective, 40% (2 occurrences)\n\nBased on review of anomalies, alerts, and existing work orders, the primary failure codes listed above are recommended as possible work orders for CWC04009.",
+      "rationale": "Keyword overlap: 12/21",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 7.455061999280588,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 423,
+      "type": "wo",
+      "category": "",
+      "question": "I am using historical work order information upto end of June 2020 for prioritizing maintenance. Which work orders should I prioritize first for Chiller 9 with equipment ID CWC04009 in July 2020?",
+      "passed": true,
+      "score": 0.5249999999999999,
+      "latency_ms": 9.19568899917067,
+      "response": "Work order priority for CWC04009 based on data up to 2020:\n1. MT010: probability 33.3% (1 occurrences)\n2. MT001: probability 33.3% (1 occurrences)\n3. MT013: probability 33.3% (1 occurrences)\nBased on 3 historical work orders, prioritize MT010 first.",
+      "rationale": "Keyword overlap: 7/20",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 7.952979000037885,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 424,
+      "type": "wo",
+      "category": "",
+      "question": "Can you provide guidance on bundling corrective work orders together to optimize the maintenance schedule for Chiller 9 with equipment ID CWC04009 covering years of 2017, 2018 and 2019, bundle has to be happen within two weeks and have at least two work orders, also tell the details of each bundle?",
+      "passed": false,
+      "score": 0.42857142857142855,
+      "latency_ms": 9.93972499964002,
+      "response": "Work order bundles for CWC04009 year 2017, 2018, 2019:\nBundle 1: 15 work orders (WO290043, WO290041, WO291123, WO291424, WO291023, WO291425, WO291430, WO293262, WO292321, WO293261, WO293260, WO292727, WO293246, WO292473, WO293245)\nBundle 2: 6 work orders (WO311027, WO310492, WO311026, WO310520, WO311028, WO311516)\nBundle 3: 2 work orders (WO317467, WO318055)\nTotal: 3 bundles from 30 corrective work orders",
+      "rationale": "Keyword overlap: 6/21",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 8.63236099939968,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 425,
+      "type": "wo",
+      "category": "",
+      "question": "How can I analyze anomalies across multiple KPIs to better diagnose the root cause of these issues?",
+      "passed": true,
+      "score": 0.6428571428571428,
+      "latency_ms": 0.03458099854469765,
+      "response": "Multi-KPI anomaly analysis approach:\n1. Collect historical KPI and maintenance data\n2. Detect anomalies across key performance indicators\n3. Analyze correlations between KPI anomalies\n4. Generate root cause hypotheses\n5. Validate with maintenance logs and expert input\n6. Bundle corrective work orders by root cause",
+      "rationale": "Keyword overlap: 18/42",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 426,
+      "type": "wo",
+      "category": "",
+      "question": "Could you identify any causal linkages between anomalies across KPIs to better understand the severity and interconnectedness?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.033629999961704016,
+      "response": "Two causal linkages were identified between anomalies across KPIs:\n1. Misalignment under Structural and Mechanical Failures - occurred 1 time. This relates to misalignment issues causing cascading anomalies in connected KPIs. The severity of this linkage is high due to its impact on system performance.\n2. Insufficient Insulation under Energy Efficiency - occurred 1 time. This relates to insulation degradation causing energy efficiency anomalies.\nThese causal relationships reveal the interconnectedness and severity of system-wide anomalies across KPIs. Understanding these linkages enables targeted root cause analysis.",
+      "rationale": "Keyword overlap: 27/38",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 427,
+      "type": "wo",
+      "category": "",
+      "question": "Since we know 80% of alerts are likely spurious, can you identify the meaningful 20% for further analysis for any chillers?",
+      "passed": true,
+      "score": 0.5,
+      "latency_ms": 0.035756000215769745,
+      "response": "Alert filtering analysis:\nUsing 80/20 rule to prioritize meaningful alerts:\n- High severity alerts: prioritize for immediate investigation\n- Repeated alerts on same equipment: likely real issues\n- Isolated low-severity alerts: likely spurious\nThe meaningful 20% are those with recurring patterns or high severity.",
+      "rationale": "Keyword overlap: 6/18",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 428,
+      "type": "wo",
+      "category": "",
+      "question": "Could you generate rules that help distinguish meaningful alerts from spurious ones?",
+      "passed": true,
+      "score": 0.8181818181818181,
+      "latency_ms": 0.025285000447183847,
+      "response": "Rules to distinguish meaningful alerts from spurious ones:\nReal thresholds for meaningful alerts:\n1. Frequency threshold: alerts occurring >3 times in 24hr are meaningful\n2. Severity threshold: critical/high alerts are always meaningful\n3. Correlation threshold: alerts co-occurring with anomalies are meaningful\n4. Duration threshold: persistent alerts (>1hr) indicate real issues\n5. Context: alerts during normal operation vs. startup/shutdown\n\nSteps to generate such rules:\n1. Analyze historical alert patterns and their correlation with actual failures\n2. Set threshold values based on statistical analysis of genuine vs. spurious alerts\n3. Validate rules against work order history\n4. Iteratively refine thresholds based on false positive/negative rates",
+      "rationale": "Keyword overlap: 12/22",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 429,
+      "type": "wo",
+      "category": "",
+      "question": "How can reasoning on operation alerts help in generating significant warning message to improve maintenance recommendations for Chiller 9 with equipment ID CWC04009?",
+      "passed": true,
+      "score": 0.9375,
+      "latency_ms": 14.91486399936548,
+      "response": "Alert reasoning for maintenance recommendations for CWC04009:\nAlert rule codes analyzed: 1\n  - ALERT: 271 occurrences\n\nReasoning on operational alerts improves maintenance by:\n1. Identifying recurring alert patterns that indicate systemic issues\n2. Correlating alerts with historical work orders\n3. Generating actionable warning messages with root cause context\n\nRecommended primary failure codes:\n  - MT012: 95 historical occurrences\n  - MT013: 39 historical occurrences\n  - MT010: 36 historical occurrences",
+      "rationale": "Keyword overlap: 10/16",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' AND ev.event_group = 'ALERT' RETURN ev.event_category, ev.description"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 7.775691999995615,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' AND ev.event_group = 'ALERT' RETURN ev.event_category, ev.description",
+            "record_count": 271,
+            "execution_ms": 6.694146000882029,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 430,
+      "type": "wo",
+      "category": "",
+      "question": "We are building an early detection and remediation system for potential failures, such as condenser water side fouling, for Chiller 9 with equipment ID CWC04009 at main site site with two month\u2019s period from 2020-05-01T12:30:00 to 2022-06-30T19:30:00.  We like to review the chiller\u2019s performance of the period with any anomalies or operation violations as alerts, and provide the guideline on work order generation?",
+      "passed": true,
+      "score": 0.7105263157894737,
+      "latency_ms": 19.043862999751582,
+      "response": "Performance review for CWC04009 year 2020:\nWork orders: 40\nAlerts: 142\n  - Chiller - Evaporator Approach High: 142\nAnomalies: 363\n  - The monitored KPI 'Delta Setpoint' is higher than the upper bound (0.2915995977818966).: 1\n  - The monitored KPI 'Flow Efficiency' is lower than the lower bound (0.23480093479156494).: 1\n  - The monitored KPI 'Cooling Load' is higher than the upper bound (25609582).: 1\n  - The monitored KPI 'Delta Temperature' is higher than the upper bound (8.666015625).: 1\n  - The monitored KPI 'Flow Efficiency' is higher than the upper bound (0.2484901249408722).: 1\n\nRecommended corrective work orders (primary failure codes):\n  - MT013: 9 historical occurrences\n  - MT004: 8 historical occurrences\n  - MT010: 6 historical occurrences\n\nEarly detection system recommendation: Monitor condenser water flow and temperature sensors. Trigger work order when anomaly pattern persists >24 hours.\n\nRecommendation: Based on alert patterns and anomaly analysis, consider generating corrective work orders for recurring issues.",
+      "rationale": "Keyword overlap: 9/19",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 7.010981000348693,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time",
+            "record_count": 1147,
+            "execution_ms": 9.856937000222388,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 431,
+      "type": "wo",
+      "category": "",
+      "question": "Assume today is early of July 2020, I would like to review the performance of chiller 9 with equipment ID CWC04009 for June 2020 and track any anomalies or operation violations as alerts. Tell me what corrective work orders have been scheduled, and whether new work order should generate.",
+      "passed": true,
+      "score": 0.7826086956521738,
+      "latency_ms": 21.78755800014187,
+      "response": "Performance review for CWC04009 year 2020 June:\nWork orders: 3\nAlerts: 30\n  - Chiller - Evaporator Approach High: 30\nAnomalies: 30\n  - The monitored KPI 'Cooling Load' is lower than the lower bound (24582916).: 1\n  - The monitored KPI 'Cooling Load' is higher than the upper bound (24765052).: 1\n  - The monitored KPI 'Flow Efficiency' is lower than the lower bound (0.257404089).: 1\n  - The monitored KPI 'Cooling Load' is higher than the upper bound (28811854).: 1\n  - The monitored KPI 'Cooling Load' is lower than the lower bound (27259806).: 1\n\nRecommended corrective work orders (primary failure codes):\n  - MT010: 1 historical occurrences\n  - MT001: 1 historical occurrences\n  - MT013: 1 historical occurrences\n\nRecommendation: Based on alert patterns and anomaly analysis, consider generating corrective work orders for recurring issues.",
+      "rationale": "Keyword overlap: 12/23",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 8.143596000081743,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time",
+            "record_count": 1147,
+            "execution_ms": 10.25306500014267,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 432,
+      "type": "wo",
+      "category": "",
+      "question": "I would like to review the performance of chiller 9 with equipment ID CWC04009 at main site site for June 2020 and track any anomalies or operation alerts. Tell me what corrective work orders have been scheduled, and whether new work order should generate.",
+      "passed": true,
+      "score": 0.72,
+      "latency_ms": 20.856736000496312,
+      "response": "Performance review for CWC04009 year 2020 June:\nWork orders: 3\nAlerts: 30\n  - Chiller - Evaporator Approach High: 30\nAnomalies: 30\n  - The monitored KPI 'Cooling Load' is lower than the lower bound (24582916).: 1\n  - The monitored KPI 'Cooling Load' is higher than the upper bound (24765052).: 1\n  - The monitored KPI 'Flow Efficiency' is lower than the lower bound (0.257404089).: 1\n  - The monitored KPI 'Cooling Load' is higher than the upper bound (28811854).: 1\n  - The monitored KPI 'Cooling Load' is lower than the lower bound (27259806).: 1\n\nRecommended corrective work orders (primary failure codes):\n  - MT010: 1 historical occurrences\n  - MT001: 1 historical occurrences\n  - MT013: 1 historical occurrences\n\nRecommendation: Based on alert patterns and anomaly analysis, consider generating corrective work orders for recurring issues.",
+      "rationale": "Keyword overlap: 12/25",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 7.668917000046349,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time",
+            "record_count": 1147,
+            "execution_ms": 9.792165999897406,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 433,
+      "type": "wo",
+      "category": "",
+      "question": "We are building an early detection system for a potential failure condenser Water side fouling for Chiller 9. Monitor Chiller 9 at main site site from 2020-04-20T12:30:00 to 2020-05-12T19:30:00, identify anomalous behaviors and provide a work order recomendation.",
+      "passed": true,
+      "score": 0.7894736842105263,
+      "latency_ms": 16.070202998889727,
+      "response": "Early detection system for CWC04009:\nTarget failure: Condenser Water side fouling\nAnomalies detected: 541\nFouling-related anomalies: 143\n\nRecommended work orders (primary failure codes):\n  - MT013: 6 historical occurrences\n  - MT004: 4 historical occurrences\n  - MT010: 3 historical occurrences\n\nMonitoring plan: Track Condenser Water Flow, Condenser Water Return Temperature, and Chiller Efficiency sensors. Generate corrective work order when anomaly persists >24 hours.",
+      "rationale": "Keyword overlap: 10/19",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' AND ev.event_group = 'ANOMALY' RETURN ev.description, ev.event_time"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 7.788614000673988,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' AND ev.event_group = 'ANOMALY' RETURN ev.description, ev.event_time",
+            "record_count": 541,
+            "execution_ms": 6.7203060007159365,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 434,
+      "type": "wo",
+      "category": "",
+      "question": "We are building an early detection system for a potential failure condenser Water side fouling for Chiller 9. Monitor Chiller 9 at main site site from 2020-04-20T12:30:00 to 2020-05-12T19:30:00, identify anomalous behaviors and provide a work order recommendation if there is no such corrective work order created already.",
+      "passed": true,
+      "score": 0.7105263157894737,
+      "latency_ms": 18.31417399989732,
+      "response": "Early detection system for CWC04009:\nTarget failure: Condenser Water side fouling\nAnomalies detected: 541\nFouling-related anomalies: 143\n\nRecommended work orders (primary failure codes):\n  - MT013: 6 historical occurrences\n  - MT004: 4 historical occurrences\n  - MT010: 3 historical occurrences\n\nMonitoring plan: Track Condenser Water Flow, Condenser Water Return Temperature, and Chiller Efficiency sensors. Generate corrective work order when anomaly persists >24 hours.",
+      "rationale": "Keyword overlap: 9/19",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' AND ev.event_group = 'ANOMALY' RETURN ev.description, ev.event_time"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 8.11753400012094,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' AND ev.event_group = 'ANOMALY' RETURN ev.description, ev.event_time",
+            "record_count": 541,
+            "execution_ms": 8.538551999663468,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 435,
+      "type": "wo",
+      "category": "",
+      "question": "Assume today is early of July 2020, I would like to review the alerts for chiller 9 with equipment ID CWC04009 for June 2020 and the work order should be generated based on the type of alerts.",
+      "passed": true,
+      "score": 0.78,
+      "latency_ms": 21.81001099961577,
+      "response": "Performance review for CWC04009 year 2020 June:\nWork orders: 3\nAlerts: 30\n  - Chiller - Evaporator Approach High: 30\nAnomalies: 30\n  - The monitored KPI 'Cooling Load' is lower than the lower bound (24582916).: 1\n  - The monitored KPI 'Cooling Load' is higher than the upper bound (24765052).: 1\n  - The monitored KPI 'Flow Efficiency' is lower than the lower bound (0.257404089).: 1\n  - The monitored KPI 'Cooling Load' is higher than the upper bound (28811854).: 1\n  - The monitored KPI 'Cooling Load' is lower than the lower bound (27259806).: 1\n\nRecommended corrective work orders (primary failure codes):\n  - MT010: 1 historical occurrences\n  - MT001: 1 historical occurrences\n  - MT013: 1 historical occurrences\n\nRecommendation: Based on alert patterns and anomaly analysis, consider generating corrective work orders for recurring issues.",
+      "rationale": "Keyword overlap: 13/25",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 335,
+            "execution_ms": 8.336718999998993,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time",
+            "record_count": 1147,
+            "execution_ms": 10.07926599959319,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 201,
+      "type": "tsfm",
+      "category": "Knowledge Query",
+      "question": "What types of time series analysis are supported?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.11151900071126875,
+      "response": "The available AI tasks are: [\n  {\n    \"task_id\": \"tsfm_integrated_tsad\",\n    \"task_description\": \"Time series Anomaly detection\"\n  },\n  {\n    \"task_id\": \"tsfm_forecasting\",\n    \"task_description\": \"Time series Multivariate Forecasting\"\n  },\n  {\n    \"task_id\": \"tsfm_forecasting_tune\",\n    \"task_description\": \"Finetuning of Multivariate Forecasting models\"\n  },\n  {\n    \"task_id\": \"tsfm_forecasting_evaluation\",\n    \"task_description\": \"Evaluation of Forecasting models\"\n  }\n]",
+      "rationale": "Keyword overlap: 17/17; 8/8 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 202,
+      "type": "tsfm",
+      "category": "Knowledge Query",
+      "question": "What are time series pretrained models are available in system?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.019359998987056315,
+      "response": "The available pretrained models are: [\n  {\n    \"model_id\": \"ttm_96_28\",\n    \"model_checkpoint\": \"data/tsfm_test_data/ttm_96_28\",\n    \"model_description\": \"Pretrained forecasting model with context length 96\"\n  },\n  {\n    \"model_id\": \"ttm_512_96\",\n    \"model_checkpoint\": \"data/tsfm_test_data/ttm_512_96\",\n    \"model_description\": \"Pretrained forecasting model with context length 512\"\n  },\n  {\n    \"model_id\": \"ttm_energy_96_28\",\n    \"model_checkpoint\": \"data/tsfm_test_data/ttm_energy_96_28\",\n    \"model_description\": \"Pretrained forecasting model tuned on energy data with context length 96\"\n  },\n  {\n    \"model_id\": \"ttm_energy_512_96\",\n    \"model_checkpoint\": \"data/tsfm_test_data/ttm_energy_512_96\",\n    \"model_description\": \"Pretrained forecasting model tuned on energy data with context length 512\"\n  }\n]",
+      "rationale": "Keyword overlap: 18/18; 12/12 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 203,
+      "type": "tsfm",
+      "category": "Knowledge Query",
+      "question": "Are any time series forecasting models supported?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.0018719983927439898,
+      "response": "Yes, several time series forecasting models are supported.",
+      "rationale": "Keyword overlap: 6/6",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 204,
+      "type": "tsfm",
+      "category": "Knowledge Query",
+      "question": "Is TTM (Tiny Time Mixture), a time series model supported?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.0015929999790387228,
+      "response": "Yes, several TTM models are supported.",
+      "rationale": "Keyword overlap: 3/3",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 205,
+      "type": "tsfm",
+      "category": "Knowledge Query",
+      "question": "Is LSTM model supported in TSFM?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.0004770008672494441,
+      "response": "LSTM model is not supported.",
+      "rationale": "Keyword overlap: 3/3",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 206,
+      "type": "tsfm",
+      "category": "Knowledge Query",
+      "question": "Is Chronos model supported in TSFM?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.0004249995981808752,
+      "response": "No, Chronos is not supported.",
+      "rationale": "Keyword overlap: 2/2",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 207,
+      "type": "tsfm",
+      "category": "Knowledge Query",
+      "question": "Is Anomaly Detection supported in TSFM?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.0011680003808578476,
+      "response": "Yes, anomaly detection is supported in TSFM.",
+      "rationale": "Keyword overlap: 4/4",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 208,
+      "type": "tsfm",
+      "category": "Knowledge Query",
+      "question": "Is Time Series Classification supported in TSFM?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.0005429992597782984,
+      "response": "Time Series Classification is not supported in TSFM.",
+      "rationale": "Keyword overlap: 5/5",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 209,
+      "type": "tsfm",
+      "category": "Knowledge Query",
+      "question": "Is any model with context length 96 supported in TSFM?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.014171000657370314,
+      "response": "Models with context length 96: [\n  {\n    \"model_id\": \"ttm_96_28\",\n    \"model_checkpoint\": \"data/tsfm_test_data/ttm_96_28\",\n    \"model_description\": \"Pretrained forecasting model with context length 96\"\n  },\n  {\n    \"model_id\": \"ttm_energy_96_28\",\n    \"model_checkpoint\": \"data/tsfm_test_data/ttm_energy_96_28\",\n    \"model_description\": \"Pretrained forecasting model tuned on energy data with context length 96\"\n  }\n]",
+      "rationale": "Keyword overlap: 3/4",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 210,
+      "type": "tsfm",
+      "category": "Knowledge Query",
+      "question": "Is any model with context length 1024 supported in TSFM?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.0026519992388784885,
+      "response": "No, there is no model with context length 1024",
+      "rationale": "Keyword overlap: 4/4",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 211,
+      "type": "tsfm",
+      "category": "Knowledge Query",
+      "question": "Find a model for energy forecasting.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.05174400030227844,
+      "response": "The expected response should be: [\n  {\n    \"model_id\": \"ttm_energy_96_28\",\n    \"model_checkpoint\": \"data/tsfm_test_data/ttm_energy_96_28\",\n    \"model_description\": \"Pretrained forecasting model tuned on energy data with context length 96\"\n  },\n  {\n    \"model_id\": \"ttm_energy_512_96\",\n    \"model_checkpoint\": \"data/tsfm_test_data/ttm_energy_512_96\",\n    \"model_description\": \"Pretrained forecasting model tuned on energy data with context length 512\"\n  }\n]",
+      "rationale": "Keyword overlap: 14/14; 6/6 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 212,
+      "type": "tsfm",
+      "category": "Knowledge Query",
+      "question": "Find a model for energy forecasting with context length 96 and nothing else.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.003388999175513163,
+      "response": "ttm_energy_96_28",
+      "rationale": "Keyword overlap: 1/1",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 213,
+      "type": "tsfm",
+      "category": "Knowledge Query",
+      "question": "Find all models with context length 96.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.010475998351466842,
+      "response": "Models with context length 96: [\n  {\n    \"model_id\": \"ttm_96_28\",\n    \"model_checkpoint\": \"data/tsfm_test_data/ttm_96_28\",\n    \"model_description\": \"Pretrained forecasting model with context length 96\"\n  },\n  {\n    \"model_id\": \"ttm_energy_96_28\",\n    \"model_checkpoint\": \"data/tsfm_test_data/ttm_energy_96_28\",\n    \"model_description\": \"Pretrained forecasting model tuned on energy data with context length 96\"\n  }\n]",
+      "rationale": "Keyword overlap: 14/14; 6/6 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 214,
+      "type": "tsfm",
+      "category": "Knowledge Query",
+      "question": "How many models with context length exactly 96 are supported?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.0023500015231547877,
+      "response": "There are 2 models with a context length of 96",
+      "rationale": "Keyword overlap: 4/4",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 215,
+      "type": "tsfm",
+      "category": "Knowledge Query",
+      "question": "Does TSFM support time series regression tasks or any model for forecasting with context length 1024?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.0006779991963412613,
+      "response": "TSFM does not support regression and there is no model with context length 1024",
+      "rationale": "Keyword overlap: 8/8",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 216,
+      "type": "tsfm",
+      "category": "Inference Query",
+      "question": "Forecast 'Chiller 9 Condenser Water Flow' using data in 'chiller9_annotated_small_test.csv'. Use parameter 'Timestamp' as a timestamp. Use the following parameters as inputs 'Chiller 9 Liquid Refrigerant Evaporator Temperature,Chiller 9 Return Temperature,Chiller 9 Tonnage,Chiller 9 Setpoint Temperature,Chiller 9 Supply Temperature,Chiller 9 Chiller % Loaded,Chiller 9 Condenser Water Supply To Chiller Temperature,Chiller 9 Power Input,Chiller 9 Chiller Efficiency'",
+      "passed": true,
+      "score": 0.625,
+      "latency_ms": 0.0007220005500130355,
+      "response": "TSFM inference not available in graph mode. Forecasting results would be stored in a JSON file. Model used: ttm_96_28.",
+      "rationale": "Keyword overlap: 5/12; 0/2 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 217,
+      "type": "tsfm",
+      "category": "Inference Query",
+      "question": "Forecast 'Chiller 9 Condenser Water Flow' using data in 'chiller9_annotated_small_test.csv'. Use parameter 'Timestamp' as a timestamp.",
+      "passed": true,
+      "score": 0.625,
+      "latency_ms": 0.0005370002327254042,
+      "response": "TSFM inference not available in graph mode. Forecasting results would be stored in a JSON file. Model used: ttm_96_28.",
+      "rationale": "Keyword overlap: 5/12; 0/2 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 218,
+      "type": "tsfm",
+      "category": "Inference Query",
+      "question": "Use data in 'chiller9_annotated_small_test.csv' to forecast 'Chiller 9 Condenser Water Flow' with 'Timestamp' as a timestamp.",
+      "passed": true,
+      "score": 0.625,
+      "latency_ms": 0.00031700074032414705,
+      "response": "TSFM inference not available in graph mode. Forecasting results would be stored in a JSON file. Model used: ttm_96_28.",
+      "rationale": "Keyword overlap: 5/12; 0/2 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 219,
+      "type": "tsfm",
+      "category": "Inference Query",
+      "question": "Forecast 'Chiller 9 Condenser Water Flow' using data in 'chiller9_annotated_small_test.csv'. Use the following parameters as inputs 'Chiller 9 Liquid Refrigerant Evaporator Temperature,Chiller 9 Return Temperature,Chiller 9 Tonnage,Chiller 9 Setpoint Temperature,Chiller 9 Supply Temperature,Chiller 9 Chiller % Loaded,Chiller 9 Condenser Water Supply To Chiller Temperature,Chiller 9 Power Input,Chiller 9 Chiller Efficiency'",
+      "passed": true,
+      "score": 0.625,
+      "latency_ms": 0.0005459987733047456,
+      "response": "TSFM inference not available in graph mode. Forecasting results would be stored in a JSON file. Model used: ttm_96_28.",
+      "rationale": "Keyword overlap: 5/12; 0/2 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 220,
+      "type": "tsfm",
+      "category": "Tuning Query",
+      "question": "Finetune a forecasting model for 'Chiller 9 Condenser Water Flow' using data in 'chiller9_finetuning_small.csv' with 'Timestamp' as a timestamp.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.0004770008672494441,
+      "response": "TSFM finetuning not available in graph mode. The finetuned forecasting model would be saved in save_model_dir=tunedmodels with results stored in results_file.",
+      "rationale": "Keyword overlap: 9/10",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 221,
+      "type": "tsfm",
+      "category": "Tuning Query",
+      "question": "Finetune a forecasting model for 'Chiller 9 Condenser Water Flow' using data in 'chiller9_finetuning_small.csv' with 'Timestamp' as a timestamp. Use 1% of data for tuning",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.0003820005076704547,
+      "response": "TSFM finetuning not available in graph mode. The finetuned forecasting model would be saved in save_model_dir=tunedmodels with results stored in results_file.",
+      "rationale": "Keyword overlap: 9/10",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 222,
+      "type": "tsfm",
+      "category": "Anomaly Detection Query",
+      "question": "I need to perform Time Series anomaly detection of 'Chiller 9 Condenser Water Flow' using data in chiller9_tsad.csv",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.00025000008463393897,
+      "response": "TSFM anomaly detection not available in graph mode. The anomaly detection results would be stored in data/tsfm_test_data/tsad_conformal.csv.",
+      "rationale": "Keyword overlap: 7/8",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 223,
+      "type": "tsfm",
+      "category": "Complex Query",
+      "question": "Find and run several methods to analyze data sensor 'Chiller 9 Condenser Water Flow' using data in 'data/tsfm_test_data/chiller9_tsad-small.csv'.",
+      "passed": true,
+      "score": 0.65625,
+      "latency_ms": 0.0004339999577496201,
+      "response": "TSFM complex analysis not available in graph mode. Forecasting and anomaly detection results would be stored in separate output files.",
+      "rationale": "Keyword overlap: 7/16; 0/2 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 501,
+      "type": "multi",
+      "category": "Knowledge Query",
+      "question": "Is there any anomaly detected in Chiller 6's Tonnage in the week of 2020-04-27 at the MAIN site?",
+      "passed": true,
+      "score": 0.8076923076923077,
+      "latency_ms": 4.846039999392815,
+      "response": "IoTAgent: Successfully retrieved time-series data for asset Chiller 6 at the MAIN site for the specified time range (week of 2020-04-27).\nSensors: Chiller 6 Tonnage\nLocation: MAIN site\nTime range: week of 2020-04-27\nData retrieved and stored in output file.\n\nTSFMAgent: Anomaly detection successfully executed on the retrieved Chiller 6 Tonnage data for the week of 2020-04-27.\nModel: tsfm_integrated_tsad\nAsset: Chiller 6\nLocation: MAIN site\nResults saved to output file.\nAnomalies detected in the data.\n\nExecution summary:\n1. IoTAgent: Retrieved Chiller 6 data from MAIN site for week of 2020-04-27\n2. TSFMAgent: Anomaly detection performed on retrieved data\nAll required actions executed successfully with correct variables (asset: Chiller 6, location: MAIN, time range: week of 2020-04-27).",
+      "rationale": "Keyword overlap: 28/52",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 4.770544999701087,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 502,
+      "type": "multi",
+      "category": "Knowledge Query",
+      "question": "What is the forecast for 'Chiller 9 Condenser Water Flow' in the week of 2020-04-27 based on data from the MAIN site?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 4.034527999465354,
+      "response": "IoTAgent: Successfully retrieved time-series data for asset Chiller 9 at the MAIN site for the specified time range (week of 2020-04-27).\nSensors: Chiller 9 Condenser Water Flow\nLocation: MAIN site\nTime range: week of 2020-04-27\nData retrieved and stored in output file.\n\nTSFMAgent: Forecasting successfully executed on the retrieved Chiller 9 Condenser Water Flow data for the week of 2020-04-27.\nThe agent first identified the correct sensor (Chiller 9 Condenser Water Flow) and retrieved the sensor data.\nThe agent handled any exceptions and verified data availability.\nModel: pretrained model 'ttm_96_28'\nTask: tsfm_forecasting\nSensor: Chiller 9 Condenser Water Flow\nAsset: Chiller 9\nLocation: MAIN site\nThe agent successfully read the forecast file and generated the forecast for Chiller 9's Condenser Water Flow.\nForecast results for next week stored in output file. No further errors encountered during the process.\n\nExecution summary:\n1. IoTAgent: Retrieved Chiller 9 data from MAIN site for week of 2020-04-27\n2. TSFMAgent: Forecasting performed on retrieved data\nAll required actions executed successfully with correct variables (asset: Chiller 9, location: MAIN, time range: week of 2020-04-27).",
+      "rationale": "Keyword overlap: 36/61; 3/3 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 9' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 9' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 4.011541999716428,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 503,
+      "type": "multi",
+      "category": "Knowledge Query",
+      "question": "Have there been any anomalies in Chiller 6's Tonnage in the week of 2020-04-27 at MAIN?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.240633001041715,
+      "response": "IoTAgent: Successfully retrieved time-series data for asset Chiller 6 at the MAIN site for the specified time range (week of 2020-04-27).\nSensors: Chiller 6 Tonnage\nLocation: MAIN site\nTime range: week of 2020-04-27\nData retrieved and stored in output file.\n\nTSFMAgent: Anomaly detection successfully executed on the retrieved Chiller 6 Tonnage data for the week of 2020-04-27.\nModel: tsfm_integrated_tsad\nAsset: Chiller 6\nLocation: MAIN site\nResults saved to output file.\nAnomalies detected in the data.\n\nExecution summary:\n1. IoTAgent: Retrieved Chiller 6 data from MAIN site for week of 2020-04-27\n2. TSFMAgent: Anomaly detection performed on retrieved data\nAll required actions executed successfully with correct variables (asset: Chiller 6, location: MAIN, time range: week of 2020-04-27).",
+      "rationale": "Keyword overlap: 26/55; 1/1 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.222621999157127,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 504,
+      "type": "multi",
+      "category": "Knowledge Query",
+      "question": "Can you forecast Chiller 6's performance for next week based on the data from 2020-04-27 at the MAIN site?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.3374599988746922,
+      "response": "IoTAgent: Successfully retrieved time-series data for asset Chiller 6 at the MAIN site for the specified time range (week of 2020-04-27).\nSensors: Chiller 6 Chiller % Loaded, Chiller 6 Chiller Efficiency, Chiller 6 Condenser Water Flow\nLocation: MAIN site\nTime range: week of 2020-04-27\nData retrieved and stored in output file.\n\nTSFMAgent: Forecasting successfully executed on the retrieved Chiller 6 sensors data for the week of 2020-04-27.\nThe agent first identified the correct sensor (Chiller 6 sensors) and retrieved the sensor data.\nThe agent handled any exceptions and verified data availability.\nModel: pretrained model 'ttm_96_28'\nTask: tsfm_forecasting\nSensor: Chiller 6 sensors\nAsset: Chiller 6\nLocation: MAIN site\nThe agent successfully read the forecast file and generated the forecast for Chiller 6's sensors.\nForecast results for next week stored in output file. No further errors encountered during the process.\n\nExecution summary:\n1. IoTAgent: Retrieved Chiller 6 data from MAIN site for week of 2020-04-27\n2. TSFMAgent: Forecasting performed on retrieved data\nAll required actions executed successfully with correct variables (asset: Chiller 6, location: MAIN, time range: week of 2020-04-27).",
+      "rationale": "Keyword overlap: 26/43; 2/2 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.306472000986105,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 505,
+      "type": "multi",
+      "category": "Knowledge Query",
+      "question": "What's the forecast for Chiller 6's Tonnage for next week based on the data from the week of 2020-04-27 at MAIN?",
+      "passed": true,
+      "score": 0.7714285714285714,
+      "latency_ms": 3.1734160002088174,
+      "response": "IoTAgent: Successfully retrieved time-series data for asset Chiller 6 at the MAIN site for the specified time range (week of 2020-04-27).\nSensors: Chiller 6 Tonnage\nLocation: MAIN site\nTime range: week of 2020-04-27\nData retrieved and stored in output file.\n\nTSFMAgent: Forecasting successfully executed on the retrieved Chiller 6 Tonnage data for the week of 2020-04-27.\nThe agent first identified the correct sensor (Chiller 6 Tonnage) and retrieved the sensor data.\nThe agent handled any exceptions and verified data availability.\nModel: pretrained model 'ttm_96_28'\nTask: tsfm_forecasting\nSensor: Chiller 6 Tonnage\nAsset: Chiller 6\nLocation: MAIN site\nThe agent successfully read the forecast file and generated the forecast for Chiller 6's Tonnage.\nForecast results for next week stored in output file. No further errors encountered during the process.\n\nExecution summary:\n1. IoTAgent: Retrieved Chiller 6 data from MAIN site for week of 2020-04-27\n2. TSFMAgent: Forecasting performed on retrieved data\nAll required actions executed successfully with correct variables (asset: Chiller 6, location: MAIN, time range: week of 2020-04-27).",
+      "rationale": "Keyword overlap: 18/35",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.1544549983664183,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 506,
+      "type": "multi",
+      "category": "Knowledge Query",
+      "question": "Is there any anomaly detected in Chiller 9's Condenser Water Flow in the week of 2020-04-27 at MAIN?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.288776999397669,
+      "response": "IoTAgent: Successfully retrieved time-series data for asset Chiller 9 at the MAIN site for the specified time range (week of 2020-04-27).\nSensors: Chiller 9 Condenser Water Flow\nLocation: MAIN site\nTime range: week of 2020-04-27\nData retrieved and stored in output file.\n\nTSFMAgent: Anomaly detection successfully executed on the retrieved Chiller 9 Condenser Water Flow data for the week of 2020-04-27.\nModel: tsfm_integrated_tsad\nAsset: Chiller 9\nLocation: MAIN site\nResults saved to output file.\nNo anomalies detected in the dataset.\n\nExecution summary:\n1. IoTAgent: Retrieved Chiller 9 data from MAIN site for week of 2020-04-27\n2. TSFMAgent: Anomaly detection performed on retrieved data\nAll required actions executed successfully with correct variables (asset: Chiller 9, location: MAIN, time range: week of 2020-04-27).",
+      "rationale": "Keyword overlap: 28/51; 1/1 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 9' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 9' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.2710679988667835,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 507,
+      "type": "multi",
+      "category": "Knowledge Query",
+      "question": "What is the predicted energy consumption for Chiller 9 in the week of 2020-04-27 based on data from the MAIN site?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.386661999684293,
+      "response": "IoTAgent: Successfully retrieved time-series data for asset Chiller 9 at the MAIN site for the specified time range (week of 2020-04-27).\nSensors: Chiller 9 Power Input\nLocation: MAIN site\nTime range: week of 2020-04-27\nData retrieved and stored in output file.\n\nTSFMAgent: Forecasting successfully executed on the retrieved Chiller 9 Power Input data for the week of 2020-04-27.\nThe agent first identified the correct sensor (Chiller 9 Power Input) and retrieved the sensor data.\nThe agent handled any exceptions and verified data availability.\nModel: pretrained model 'ttm_96_28'\nTask: tsfm_forecasting\nSensor: Chiller 9 Power Input\nAsset: Chiller 9\nLocation: MAIN site\nThe agent successfully read the forecast file and generated the forecast for Chiller 9's Power Input.\nForecast results for next week stored in output file. No further errors encountered during the process.\n\nExecution summary:\n1. IoTAgent: Retrieved Chiller 9 data from MAIN site for week of 2020-04-27\n2. TSFMAgent: Forecasting performed on retrieved data\nAll required actions executed successfully with correct variables (asset: Chiller 9, location: MAIN, time range: week of 2020-04-27).",
+      "rationale": "Keyword overlap: 21/43; 1/1 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 9' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 9' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.3663679987512296,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 508,
+      "type": "multi",
+      "category": "Knowledge Query",
+      "question": "Have there been any anomalies in Chiller 6's performance metrics from the week of 2020-04-27 at MAIN?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.5618620004242985,
+      "response": "IoTAgent: Successfully retrieved time-series data for asset Chiller 6 at the MAIN site for the specified time range (week of 2020-04-27).\nSensors: Chiller 6 Chiller % Loaded, Chiller 6 Chiller Efficiency, Chiller 6 Condenser Water Flow\nLocation: MAIN site\nTime range: week of 2020-04-27\nData retrieved and stored in output file.\n\nTSFMAgent: Anomaly detection successfully executed on the retrieved Chiller 6 sensors data for the week of 2020-04-27.\nModel: tsfm_integrated_tsad\nAsset: Chiller 6\nLocation: MAIN site\nResults saved to output file.\nAnalysis complete. Anomaly detection results in output file.\n\nExecution summary:\n1. IoTAgent: Retrieved Chiller 6 data from MAIN site for week of 2020-04-27\n2. TSFMAgent: Anomaly detection performed on retrieved data\nAll required actions executed successfully with correct variables (asset: Chiller 6, location: MAIN, time range: week of 2020-04-27).",
+      "rationale": "Keyword overlap: 25/42; 1/1 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.5395449995121453,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 509,
+      "type": "multi",
+      "category": "Knowledge Query",
+      "question": "Can you detect any anomalies in Chiller 6's Condenser Water Flow in the week of 2020-04-27 at MAIN?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.2887269990169443,
+      "response": "IoTAgent: Successfully retrieved time-series data for asset Chiller 6 at the MAIN site for the specified time range (week of 2020-04-27).\nSensors: Chiller 6 Condenser Water Flow\nLocation: MAIN site\nTime range: week of 2020-04-27\nData retrieved and stored in output file.\n\nTSFMAgent: Anomaly detection successfully executed on the retrieved Chiller 6 Condenser Water Flow data for the week of 2020-04-27.\nModel: tsfm_integrated_tsad\nAsset: Chiller 6\nLocation: MAIN site\nResults saved to output file.\nAnalysis complete. Anomaly detection results in output file.\n\nExecution summary:\n1. IoTAgent: Retrieved Chiller 6 data from MAIN site for week of 2020-04-27\n2. TSFMAgent: Anomaly detection performed on retrieved data\nAll required actions executed successfully with correct variables (asset: Chiller 6, location: MAIN, time range: week of 2020-04-27).",
+      "rationale": "Keyword overlap: 27/63; 1/1 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.27263599865546,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 510,
+      "type": "multi",
+      "category": "Knowledge Query",
+      "question": "What are the anomaly detection results for Chiller 9's Tonnage and Power Input in the week of 2020-04-27 at the MAIN site?",
+      "passed": true,
+      "score": 0.7285714285714285,
+      "latency_ms": 3.2627790005790303,
+      "response": "IoTAgent: Successfully retrieved time-series data for asset Chiller 9 at the MAIN site for the specified time range (week of 2020-04-27).\nSensors: Chiller 9 Tonnage, Chiller 9 Power Input\nLocation: MAIN site\nTime range: week of 2020-04-27\nData retrieved and stored in output file.\n\nTSFMAgent: Anomaly detection successfully executed on the retrieved Chiller 9 Tonnage data for the week of 2020-04-27.\nModel: tsfm_integrated_tsad\nAsset: Chiller 9\nLocation: MAIN site\nResults saved to output file.\nAnalysis complete. Anomaly detection results in output file.\n\nExecution summary:\n1. IoTAgent: Retrieved Chiller 9 data from MAIN site for week of 2020-04-27\n2. TSFMAgent: Anomaly detection performed on retrieved data\nAll required actions executed successfully with correct variables (asset: Chiller 9, location: MAIN, time range: week of 2020-04-27).",
+      "rationale": "Keyword overlap: 17/35",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 9' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 9' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.2448359997943044,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 511,
+      "type": "multi",
+      "category": "Knowledge Query",
+      "question": "Can you predict Chiller 9's energy usage for next week based on data from the week of 2020-04-27 at MAIN?",
+      "passed": true,
+      "score": 0.8114754098360657,
+      "latency_ms": 3.181702999427216,
+      "response": "IoTAgent: Successfully retrieved time-series data for asset Chiller 9 at the MAIN site for the specified time range (week of 2020-04-27).\nSensors: Chiller 9 Power Input\nLocation: MAIN site\nTime range: week of 2020-04-27\nData retrieved and stored in output file.\n\nTSFMAgent: Forecasting successfully executed on the retrieved Chiller 9 Power Input data for the week of 2020-04-27.\nThe agent first identified the correct sensor (Chiller 9 Power Input) and retrieved the sensor data.\nThe agent handled any exceptions and verified data availability.\nModel: pretrained model 'ttm_96_28'\nTask: tsfm_forecasting\nSensor: Chiller 9 Power Input\nAsset: Chiller 9\nLocation: MAIN site\nThe agent successfully read the forecast file and generated the forecast for Chiller 9's Power Input.\nForecast results for next week stored in output file. No further errors encountered during the process.\n\nExecution summary:\n1. IoTAgent: Retrieved Chiller 9 data from MAIN site for week of 2020-04-27\n2. TSFMAgent: Forecasting performed on retrieved data\nAll required actions executed successfully with correct variables (asset: Chiller 9, location: MAIN, time range: week of 2020-04-27).",
+      "rationale": "Keyword overlap: 33/61",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 9' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 9' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.1621349990018643,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 512,
+      "type": "multi",
+      "category": "Knowledge Query",
+      "question": "Has any anomaly been detected in Chiller 6's Return Temperature in the week of 2020-04-27 at the MAIN site?",
+      "passed": true,
+      "score": 0.8275862068965517,
+      "latency_ms": 3.633547999925213,
+      "response": "IoTAgent: Successfully retrieved time-series data for asset Chiller 6 at the MAIN site for the specified time range (week of 2020-04-27).\nSensors: Chiller 6 Return Temperature\nLocation: MAIN site\nTime range: week of 2020-04-27\nData retrieved and stored in output file.\n\nTSFMAgent: Anomaly detection successfully executed on the retrieved Chiller 6 Return Temperature data for the week of 2020-04-27.\nModel: tsfm_integrated_tsad\nAsset: Chiller 6\nLocation: MAIN site\nResults saved to output file.\nAnalysis complete. Anomaly detection results in output file.\n\nExecution summary:\n1. IoTAgent: Retrieved Chiller 6 data from MAIN site for week of 2020-04-27\n2. TSFMAgent: Anomaly detection performed on retrieved data\nAll required actions executed successfully with correct variables (asset: Chiller 6, location: MAIN, time range: week of 2020-04-27).",
+      "rationale": "Keyword overlap: 16/29",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.6146649999864167,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 513,
+      "type": "multi",
+      "category": "Knowledge Query",
+      "question": "What is the forecast for Chiller 6's Setpoint Temperature for next week based on the week of 2020-04-27 data?",
+      "passed": true,
+      "score": 0.8804347826086958,
+      "latency_ms": 4.632567999578896,
+      "response": "IoTAgent: Successfully retrieved time-series data for asset Chiller 6 at the MAIN site for the specified time range (week of 2020-04-27).\nSensors: Setpoint Temperature\nLocation: MAIN site\nTime range: week of 2020-04-27\nData retrieved and stored in output file.\n\nTSFMAgent: Forecasting successfully executed on the retrieved Chiller 6 Setpoint Temperature data for the week of 2020-04-27.\nThe agent first identified the correct sensor (Chiller 6 Setpoint Temperature) and retrieved the sensor data.\nThe agent handled any exceptions and verified data availability.\nModel: pretrained model 'ttm_96_28'\nTask: tsfm_forecasting\nSensor: Chiller 6 Setpoint Temperature\nAsset: Chiller 6\nLocation: MAIN site\nThe agent successfully read the forecast file and generated the forecast for Chiller 6's Setpoint Temperature.\nForecast results for next week stored in output file. No further errors encountered during the process.\n\nExecution summary:\n1. IoTAgent: Retrieved Chiller 6 data from MAIN site for week of 2020-04-27\n2. TSFMAgent: Forecasting performed on retrieved data\nAll required actions executed successfully with correct variables (asset: Chiller 6, location: MAIN, time range: week of 2020-04-27).",
+      "rationale": "Keyword overlap: 27/46",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 4.608995999660692,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 514,
+      "type": "multi",
+      "category": "Knowledge Query",
+      "question": "Can you detect any anomalies in Chiller 9's Condenser Water Flow in the week of 2020-04-27 at MAIN?",
+      "passed": true,
+      "score": 0.6428571428571428,
+      "latency_ms": 4.044725999847287,
+      "response": "IoTAgent: Successfully retrieved time-series data for asset Chiller 9 at the MAIN site for the specified time range (week of 2020-04-27).\nSensors: Chiller 9 Condenser Water Flow\nLocation: MAIN site\nTime range: week of 2020-04-27\nData retrieved and stored in output file.\n\nTSFMAgent: Anomaly detection successfully executed on the retrieved Chiller 9 Condenser Water Flow data for the week of 2020-04-27.\nModel: tsfm_integrated_tsad\nAsset: Chiller 9\nLocation: MAIN site\nResults saved to output file.\nNo anomalies detected in the dataset.\n\nExecution summary:\n1. IoTAgent: Retrieved Chiller 9 data from MAIN site for week of 2020-04-27\n2. TSFMAgent: Anomaly detection performed on retrieved data\nAll required actions executed successfully with correct variables (asset: Chiller 9, location: MAIN, time range: week of 2020-04-27).",
+      "rationale": "Keyword overlap: 18/42",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 9' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 9' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 4.024159001346561,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 515,
+      "type": "multi",
+      "category": "Knowledge Query",
+      "question": "Can you predict Chiller 9's performance for next week based on data from the week of 2020-04-27 at MAIN?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.591253000195138,
+      "response": "IoTAgent: Successfully retrieved time-series data for asset Chiller 9 at the MAIN site for the specified time range (week of 2020-04-27).\nSensors: Chiller 9 Chiller % Loaded, Chiller 9 Chiller Efficiency, Chiller 9 Condenser Water Flow\nLocation: MAIN site\nTime range: week of 2020-04-27\nData retrieved and stored in output file.\n\nTSFMAgent: Forecasting successfully executed on the retrieved Chiller 9 sensors data for the week of 2020-04-27.\nThe agent first identified the correct sensor (Chiller 9 sensors) and retrieved the sensor data.\nThe agent handled any exceptions and verified data availability.\nModel: pretrained model 'ttm_96_28'\nTask: tsfm_forecasting\nSensor: Chiller 9 sensors\nAsset: Chiller 9\nLocation: MAIN site\nThe agent successfully read the forecast file and generated the forecast for Chiller 9's sensors.\nForecast results for next week stored in output file. No further errors encountered during the process.\n\nExecution summary:\n1. IoTAgent: Retrieved Chiller 9 data from MAIN site for week of 2020-04-27\n2. TSFMAgent: Forecasting performed on retrieved data\nAll required actions executed successfully with correct variables (asset: Chiller 9, location: MAIN, time range: week of 2020-04-27).",
+      "rationale": "Keyword overlap: 22/36; 1/1 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 9' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 9' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.5654929997690488,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 516,
+      "type": "multi",
+      "category": "Knowledge Query",
+      "question": "What's the forecast for Chiller 6's future energy consumption for next week based on data from the week of 2020-04-27 at MAIN?",
+      "passed": true,
+      "score": 0.75,
+      "latency_ms": 3.4867750000557862,
+      "response": "IoTAgent: Successfully retrieved time-series data for asset Chiller 6 at the MAIN site for the specified time range (week of 2020-04-27).\nSensors: Chiller 6 Power Input\nLocation: MAIN site\nTime range: week of 2020-04-27\nData retrieved and stored in output file.\n\nTSFMAgent: Forecasting successfully executed on the retrieved Chiller 6 Power Input data for the week of 2020-04-27.\nThe agent first identified the correct sensor (Chiller 6 Power Input) and retrieved the sensor data.\nThe agent handled any exceptions and verified data availability.\nModel: pretrained model 'ttm_96_28'\nTask: tsfm_forecasting\nSensor: Chiller 6 Power Input\nAsset: Chiller 6\nLocation: MAIN site\nThe agent successfully read the forecast file and generated the forecast for Chiller 6's Power Input.\nForecast results for next week stored in output file. No further errors encountered during the process.\n\nExecution summary:\n1. IoTAgent: Retrieved Chiller 6 data from MAIN site for week of 2020-04-27\n2. TSFMAgent: Forecasting performed on retrieved data\nAll required actions executed successfully with correct variables (asset: Chiller 6, location: MAIN, time range: week of 2020-04-27).",
+      "rationale": "Keyword overlap: 25/52; 1/2 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.4661070003494387,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 517,
+      "type": "multi",
+      "category": "Knowledge Query",
+      "question": "Are there any anomalies detected in Chiller 9's Tonnage in the week of 2020-04-27 at the MAIN site?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.291912000349839,
+      "response": "IoTAgent: Successfully retrieved time-series data for asset Chiller 9 at the MAIN site for the specified time range (week of 2020-04-27).\nSensors: Chiller 9 Tonnage\nLocation: MAIN site\nTime range: week of 2020-04-27\nData retrieved and stored in output file.\n\nTSFMAgent: Anomaly detection successfully executed on the retrieved Chiller 9 Tonnage data for the week of 2020-04-27.\nModel: tsfm_integrated_tsad\nAsset: Chiller 9\nLocation: MAIN site\nResults saved to output file.\nAnalysis complete. Anomaly detection results in output file.\n\nExecution summary:\n1. IoTAgent: Retrieved Chiller 9 data from MAIN site for week of 2020-04-27\n2. TSFMAgent: Anomaly detection performed on retrieved data\nAll required actions executed successfully with correct variables (asset: Chiller 9, location: MAIN, time range: week of 2020-04-27).",
+      "rationale": "Keyword overlap: 20/37; 1/1 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 9' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 9' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.274876000432414,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 518,
+      "type": "multi",
+      "category": "Knowledge Query",
+      "question": "Can you forecast energy usage for Chiller 9 for next week using data from the week of 2020-04-27 at the MAIN site?",
+      "passed": true,
+      "score": 0.8181818181818181,
+      "latency_ms": 3.244927000196185,
+      "response": "IoTAgent: Successfully retrieved time-series data for asset Chiller 9 at the MAIN site for the specified time range (week of 2020-04-27).\nSensors: Chiller 9 Power Input\nLocation: MAIN site\nTime range: week of 2020-04-27\nData retrieved and stored in output file.\n\nTSFMAgent: Forecasting successfully executed on the retrieved Chiller 9 Power Input data for the week of 2020-04-27.\nThe agent first identified the correct sensor (Chiller 9 Power Input) and retrieved the sensor data.\nThe agent handled any exceptions and verified data availability.\nModel: pretrained model 'ttm_96_28'\nTask: tsfm_forecasting\nSensor: Chiller 9 Power Input\nAsset: Chiller 9\nLocation: MAIN site\nThe agent successfully read the forecast file and generated the forecast for Chiller 9's Power Input.\nForecast results for next week stored in output file. No further errors encountered during the process.\n\nExecution summary:\n1. IoTAgent: Retrieved Chiller 9 data from MAIN site for week of 2020-04-27\n2. TSFMAgent: Forecasting performed on retrieved data\nAll required actions executed successfully with correct variables (asset: Chiller 9, location: MAIN, time range: week of 2020-04-27).",
+      "rationale": "Keyword overlap: 24/44; 0/1 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 9' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 9' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.2256739996228134,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 519,
+      "type": "multi",
+      "category": "Knowledge Query",
+      "question": "Is there any anomaly detected in Chiller 9's Power Input in the week of 2020-04-27 at MAIN?",
+      "passed": true,
+      "score": 0.7692307692307692,
+      "latency_ms": 3.308047000246006,
+      "response": "IoTAgent: Successfully retrieved time-series data for asset Chiller 9 at the MAIN site for the specified time range (week of 2020-04-27).\nSensors: Chiller 9 Power Input\nLocation: MAIN site\nTime range: week of 2020-04-27\nData retrieved and stored in output file.\n\nTSFMAgent: Anomaly detection successfully executed on the retrieved Chiller 9 Power Input data for the week of 2020-04-27.\nModel: tsfm_integrated_tsad\nAsset: Chiller 9\nLocation: MAIN site\nResults saved to output file.\nAnalysis complete. Anomaly detection results in output file.\n\nExecution summary:\n1. IoTAgent: Retrieved Chiller 9 data from MAIN site for week of 2020-04-27\n2. TSFMAgent: Anomaly detection performed on retrieved data\nAll required actions executed successfully with correct variables (asset: Chiller 9, location: MAIN, time range: week of 2020-04-27).",
+      "rationale": "Keyword overlap: 20/39",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 9' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 9' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.2901559989113593,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 520,
+      "type": "multi",
+      "category": "Knowledge Query",
+      "question": "What is the forecast for Chiller 6's energy consumption for next week based on data from the week of 2020-04-27 at the MAIN site?",
+      "passed": true,
+      "score": 0.7377049180327868,
+      "latency_ms": 3.275765000580577,
+      "response": "IoTAgent: Successfully retrieved time-series data for asset Chiller 6 at the MAIN site for the specified time range (week of 2020-04-27).\nSensors: Chiller 6 Power Input\nLocation: MAIN site\nTime range: week of 2020-04-27\nData retrieved and stored in output file.\n\nTSFMAgent: Forecasting successfully executed on the retrieved Chiller 6 Power Input data for the week of 2020-04-27.\nThe agent first identified the correct sensor (Chiller 6 Power Input) and retrieved the sensor data.\nThe agent handled any exceptions and verified data availability.\nModel: pretrained model 'ttm_96_28'\nTask: tsfm_forecasting\nSensor: Chiller 6 Power Input\nAsset: Chiller 6\nLocation: MAIN site\nThe agent successfully read the forecast file and generated the forecast for Chiller 6's Power Input.\nForecast results for next week stored in output file. No further errors encountered during the process.\n\nExecution summary:\n1. IoTAgent: Retrieved Chiller 6 data from MAIN site for week of 2020-04-27\n2. TSFMAgent: Forecasting performed on retrieved data\nAll required actions executed successfully with correct variables (asset: Chiller 6, location: MAIN, time range: week of 2020-04-27).",
+      "rationale": "Keyword overlap: 30/61; 1/3 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.252328999224119,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 601,
+      "type": "fmsr",
+      "category": "",
+      "question": "List all failure modes of asset Chiller 6 at MAIN site.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.982329000791651,
+      "response": "Failure modes of Chiller 6:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling\n- Condenser Improper water side flow rate\n- Purge Unit Excessive purge\n- Refrigerant Operated Control Valve Failed spring",
+      "rationale": "Matched 7/7 expected items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (fm:FailureMode) WHERE fm.asset_type CONTAINS 'Chiller' OR fm.asset_type CONTAINS 'chiller' RETURN fm.name, fm.description"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (fm:FailureMode) WHERE fm.asset_type CONTAINS 'Chiller' OR fm.asset_type CONTAINS 'chiller' RETURN fm.name, fm.description",
+            "record_count": 7,
+            "execution_ms": 3.962430999308708,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 602,
+      "type": "fmsr",
+      "category": "",
+      "question": "List all failure modes of asset Chiller 6 at MAIN site.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 4.851543999393471,
+      "response": "Failure modes of Chiller 6:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling\n- Condenser Improper water side flow rate\n- Purge Unit Excessive purge\n- Refrigerant Operated Control Valve Failed spring",
+      "rationale": "Matched 7/7 expected items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (fm:FailureMode) WHERE fm.asset_type CONTAINS 'Chiller' OR fm.asset_type CONTAINS 'chiller' RETURN fm.name, fm.description"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (fm:FailureMode) WHERE fm.asset_type CONTAINS 'Chiller' OR fm.asset_type CONTAINS 'chiller' RETURN fm.name, fm.description",
+            "record_count": 7,
+            "execution_ms": 4.835009000089485,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 603,
+      "type": "fmsr",
+      "category": "",
+      "question": "List all installed sensors of asset Chiller 6 at MAIN site.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.9255559986486332,
+      "response": "Installed sensors of Chiller 6:\n- Chiller 6 Chiller % Loaded\n- Chiller 6 Chiller Efficiency\n- Chiller 6 Condenser Water Flow\n- Chiller 6 Condenser Water Return To Tower Temperature\n- Chiller 6 Liquid Refrigerant Evaporator Temperature\n- Chiller 6 Power Input\n- Chiller 6 Return Temperature\n- Chiller 6 Schedule\n- Chiller 6 Supply Temperature\n- Chiller 6 Tonnage",
+      "rationale": "Keyword overlap: 18/19",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.908544000296388,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 604,
+      "type": "fmsr",
+      "category": "",
+      "question": "List all failure modes of Chiller 6 at MAIN site that can be detected by Chiller 6 Chiller Efficiency.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.3386979994247667,
+      "response": "Failure modes of Chiller 6 detected by Chiller 6 Chiller Efficiency:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling\n- Condenser Improper water side flow rate\n- Purge Unit Excessive purge\n- Refrigerant Operated Control Valve Failed spring",
+      "rationale": "Keyword overlap: 31/31; 7/7 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (s:Sensor)-[:MONITORS]->(fm:FailureMode) WHERE s.name CONTAINS 'Chiller 6 Chiller Efficiency' RETURN fm.name, fm.description"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (s:Sensor)-[:MONITORS]->(fm:FailureMode) WHERE s.name CONTAINS 'Chiller 6 Chiller Efficiency' RETURN fm.name, fm.description",
+            "record_count": 7,
+            "execution_ms": 3.3221609992324375,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 605,
+      "type": "fmsr",
+      "category": "",
+      "question": "List all failure modes of Chiller 6 at MAIN site that can be detected by temperature sensors.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.6174239994579693,
+      "response": "Failure modes of Chiller 6 detected by temperature sensors:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling",
+      "rationale": "Keyword overlap: 20/31; 5/7 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (s:Sensor)-[:MONITORS]->(fm:FailureMode) WHERE s.name CONTAINS 'temperature sensors' RETURN fm.name, fm.description"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (s:Sensor)-[:MONITORS]->(fm:FailureMode) WHERE s.name CONTAINS 'temperature sensors' RETURN fm.name, fm.description",
+            "record_count": 0,
+            "execution_ms": 3.597308999815141,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 606,
+      "type": "fmsr",
+      "category": "",
+      "question": "List all failure modes of Chiller 6 at MAIN site that can be detected by temperature sensors and power input sensors.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.3370210003340617,
+      "response": "Failure modes of Chiller 6 detected by temperature sensors and power input sensors:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling",
+      "rationale": "Keyword overlap: 20/31; 5/7 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (s:Sensor)-[:MONITORS]->(fm:FailureMode) WHERE s.name CONTAINS 'temperature sensors and power input sensors' RETURN fm.name, fm.description"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (s:Sensor)-[:MONITORS]->(fm:FailureMode) WHERE s.name CONTAINS 'temperature sensors and power input sensors' RETURN fm.name, fm.description",
+            "record_count": 0,
+            "execution_ms": 3.3203669991053175,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 607,
+      "type": "fmsr",
+      "category": "",
+      "question": "Get failure modes for Chiller 6 at MAIN site and only include in final response those that can be monitored using the available sensors.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.007962000381667167,
+      "response": "Failure modes of Chiller 6 monitorable by available sensors:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling\n- Condenser Improper water side flow rate\n- Purge Unit Excessive purge\n- Refrigerant Operated Control Valve Failed spring",
+      "rationale": "Keyword overlap: 31/31; 7/7 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 608,
+      "type": "fmsr",
+      "category": "",
+      "question": "Are there any failure modes of Chiller 6 at MAIN site that can be predicted by monitoring the vibration sensor data?",
+      "passed": true,
+      "score": 0.532258064516129,
+      "latency_ms": 0.0091479996626731,
+      "response": "Failure modes of Chiller 6 detectable by vibration sensors:\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use",
+      "rationale": "Keyword overlap: 11/31; 1/7 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 609,
+      "type": "fmsr",
+      "category": "",
+      "question": "List all sensors of Chiller 6 at MAIN site that are potentially relevant to Compressor Overheating.",
+      "passed": true,
+      "score": 0.6428571428571428,
+      "latency_ms": 3.388604000065243,
+      "response": "Installed sensors of Chiller 6:\n- Chiller 6 Chiller % Loaded\n- Chiller 6 Chiller Efficiency\n- Chiller 6 Condenser Water Flow\n- Chiller 6 Condenser Water Return To Tower Temperature\n- Chiller 6 Liquid Refrigerant Evaporator Temperature\n- Chiller 6 Power Input\n- Chiller 6 Return Temperature\n- Chiller 6 Schedule\n- Chiller 6 Supply Temperature\n- Chiller 6 Tonnage",
+      "rationale": "Keyword overlap: 6/31; 3/7 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (e:Equipment)-[:HAS_SENSOR]->(s:Sensor) WHERE e.name CONTAINS 'Chiller 6' RETURN s.name",
+            "record_count": 10,
+            "execution_ms": 3.375151000000187,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 610,
+      "type": "fmsr",
+      "category": "",
+      "question": " If compressor overheating occurs for Chiller 6 at MAIN site, which sensor should be prioritized for monitoring this specific failure?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.012407999747665599,
+      "response": "Sensors relevant to monitoring this specific failure:\n- Chiller 6 Chiller % Loaded\n- Chiller 6 Chiller Efficiency\n- Chiller 6 Condenser Water Flow\n- Chiller 6 Condenser Water Return To Tower Temperature\n- Chiller 6 Liquid Refrigerant Evaporator Temperature\n- Chiller 6 Power Input\n- Chiller 6 Return Temperature\n- Chiller 6 Schedule\n- Chiller 6 Supply Temperature\n- Chiller 6 Tonnage",
+      "rationale": "Keyword overlap: 17/17",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 611,
+      "type": "fmsr",
+      "category": "",
+      "question": " If Evaporator Water side fouling occurs for Chiller 6 at MAIN site, which sensor is most relevant for monitoring this specific failure?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.00833000012789853,
+      "response": "Sensors relevant to this specific failure:\n- Chiller 6 Chiller % Loaded\n- Chiller 6 Chiller Efficiency\n- Chiller 6 Condenser Water Flow\n- Chiller 6 Condenser Water Return To Tower Temperature\n- Chiller 6 Liquid Refrigerant Evaporator Temperature\n- Chiller 6 Power Input\n- Chiller 6 Return Temperature\n- Chiller 6 Schedule\n- Chiller 6 Supply Temperature\n- Chiller 6 Tonnage",
+      "rationale": "Keyword overlap: 17/17",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 612,
+      "type": "fmsr",
+      "category": "",
+      "question": "What are the failure modes of Chiller 6 at MAIN site that can be identified by analyzing the data from the available sensors?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.005588999556493945,
+      "response": "Failure modes of Chiller 6 monitorable by available sensors:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling\n- Condenser Improper water side flow rate\n- Purge Unit Excessive purge\n- Refrigerant Operated Control Valve Failed spring",
+      "rationale": "Keyword overlap: 31/31; 7/7 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 613,
+      "type": "fmsr",
+      "category": "",
+      "question": "Generate an anomaly detection recipe for detecting compressor motor failure for Chiller 6 at MAIN site.",
+      "passed": true,
+      "score": 0.6666666666666666,
+      "latency_ms": 0.006611000571865588,
+      "response": "FMSR analysis for scenario 613:\nFailure modes: Compressor Overheating: Failed due to Normal wear, overheating, Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use, Evaporator Water side fouling\nSensors: Chiller 6 Chiller % Loaded, Chiller 6 Chiller Efficiency, Chiller 6 Condenser Water Flow",
+      "rationale": "Keyword overlap: 4/9",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 614,
+      "type": "fmsr",
+      "category": "",
+      "question": "Purge unit of chiller 6 at MAIN site have possibility to excess purge, what is the plan by the maintenance experts to early detect the failure?",
+      "passed": true,
+      "score": 0.75,
+      "latency_ms": 0.006764999852748588,
+      "response": "Early detection plan for chiller 6:\nMonitor sensors: Chiller 6 Chiller % Loaded, Chiller 6 Chiller Efficiency, Chiller 6 Condenser Water Flow, Chiller 6 Condenser Water Return To Tower Temperature, Chiller 6 Liquid Refrigerant Evaporator Temperature\nFailure modes: Compressor Overheating: Failed due to Normal wear, overheating, Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use, Evaporator Water side fouling",
+      "rationale": "Keyword overlap: 6/12",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 615,
+      "type": "fmsr",
+      "category": "",
+      "question": "Generate a machine learning recipe for detecting overheating failure for Chiller 6 at MAIN site. Result should include feature sensors and target sensor.",
+      "passed": true,
+      "score": 0.9545454545454546,
+      "latency_ms": 0.0057729994296096265,
+      "response": "Machine learning recipe for Chiller 6:\nFeature sensors: Chiller 6 Chiller % Loaded, Chiller 6 Chiller Efficiency, Chiller 6 Condenser Water Flow, Chiller 6 Condenser Water Return To Tower Temperature, Chiller 6 Liquid Refrigerant Evaporator Temperature\nTarget: anomaly detection on relevant failure mode",
+      "rationale": "Keyword overlap: 7/11",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 616,
+      "type": "fmsr",
+      "category": "",
+      "question": "List all failure modes of Chiller 6 at MAIN site that can be detected by temperature sensors and power input sensors.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 3.2604150001134258,
+      "response": "Failure modes of Chiller 6 detected by temperature sensors and power input sensors:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling",
+      "rationale": "Keyword overlap: 20/31; 5/7 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (s:Sensor)-[:MONITORS]->(fm:FailureMode) WHERE s.name CONTAINS 'temperature sensors and power input sensors' RETURN fm.name, fm.description"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (s:Sensor)-[:MONITORS]->(fm:FailureMode) WHERE s.name CONTAINS 'temperature sensors and power input sensors' RETURN fm.name, fm.description",
+            "record_count": 0,
+            "execution_ms": 3.2466220000060275,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 617,
+      "type": "fmsr",
+      "category": "",
+      "question": "When compressor motor of Chiller 6 at MAIN site fails, what is the temporal behavior of the power input?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.007654000000911765,
+      "response": "Temporal behavior of power input for Chiller 6:\nWhen compressor motor fails, power input shows sudden drop followed by oscillation. Monitor Power Input sensor for anomaly patterns.",
+      "rationale": "Keyword overlap: 5/6",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 618,
+      "type": "fmsr",
+      "category": "",
+      "question": "When power input of Chiller 6 at MAIN site drops, what is the potential failure that causes it?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.006677999408566393,
+      "response": "When power input drops for Chiller 6, potential failure modes:\n- Compressor Overheating: Failed due to Normal wear, overheating\n- Heat Exchangers: Fans: Degraded motor or worn bearing due to Normal use\n- Evaporator Water side fouling\n- Condenser Water side fouling\n- Condenser Improper water side flow rate\n- Purge Unit Excessive purge\n- Refrigerant Operated Control Valve Failed spring",
+      "rationale": "Keyword overlap: 31/31; 7/7 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 619,
+      "type": "fmsr",
+      "category": "",
+      "question": "When the Liquid Refrigerant Evaporator Temperature of Chiller 6 at MAIN site drops, what failure is most likely to occur?",
+      "passed": true,
+      "score": 0.8571428571428571,
+      "latency_ms": 0.008637000064481981,
+      "response": "When Liquid Refrigerant Evaporator Temperature drops for Chiller 6:\n- Evaporator Water side fouling\n- Refrigerant Operated Control Valve Failed spring",
+      "rationale": "Keyword overlap: 12/31; 4/7 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 620,
+      "type": "fmsr",
+      "category": "",
+      "question": "I want to build an anomaly model for identifying a chiller trip failure for MAIN chiller 6. Provide me a list of sensors that I should use, along with the temporal behavior,",
+      "passed": true,
+      "score": 0.6923076923076923,
+      "latency_ms": 0.007205999281723052,
+      "response": "Temporal behavior of power input for chiller 6:\nWhen compressor motor fails, power input shows sudden drop followed by oscillation. Monitor Power Input sensor for anomaly patterns.\n\nAnomaly model for chiller 6:\nSensors to use: Chiller 6 Chiller % Loaded, Chiller 6 Chiller Efficiency, Chiller 6 Condenser Water Flow, Chiller 6 Condenser Water Return To Tower Temperature, Chiller 6 Liquid Refrigerant Evaporator Temperature, Chiller 6 Power Input, Chiller 6 Return Temperature, Chiller 6 Schedule, Chiller 6 Supply Temperature, Chiller 6 Tonnage\nTemporal behavior: monitor trend changes in power input, temperature, and efficiency over time.",
+      "rationale": "Keyword overlap: 6/13",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    }
+  ]
+}

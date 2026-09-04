@@ -1,4 +1,4 @@
-"""Wrapper for existing IBM scenario handlers (IoT, FMSA, TSFM, Workorder, multiagent).
+"""Wrapper for existing IBM scenario handlers (IoT, FMSR, TSFM, Workorder, multiagent).
 
 Routes the original 152 scenarios + compressor (15) + hydrolic_pump (17)
 through the proven deterministic handlers from run_ibm_scenarios.py.
@@ -9,6 +9,8 @@ from __future__ import annotations
 import re
 import time
 from typing import Any
+
+from benchmark.scenario_types import canonical_type
 
 
 def _score_response(response: str, scenario: dict) -> tuple[bool, float]:
@@ -61,9 +63,9 @@ def handle_existing(
 ) -> dict[str, Any]:
     """Handle scenarios using deterministic graph queries.
 
-    Covers: IoT, FMSA, TSFM, Workorder, multiagent types.
+    Covers: IoT, FMSR, TSFM, Workorder, multiagent types (FMSA is an alias of FMSR).
     """
-    stype = scenario.get("type", "")
+    stype = canonical_type(scenario) or ""
     text = scenario.get("text", "")
     category = scenario.get("category", "")
     entity = scenario.get("entity", "")
@@ -74,7 +76,7 @@ def handle_existing(
     try:
         if stype == "IoT" or category in ("Knowledge Query", "Data Query"):
             response, tools_used = _handle_iot(client, scenario, tenant)
-        elif stype == "FMSA":
+        elif stype == "FMSR":
             response, tools_used = _handle_fmsa(client, scenario, tenant)
         elif stype == "TSFM":
             response, tools_used = _handle_tsfm(client, scenario, tenant)
@@ -82,8 +84,12 @@ def handle_existing(
             response, tools_used = _handle_workorder(client, scenario, tenant)
         elif stype == "multiagent":
             response, tools_used = _handle_multiagent(client, scenario, tenant)
-        else:
-            response = f"Unhandled type: {stype}"
+        else:  # canonical_type() has already rejected a *present* unknown type
+            raise ValueError(
+                f"no handler for type {stype!r} (scenario {scenario.get('id')!r}). "
+                "The legacy layout carries no `type` field; route those by "
+                "category instead of calling this handler directly."
+            )
     except Exception as exc:
         response = f"Error: {exc}"
 

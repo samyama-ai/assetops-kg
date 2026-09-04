@@ -1,0 +1,1296 @@
+{
+  "provenance": {
+    "run_utc": "2026-09-04T15:12:41+00:00",
+    "samyama_version": "0.7.0",
+    "python": "3.12.3",
+    "assetops_kg_commit": "b88752e331de22bfa9c110ad9a5fd6d2b96fc24f",
+    "assetopsbench_commit": "aac711fe8defdbd310ca8a6bc6a21547e69036ea",
+    "scenario_path": "../AssetOpsBench/data/hf_scenarios.json",
+    "scenario_sha256": "ca73809fc006c849d7e3b64e3e3452728deeaf00fae210a8ac2e952ac360c861",
+    "skipped_etl_inputs": [
+      "workorders.csv:/home/vm-1/projects/graph_ws/AssetOpsBench/aobench/datalayer/eamlite/db/data/workorders.csv",
+      "alert_events.csv:/home/vm-1/projects/graph_ws/AssetOpsBench/src/tmp/assetopsbench/sample_data/alert_events.csv",
+      "anomaly_events.csv:/home/vm-1/projects/graph_ws/AssetOpsBench/src/tmp/assetopsbench/sample_data/anomaly_events.csv",
+      "event.csv:/home/vm-1/projects/graph_ws/AssetOpsBench/src/tmp/assetopsbench/sample_data/event.csv"
+    ]
+  },
+  "results": [
+    {
+      "id": 400,
+      "type": "wo",
+      "category": "Knowledge Query",
+      "question": "Get the work order of equipment CWC04013 for year 2017.",
+      "passed": false,
+      "score": 0.3,
+      "latency_ms": 0.48212399997282773,
+      "response": "Work orders for CWC04013 year 2017: 0 records\n",
+      "rationale": "Expected count 33 not found",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04013' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04013' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.14214200018614065,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 401,
+      "type": "wo",
+      "category": "Knowledge Query",
+      "question": "I would like to check the work order distribution for the equipment labeled as CWC04013 for the year 2017.",
+      "passed": false,
+      "score": 0.3571428571428571,
+      "latency_ms": 0.07911200009402819,
+      "response": "Work order distribution for CWC04013 year 2017:\n\nTotal: 0 work orders",
+      "rationale": "Keyword overlap: 5/21",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04013' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04013' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.029290000384207815,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 402,
+      "type": "wo",
+      "category": "Knowledge Query",
+      "question": "I would like to retrieve the preventive work order details for the equipment labeled as CWC04013 for the year 2017.",
+      "passed": false,
+      "score": 0.3,
+      "latency_ms": 0.05690400030289311,
+      "response": "Preventive work orders for CWC04013 year 2017: 0 records\n",
+      "rationale": "Expected count 31 not found",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04013' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04013' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.017483999727119226,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 403,
+      "type": "wo",
+      "category": "Knowledge Query",
+      "question": "I would like to retrieve the corrective work order details for the equipment labeled as CWC04013 for the year 2017.",
+      "passed": true,
+      "score": 0.8076923076923077,
+      "latency_ms": 0.049686000238580164,
+      "response": "Corrective work orders for CWC04013 year 2017: 0 records\n",
+      "rationale": "Keyword overlap: 7/13",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04013' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04013' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.0126410004668287,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 404,
+      "type": "wo",
+      "category": "Knowledge Query",
+      "question": "Get the events of equipment CWC04009 for year 2019 and provide a summary based on the event group, such as work order event, alerts and anomaly events.",
+      "passed": false,
+      "score": 0.3,
+      "latency_ms": 0.11822800024674507,
+      "response": "There are 0 work orders, 0 alert, and 0 anomaly.\nEvent summary for CWC04009 year 2019:\n- Work orders: 0\n- Alerts: 0\n- Anomalies: 0",
+      "rationale": "Expected count 14 not found",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.047061000259418506,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type",
+            "record_count": 0,
+            "execution_ms": 0.024756000129855238,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 405,
+      "type": "wo",
+      "category": "Knowledge Query",
+      "question": "Get all the events of equipment CWC04009 for the June of 2020 and provide a summary based on the event group for work order, alert, and anomaly.",
+      "passed": false,
+      "score": 0.3,
+      "latency_ms": 0.04421900030138204,
+      "response": "There are 0 work orders, 0 alert, and 0 anomaly.\nEvent summary for CWC04009 year 2020 month 6:\n- Work orders: 0\n- Alerts: 0\n- Anomalies: 0",
+      "rationale": "Expected count 3 not found",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.011934000212932006,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type",
+            "record_count": 0,
+            "execution_ms": 0.01019300088955788,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 406,
+      "type": "wo",
+      "category": "Knowledge Query",
+      "question": "Get the summary of the events of equipment CWC04009 for the June of 2020 and provide a summary based on the event group.",
+      "passed": false,
+      "score": 0.3,
+      "latency_ms": 0.03964299958170159,
+      "response": "There are 0 work orders, 0 alert, and 0 anomaly.\nEvent summary for CWC04009 year 2020 month 6:\n- Work orders: 0\n- Alerts: 0\n- Anomalies: 0",
+      "rationale": "Expected count 30 not found",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.010781999662867747,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type",
+            "record_count": 0,
+            "execution_ms": 0.009811999916564673,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 407,
+      "type": "wo",
+      "category": "Knowledge Query",
+      "question": "Get the daily count of the events of alert, anomaly for 2021 for equipment CWC04009.",
+      "passed": false,
+      "score": 0.3,
+      "latency_ms": 0.05480500021803891,
+      "response": "There are 0 days have events.\nDaily event count for CWC04009 year 2021:\nAlerts: 0, Anomalies: 0, Work orders: 0, Total events: 0",
+      "rationale": "Expected count 82 not found",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.01132300076278625,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type",
+            "record_count": 0,
+            "execution_ms": 0.009816000783757772,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 408,
+      "type": "wo",
+      "category": "Knowledge Query",
+      "question": "Get the daily count of the events of alert, anomaly for the May 2020 for equipment CWC04009.",
+      "passed": false,
+      "score": 0.3,
+      "latency_ms": 0.03585800004657358,
+      "response": "There are 0 days have events.\nDaily event count for CWC04009 year 2020 month 5:\nAlerts: 0, Anomalies: 0, Work orders: 0, Total events: 0",
+      "rationale": "Expected count 26 not found",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.010761000339698512,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type",
+            "record_count": 0,
+            "execution_ms": 0.008927000635594595,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 409,
+      "type": "wo",
+      "category": "Knowledge Query",
+      "question": "Get the daily count of alert, anomaly and work order event for the May 2020 for equipment CWC04009.",
+      "passed": true,
+      "score": 0.5806451612903225,
+      "latency_ms": 0.03933100015274249,
+      "response": "There are 0 days have events.\nDaily event count for CWC04009 year 2020 month 5:\nAlerts: 0, Anomalies: 0, Work orders: 0, Total events: 0",
+      "rationale": "Keyword overlap: 12/31",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.01508799959992757,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type",
+            "record_count": 0,
+            "execution_ms": 0.008558999979868531,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 410,
+      "type": "wo",
+      "category": "Knowledge Query",
+      "question": "Get all the events of equipment CWC04009 for the first week of June of 2020 and provide a summary based on the event group for work order event, alert, and anomaly.",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.04132599951844895,
+      "response": "There are 0 work orders, 0 alert, and 0 anomaly.\nEvent summary for CWC04009 year 2020 month 6:\n- Work orders: 0\n- Alerts: 0\n- Anomalies: 0",
+      "rationale": "Expected count 6 found in response",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.010665999980119523,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type",
+            "record_count": 0,
+            "execution_ms": 0.00882600033946801,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 411,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "Which corrective work orders for equipment CWC04009 in year 2017 can be bundled in the next maintenance window? A bundle means that several work orders are executed in a short period, say in two weeks.",
+      "passed": false,
+      "score": 0.39473684210526316,
+      "latency_ms": 0.06537399985973025,
+      "response": "No corrective work orders with valid dates for CWC04009.",
+      "rationale": "Keyword overlap: 5/19",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.010411999937787186,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 412,
+      "type": "wo",
+      "category": "Prediction",
+      "question": "I would like to predict the next work order probability for the equipment labeled as CWC04013.",
+      "passed": true,
+      "score": 0.5,
+      "latency_ms": 0.04750100015371572,
+      "response": "No historical work orders found for CWC04013 to predict from.",
+      "rationale": "Keyword overlap: 4/12",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04013' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04013' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.011189999895577785,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 413,
+      "type": "wo",
+      "category": "Prediction",
+      "question": "Assuming that the current date is 2018-01-02, can you predict next work order probability for me for equipment CWC04009 using predict_next_work_order_probability function?",
+      "passed": false,
+      "score": 0.26785714285714285,
+      "latency_ms": 0.061875999563199,
+      "response": "No historical work orders found for CWC04009 to predict from.",
+      "rationale": "Keyword overlap: 5/28",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.012059000255248975,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 414,
+      "type": "wo",
+      "category": "Prediction",
+      "question": "Assuming that the current date is 2018-01-02, can you predict next work order probability for me for equipment CWC04009?",
+      "passed": false,
+      "score": 0.3125,
+      "latency_ms": 0.04773599994223332,
+      "response": "No historical work orders found for CWC04009 to predict from.",
+      "rationale": "Keyword overlap: 5/24",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.010536000445426907,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 415,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "When an anomaly happens for equipment CWC04009, can you recommend a list of candidate work orders and give me a summary of work order as percentage?",
+      "passed": false,
+      "score": 0.30000000000000004,
+      "latency_ms": 0.05692300055670785,
+      "response": "No historical work order patterns found for CWC04009.",
+      "rationale": "Keyword overlap: 2/10",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.011310999980196357,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 416,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "When an anomaly happens for equipment CWC04009, can you recommend top three work orders to address this problem?",
+      "passed": false,
+      "score": 0.30000000000000004,
+      "latency_ms": 0.04575299954012735,
+      "response": "No historical work order patterns found for CWC04009.",
+      "rationale": "Keyword overlap: 3/15",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.010040999768534675,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 417,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "Just notice an anomaly 'KPI Cooling Load above upper bound' happens for equipment CWC04009, can you recommend top three work orders to address this problem?",
+      "passed": false,
+      "score": 0.21428571428571427,
+      "latency_ms": 0.05504700038727606,
+      "response": "No historical work order patterns found for CWC04009.",
+      "rationale": "Keyword overlap: 3/21; 0/1 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.010044999726233073,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 418,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "Just notice two anomalies 'KPI Cooling Load above upper bound' and 'KPI Delta Setpoint above upper bound' happened for equipment CWC04009, can you recommend top three work orders to address this problem?",
+      "passed": false,
+      "score": 0.25,
+      "latency_ms": 0.06594000024051638,
+      "response": "No historical work order patterns found for CWC04009.",
+      "rationale": "Keyword overlap: 3/18",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.010294000276189763,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 419,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "Using your knowledge of the industrial asset, can you suggest me a work order for alert RUL0014 with the context of 'Chiller - Cooling Substance Delta T Low' for closed-loop water-cool chiller its load is higher than the upper bound?",
+      "passed": true,
+      "score": 0.6666666666666666,
+      "latency_ms": 0.15464599982806249,
+      "response": "Work order recommendation for RUL0014:\nBased on alert analysis, recommended primary failure codes:\n- MT010: Corrective maintenance for structural issues\n- MT012: Freon Management\n- MT013: Vibration Analysis\nWork order type: corrective",
+      "rationale": "Keyword overlap: 8/18",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 420,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "Assume today is early of July 2020, I would like to review the performance of chiller 9 with equipment ID CWC04009 for June 2020 and track any anomalies or operation violations as alerts.",
+      "passed": false,
+      "score": 0.30000000000000004,
+      "latency_ms": 0.4065269995408016,
+      "response": "Performance review for CWC04009 year 2020 June:\nWork orders: 0\nAlerts: 0\nAnomalies: 0",
+      "rationale": "Keyword overlap: 6/30; 0/1 items",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.016232000234595034,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time",
+            "record_count": 0,
+            "execution_ms": 0.029306000215001404,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 421,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "In May and June of 2020, numerous anomalies and alerts have been reported for Chiller 9 with equipment ID CWC04009. Could you review them and suggest appropriate work orders or actions?",
+      "passed": false,
+      "score": 0.4411764705882353,
+      "latency_ms": 0.08629800049675396,
+      "response": "Performance review for CWC04009 year 2020 May:\nWork orders: 0\nAlerts: 0\nAnomalies: 0",
+      "rationale": "Keyword overlap: 5/17",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.029316999643924646,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time",
+            "record_count": 0,
+            "execution_ms": 0.011826999980257824,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 422,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "After checking existing work orders, anomalies and alerts in May and June 2020 for Chiller 9 with equipment ID CWC04009, should I recommend a new work order or is it too early to decide for July 2020?",
+      "passed": false,
+      "score": 0.21428571428571427,
+      "latency_ms": 0.0404049997086986,
+      "response": "No historical work order patterns found for CWC04009.",
+      "rationale": "Keyword overlap: 3/21",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.013933000445831567,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 423,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "I am using historical work order information upto end of June 2020 for prioritizing maintenance. Which work orders should I prioritize first for Chiller 9 with equipment ID CWC04009 in July 2020?",
+      "passed": false,
+      "score": 0.30000000000000004,
+      "latency_ms": 0.03902700063918019,
+      "response": "No work order history to prioritize for CWC04009.",
+      "rationale": "Keyword overlap: 4/20",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.01228099972649943,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 424,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "Can you provide guidance on bundling corrective work orders together to optimize the maintenance schedule for Chiller 9 with equipment ID CWC04009 covering years of 2017, 2018 and 2019, bundle has to be happen within two weeks and have at least two work orders, also tell the details of each bundle?",
+      "passed": false,
+      "score": 0.2857142857142857,
+      "latency_ms": 0.09042500005307375,
+      "response": "No corrective work orders with valid dates for CWC04009.",
+      "rationale": "Keyword overlap: 4/21",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.011580000318645034,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 425,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "How can I analyze anomalies across multiple KPIs to better diagnose the root cause of these issues?",
+      "passed": true,
+      "score": 0.6428571428571428,
+      "latency_ms": 0.03200900027877651,
+      "response": "Multi-KPI anomaly analysis approach:\n1. Collect historical KPI and maintenance data\n2. Detect anomalies across key performance indicators\n3. Analyze correlations between KPI anomalies\n4. Generate root cause hypotheses\n5. Validate with maintenance logs and expert input\n6. Bundle corrective work orders by root cause",
+      "rationale": "Keyword overlap: 18/42",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 426,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "Could you identify any causal linkages between anomalies across KPIs to better understand the severity and interconnectedness?",
+      "passed": true,
+      "score": 1.0,
+      "latency_ms": 0.03616300000430783,
+      "response": "Two causal linkages were identified between anomalies across KPIs:\n1. Misalignment under Structural and Mechanical Failures - occurred 1 time. This relates to misalignment issues causing cascading anomalies in connected KPIs. The severity of this linkage is high due to its impact on system performance.\n2. Insufficient Insulation under Energy Efficiency - occurred 1 time. This relates to insulation degradation causing energy efficiency anomalies.\nThese causal relationships reveal the interconnectedness and severity of system-wide anomalies across KPIs. Understanding these linkages enables targeted root cause analysis.",
+      "rationale": "Keyword overlap: 27/38",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 427,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "Since we know 80% of alerts are likely spurious, can you identify the meaningful 20% for further analysis for any chillers?",
+      "passed": true,
+      "score": 0.5,
+      "latency_ms": 0.03633500000432832,
+      "response": "Alert filtering analysis:\nUsing 80/20 rule to prioritize meaningful alerts:\n- High severity alerts: prioritize for immediate investigation\n- Repeated alerts on same equipment: likely real issues\n- Isolated low-severity alerts: likely spurious\nThe meaningful 20% are those with recurring patterns or high severity.",
+      "rationale": "Keyword overlap: 6/18",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 428,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "Could you generate rules that help distinguish meaningful alerts from spurious ones?",
+      "passed": true,
+      "score": 0.8181818181818181,
+      "latency_ms": 0.026093000087712426,
+      "response": "Rules to distinguish meaningful alerts from spurious ones:\nReal thresholds for meaningful alerts:\n1. Frequency threshold: alerts occurring >3 times in 24hr are meaningful\n2. Severity threshold: critical/high alerts are always meaningful\n3. Correlation threshold: alerts co-occurring with anomalies are meaningful\n4. Duration threshold: persistent alerts (>1hr) indicate real issues\n5. Context: alerts during normal operation vs. startup/shutdown\n\nSteps to generate such rules:\n1. Analyze historical alert patterns and their correlation with actual failures\n2. Set threshold values based on statistical analysis of genuine vs. spurious alerts\n3. Validate rules against work order history\n4. Iteratively refine thresholds based on false positive/negative rates",
+      "rationale": "Keyword overlap: 12/22",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [],
+        "cypher_results": []
+      }
+    },
+    {
+      "id": 429,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "How can reasoning on operation alerts help in generating significant warning message to improve maintenance recommendations for Chiller 9 with equipment ID CWC04009?",
+      "passed": true,
+      "score": 0.75,
+      "latency_ms": 0.11340899982315022,
+      "response": "Alert reasoning for maintenance recommendations for CWC04009:\n\nReasoning on operational alerts improves maintenance by:\n1. Identifying recurring alert patterns that indicate systemic issues\n2. Correlating alerts with historical work orders\n3. Generating actionable warning messages with root cause context",
+      "rationale": "Keyword overlap: 8/16",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' AND ev.event_group = 'ALERT' RETURN ev.event_category, ev.description"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.012625999261217657,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' AND ev.event_group = 'ALERT' RETURN ev.event_category, ev.description",
+            "record_count": 0,
+            "execution_ms": 0.0463739997940138,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 430,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "We are building an early detection and remediation system for potential failures, such as condenser water side fouling, for Chiller 9 with equipment ID CWC04009 at main site site with two month\u2019s period from 2020-05-01T12:30:00 to 2022-06-30T19:30:00.  We like to review the chiller\u2019s performance of the period with any anomalies or operation violations as alerts, and provide the guideline on work order generation?",
+      "passed": false,
+      "score": 0.47368421052631576,
+      "latency_ms": 0.2648919999046484,
+      "response": "Performance review for CWC04009 year 2020:\nWork orders: 0\nAlerts: 0\nAnomalies: 0\n\nEarly detection system recommendation: Monitor condenser water flow and temperature sensors. Trigger work order when anomaly pattern persists >24 hours.\n\nRecommendation: Based on alert patterns and anomaly analysis, consider generating corrective work orders for recurring issues.",
+      "rationale": "Keyword overlap: 6/19",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.012062000678270124,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time",
+            "record_count": 0,
+            "execution_ms": 0.009078999937628396,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 431,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "Assume today is early of July 2020, I would like to review the performance of chiller 9 with equipment ID CWC04009 for June 2020 and track any anomalies or operation violations as alerts. Tell me what corrective work orders have been scheduled, and whether new work order should generate.",
+      "passed": true,
+      "score": 0.5869565217391305,
+      "latency_ms": 0.07084099979692837,
+      "response": "Performance review for CWC04009 year 2020 June:\nWork orders: 0\nAlerts: 0\nAnomalies: 0\n\nRecommendation: Based on alert patterns and anomaly analysis, consider generating corrective work orders for recurring issues.",
+      "rationale": "Keyword overlap: 9/23",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.011798999366874341,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time",
+            "record_count": 0,
+            "execution_ms": 0.008093999895208981,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 432,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "I would like to review the performance of chiller 9 with equipment ID CWC04009 at main site site for June 2020 and track any anomalies or operation alerts. Tell me what corrective work orders have been scheduled, and whether new work order should generate.",
+      "passed": true,
+      "score": 0.54,
+      "latency_ms": 0.06740400021953974,
+      "response": "Performance review for CWC04009 year 2020 June:\nWork orders: 0\nAlerts: 0\nAnomalies: 0\n\nRecommendation: Based on alert patterns and anomaly analysis, consider generating corrective work orders for recurring issues.",
+      "rationale": "Keyword overlap: 9/25",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.011410000297473744,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time",
+            "record_count": 0,
+            "execution_ms": 0.008457000149064697,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 433,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "We are building an early detection system for a potential failure condenser Water side fouling for Chiller 9. Monitor Chiller 9 at main site site from 2020-04-20T12:30:00 to 2020-05-12T19:30:00, identify anomalous behaviors and provide a work order recomendation.",
+      "passed": true,
+      "score": 0.7105263157894737,
+      "latency_ms": 0.11905600058526034,
+      "response": "Early detection system for CWC04009:\nTarget failure: Condenser Water side fouling\nAnomalies detected: 0\n\nMonitoring plan: Track Condenser Water Flow, Condenser Water Return Temperature, and Chiller Efficiency sensors. Generate corrective work order when anomaly persists >24 hours.",
+      "rationale": "Keyword overlap: 9/19",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' AND ev.event_group = 'ANOMALY' RETURN ev.description, ev.event_time"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.011109999832115136,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' AND ev.event_group = 'ANOMALY' RETURN ev.description, ev.event_time",
+            "record_count": 0,
+            "execution_ms": 0.02892600059567485,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 434,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "We are building an early detection system for a potential failure condenser Water side fouling for Chiller 9. Monitor Chiller 9 at main site site from 2020-04-20T12:30:00 to 2020-05-12T19:30:00, identify anomalous behaviors and provide a work order recommendation if there is no such corrective work order created already.",
+      "passed": true,
+      "score": 0.631578947368421,
+      "latency_ms": 0.11395099954825127,
+      "response": "Early detection system for CWC04009:\nTarget failure: Condenser Water side fouling\nAnomalies detected: 0\n\nMonitoring plan: Track Condenser Water Flow, Condenser Water Return Temperature, and Chiller Efficiency sensors. Generate corrective work order when anomaly persists >24 hours.",
+      "rationale": "Keyword overlap: 8/19",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' AND ev.event_group = 'ANOMALY' RETURN ev.description, ev.event_time"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.011637999705271795,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' AND ev.event_group = 'ANOMALY' RETURN ev.description, ev.event_time",
+            "record_count": 0,
+            "execution_ms": 0.010425999789731577,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 435,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "Assume today is early of July 2020, I would like to review the alerts for chiller 9 with equipment ID CWC04009 for June 2020 and the work order should be generated based on the type of alerts.",
+      "passed": true,
+      "score": 0.66,
+      "latency_ms": 0.06364199998643016,
+      "response": "Performance review for CWC04009 year 2020 June:\nWork orders: 0\nAlerts: 0\nAnomalies: 0\n\nRecommendation: Based on alert patterns and anomaly analysis, consider generating corrective work orders for recurring issues.",
+      "rationale": "Keyword overlap: 11/25",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.010937999832094647,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_group, ev.event_category, ev.description, ev.event_time",
+            "record_count": 0,
+            "execution_ms": 0.008054999852902256,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 436,
+      "type": "wo",
+      "category": "Prediction",
+      "question": "Build a predictive model from historical alerts and work orders of CWC04009 to forecast failures and replacement needs over the forthcoming 10-year horizon.",
+      "passed": false,
+      "score": 0.07500000000000001,
+      "latency_ms": 0.05822500042995671,
+      "response": "No historical work orders found for CWC04009 to predict from.",
+      "rationale": "Keyword overlap: 1/20",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.010597000255074818,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 437,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "Detect clusters of alerts and work orders on CWC04009 that signal elevated failure risk for the next planning cycle, guiding proactive maintenance budgeting.",
+      "passed": false,
+      "score": 0.1764705882352941,
+      "latency_ms": 0.07098799960658653,
+      "response": "There are 0 work orders, 0 alert, and 0 anomaly.\nEvent summary for CWC04009:\n- Work orders: 0\n- Alerts: 0\n- Anomalies: 0",
+      "rationale": "Keyword overlap: 2/17",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.01102800069929799,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type",
+            "record_count": 0,
+            "execution_ms": 0.009610000233806204,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 438,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "Rank alert descriptions for CWC04009 by how strongly they predict subsequent corrective work orders, supporting long-term failure-risk mitigation.",
+      "passed": false,
+      "score": 0.1,
+      "latency_ms": 0.05639400023937924,
+      "response": "Corrective work orders for CWC04009: 0 records\n",
+      "rationale": "Keyword overlap: 1/15",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.010356000530009624,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 439,
+      "type": "wo",
+      "category": "Prediction",
+      "question": "Analyse sequences where alerts precede corrective work orders on CWC04009 to improve failure anticipation over the asset\u2019s remaining life-cycle.",
+      "passed": false,
+      "score": 0.11538461538461539,
+      "latency_ms": 0.06369899983837968,
+      "response": "Corrective work orders for CWC04009: 0 records\n",
+      "rationale": "Keyword overlap: 1/13",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.011125000128231477,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 440,
+      "type": "wo",
+      "category": "Prediction",
+      "question": "Using historical counts, project how many preventive (PM) and corrective (CM) work orders each major description category is likely to generate for CWC04009 over the coming decade.",
+      "passed": false,
+      "score": 0.11538461538461539,
+      "latency_ms": 0.07361700045294128,
+      "response": "There are 0 work orders, 0 alert, and 0 anomaly.\nEvent summary for CWC04009:\n- Work orders: 0\n- Alerts: 0\n- Anomalies: 0",
+      "rationale": "Keyword overlap: 1/13",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.011209999684069771,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type",
+            "record_count": 0,
+            "execution_ms": 0.008967999747255817,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 441,
+      "type": "wo",
+      "category": "Prediction",
+      "question": "Determine which alert or work-order descriptions for CWC04009 exhibit the fastest growth trend, indicating components that may need early replacement in the life-cycle plan.",
+      "passed": false,
+      "score": 0.2727272727272727,
+      "latency_ms": 0.043774000005214475,
+      "response": "There are 0 work orders, 0 alert, and 0 anomaly.\nEvent summary for CWC04009 month 5:\n- Work orders: 0\n- Alerts: 0\n- Anomalies: 0",
+      "rationale": "Keyword overlap: 2/11",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.010437999662826769,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type",
+            "record_count": 0,
+            "execution_ms": 0.008518999493389856,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 442,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "Examine whether the year-over-year increase in corrective maintenance for CWC04009 warrants shifting resources from annual repairs toward multi-year replacement planning.",
+      "passed": false,
+      "score": 0.11538461538461539,
+      "latency_ms": 0.06091800059948582,
+      "response": "Corrective work orders for CWC04009: 0 records\n",
+      "rationale": "Keyword overlap: 1/13",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.01062600040313555,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 443,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "Measure typical time gaps between alerts and the corrective work orders they precede for CWC04009 to refine the life-cycle maintenance timeline.",
+      "passed": false,
+      "score": 0.10714285714285714,
+      "latency_ms": 0.05509299990080763,
+      "response": "Corrective work orders for CWC04009: 0 records\n",
+      "rationale": "Keyword overlap: 1/14",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.010627999472490046,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 444,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "Quantify how often alerts and corrective work orders cluster together for CWC04009 to identify high-risk operational periods in the years ahead.",
+      "passed": false,
+      "score": 0.125,
+      "latency_ms": 0.05184199926588917,
+      "response": "Corrective work orders for CWC04009: 0 records\n",
+      "rationale": "Keyword overlap: 1/12",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.01003299985313788,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 445,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "Identify which alert descriptions for CWC04009 show the steepest upward trend and therefore require priority in the 10-year capital-planning roadmap.",
+      "passed": false,
+      "score": 0.21428571428571427,
+      "latency_ms": 0.06424799994420027,
+      "response": "There are 0 work orders, 0 alert, and 0 anomaly.\nEvent summary for CWC04009:\n- Work orders: 0\n- Alerts: 0\n- Anomalies: 0",
+      "rationale": "Keyword overlap: 2/14",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.009890000001178123,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type",
+            "record_count": 0,
+            "execution_ms": 0.008617000275989994,
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 446,
+      "type": "wo",
+      "category": "Decision Support",
+      "question": "Determine which alert or work-order descriptions account for the highest event counts on CWC04009 and should therefore drive allocation of funds in the next 10-year capital budget.",
+      "passed": false,
+      "score": 0.23076923076923078,
+      "latency_ms": 0.07120000009308569,
+      "response": "There are 0 work orders, 0 alert, and 0 anomaly.\nEvent summary for CWC04009:\n- Work orders: 0\n- Alerts: 0\n- Anomalies: 0",
+      "rationale": "Keyword overlap: 2/13",
+      "error": null,
+      "nlq_details": {
+        "cypher_generated": [
+          "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+          "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type"
+        ],
+        "cypher_results": [
+          {
+            "cypher": "MATCH (wo:WorkOrder)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN wo.wo_id, wo.description, wo.status, wo.primary_code, wo.actual_finish, wo.preventive, wo.wo_type",
+            "record_count": 0,
+            "execution_ms": 0.010218000170425512,
+            "success": true
+          },
+          {
+            "cypher": "MATCH (ev:Event)-[:FOR_EQUIPMENT]->(e:Equipment) WHERE e.equipment_id = 'CWC04009' RETURN ev.event_id, ev.event_group, ev.event_time, ev.description, ev.event_type",
+            "record_count": 0,
+            "execution_ms": 0.008936999620345887,
+            "success": true
+          }
+        ]
+      }
+    }
+  ]
+}
