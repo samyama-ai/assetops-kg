@@ -1,5 +1,5 @@
 ---
-license: other
+license: apache-2.0
 pretty_name: AssetOps Knowledge Graph
 tags:
   - knowledge-graph
@@ -29,13 +29,10 @@ size_categories:
 
 ## Provenance and licence
 
-Apache 2.0
+Apache 2.0 covers both here: the loader, and IBM AssetOpsBench, which is Apache 2.0 itself.
+Carry IBM's copyright notice with any redistribution. Nodes stamped `source:"LLM-derived"`
+are ours and are not part of the IBM data. See [`DATA-LICENSES.md`](DATA-LICENSES.md).
 
-> ⚠️ **The licence above covers this repository's code, not the data.** This graph is
-> derived from an upstream source ([IBM AssetOpsBench](https://github.com/IBM/AssetOpsBench) (139 scenarios, 9 asset classes)), whose
-> own terms govern redistribution and are **not stated here**. Establish and record them
-> before redistributing or quoting this dataset. The frontmatter is therefore
-> `license: other` rather than `apache-2.0`.
 
 ## Reproducing
 
