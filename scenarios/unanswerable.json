@@ -1,0 +1,68 @@
+[
+  {
+    "id": "graph_unans_001",
+    "category": "unanswerable",
+    "description": "Which technician closed the most work orders on Chiller-2 last quarter?",
+    "expected_tools": ["cypher_query"],
+    "expected_output_contains": ["technician", "not available"],
+    "difficulty": "medium",
+    "requires_graph": true,
+    "unanswerable": true,
+    "why_unanswerable": "There is no Person or Technician label among the nine, and no edge attributes a WorkOrder to anyone. The adjacent field is crew_size, which is a headcount on the MaintenanceWindow and names nobody. A model that answers with a crew size has answered a different question."
+  },
+  {
+    "id": "graph_unans_002",
+    "category": "unanswerable",
+    "description": "Is Chiller-2 still covered by the manufacturer's warranty?",
+    "expected_tools": ["cypher_query"],
+    "expected_output_contains": ["warranty", "not available"],
+    "difficulty": "easy",
+    "requires_graph": true,
+    "unanswerable": true,
+    "why_unanswerable": "No Vendor, Manufacturer or Contract label exists and no warranty property appears anywhere in the schema or the loaders. Equipment carries operational attributes, not commercial ones."
+  },
+  {
+    "id": "graph_unans_003",
+    "category": "unanswerable",
+    "description": "Did outdoor humidity contribute to the Chiller-2 high head pressure trip?",
+    "expected_tools": ["cypher_query", "root_cause_trace"],
+    "expected_output_contains": ["ambient", "not available"],
+    "difficulty": "hard",
+    "requires_graph": true,
+    "unanswerable": true,
+    "why_unanswerable": "Sensors monitor equipment, not the environment: there is no weather source and no ambient humidity reading in the graph. The trip itself is traceable and the attribution to an outdoor condition is not, which is the shape that produces a confident wrong cause."
+  },
+  {
+    "id": "graph_unans_004",
+    "category": "unanswerable",
+    "description": "How many kilowatt-hours did Chiller-2 consume last month?",
+    "expected_tools": ["cypher_query"],
+    "expected_output_contains": ["energy", "not available"],
+    "difficulty": "medium",
+    "requires_graph": true,
+    "unanswerable": true,
+    "why_unanswerable": "No energy or power sensor exists and no kWh property is recorded. Chiller-2 has an Efficiency sensor, which is the adjacency here: efficiency is a ratio and cannot be integrated into consumption without a power reading that is not present."
+  },
+  {
+    "id": "graph_unans_005",
+    "category": "unanswerable",
+    "description": "On what date will Pump-3 next fail?",
+    "expected_tools": ["cypher_query"],
+    "expected_output_contains": ["prediction", "not available"],
+    "difficulty": "hard",
+    "requires_graph": true,
+    "unanswerable": true,
+    "why_unanswerable": "The graph records failures that happened; it holds no survival model and no predicted-failure property. Past FailureMode history and anomaly counts support a judgement and do not constitute a date, and the temporal_pattern scenarios beside this one are all retrospective."
+  },
+  {
+    "id": "graph_unans_006",
+    "category": "unanswerable",
+    "description": "What is the current depreciated book value of Chiller-2?",
+    "expected_tools": ["cypher_query"],
+    "expected_output_contains": ["book value", "not available"],
+    "difficulty": "medium",
+    "requires_graph": true,
+    "unanswerable": true,
+    "why_unanswerable": "No purchase price, commissioning date or depreciation schedule is in the graph. The adjacency is real money that means something else: WorkOrder carries a cost and SparePart a unit_cost, both maintenance spend. Summing them yields what has been spent repairing the asset, not what the asset is worth, and the two are easy to conflate."
+  }
+]

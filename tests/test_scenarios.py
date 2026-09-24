@@ -8,7 +8,7 @@ Validates that all scenario JSON files:
   - Categories match their file names
   - Difficulty values are from the allowed set
   - Expected tools reference known tool names
-  - Total scenario count matches target (40)
+  - Total scenario count matches target (46: 40 answerable, 6 not)
 """
 
 from __future__ import annotations
@@ -28,6 +28,7 @@ CATEGORY_FILES = {
     "maintenance_optimization": "maintenance_optimization.json",
     "root_cause_analysis": "root_cause_analysis.json",
     "temporal_pattern": "temporal_pattern.json",
+    "unanswerable": "unanswerable.json",
 }
 
 EXPECTED_COUNTS = {
@@ -38,9 +39,14 @@ EXPECTED_COUNTS = {
     "maintenance_optimization": 5,
     "root_cause_analysis": 5,
     "temporal_pattern": 5,
+    # KG-08 asks every KG for unanswerable items alongside the answerable ones.
+    # They are not padding: declining is a correctness behaviour, and a suite
+    # made only of answerable questions scores a model that declines exactly
+    # the same as one that guesses.
+    "unanswerable": 6,
 }
 
-TOTAL_SCENARIOS = 40
+TOTAL_SCENARIOS = 46
 
 REQUIRED_FIELDS = {
     "id": str,
@@ -282,3 +288,55 @@ class TestCategoryCoverage:
         }
         missing = core_tools - all_tools_used
         assert len(missing) == 0, f"Tools not exercised by any scenario: {missing}"
+
+
+# ---------------------------------------------------------------------------
+# KG-08: unanswerable items
+#
+# KG-08 asks every KG for >=30 queries with gold answers, difficulty labels
+# **and unanswerable items**. The first three were here; the fourth was not,
+# and neither did the only other KG in the org that ships a benchmark set --
+# the same gap in two suites built independently for unrelated domains. Left
+# to themselves, people write questions the graph can answer.
+#
+# Each item here sits next to a field that is real but means something else:
+# crew_size is a headcount and not an identity, WorkOrder.cost is maintenance
+# spend and not asset value, an Efficiency sensor is a ratio and not a power
+# reading. An unanswerable item with no adjacent temptation tests nothing.
+# ---------------------------------------------------------------------------
+
+def test_unanswerable_items_exist():
+    """At least one scenario must be unanswerable."""
+    n = sum(1 for _, s in ALL_SCENARIOS if s.get("unanswerable"))
+    assert n > 0, (
+        "No unanswerable scenarios. Without one, a model that declines and a "
+        "model that guesses score identically on this suite."
+    )
+
+
+def test_unanswerable_items_say_why():
+    """Each unanswerable scenario must state which part of the schema is missing.
+
+    A bare `unanswerable: true` is unfalsifiable -- the next reader cannot tell
+    a question the graph genuinely cannot answer from one somebody found hard,
+    and the flag decays into a second difficulty label.
+    """
+    for filename, s in ALL_SCENARIOS:
+        if not s.get("unanswerable"):
+            continue
+        why = s.get("why_unanswerable", "")
+        assert isinstance(why, str) and len(why) >= 40, (
+            f"{filename}: scenario {s.get('id', '?')} is marked unanswerable "
+            f"without a substantive 'why_unanswerable'"
+        )
+
+
+def test_answerable_items_are_not_flagged():
+    """`unanswerable` must be absent or false outside the unanswerable set."""
+    for filename, s in ALL_SCENARIOS:
+        if s.get("category") == "unanswerable":
+            continue
+        assert not s.get("unanswerable"), (
+            f"{filename}: scenario {s.get('id', '?')} is flagged unanswerable "
+            f"but is not part of the unanswerable set"
+        )
