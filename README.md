@@ -86,6 +86,30 @@ Full accounting and the retraction of the earlier "65% → 82% → 99% / structu
 
 ## Schema
 
+<!-- schema:begin -->
+<!-- samyama schema assetops.sgsnap | Samyama Graph v1.20.0 | sha256 240fe46584ede894259644dea5c01b288cd1c5cb01e839f392c6a45e851a9eba | 2026-12-24 -->
+```mermaid
+graph LR
+    AlertEvent["AlertEvent<br/>1466"]
+    AnomalyEvent["AnomalyEvent<br/>541"]
+    Equipment["Equipment<br/>11"]
+    Event["Event<br/>6256"]
+    FailureMode["FailureMode<br/>12"]
+    Location["Location<br/>1"]
+    Sensor["Sensor<br/>110"]
+    Site["Site<br/>1"]
+    WorkOrder["WorkOrder<br/>4249"]
+    AlertEvent -->|"FOR_EQUIPMENT (1466)"| Equipment
+    AnomalyEvent -->|"FOR_EQUIPMENT (541)"| Equipment
+    Equipment -->|"HAS_SENSOR (110)"| Sensor
+    Event -->|"FOR_EQUIPMENT (6256)"| Equipment
+    Location -->|"CONTAINS_EQUIPMENT (11)"| Equipment
+    Sensor -->|"MONITORS (28)"| FailureMode
+    Site -->|"CONTAINS_LOCATION (1)"| Location
+    WorkOrder -->|"FOR_EQUIPMENT (4249)"| Equipment
+```
+<!-- schema:end -->
+
 **9 node labels** -- Equipment, Sensor, FailureMode, WorkOrder, Location, Site, Event, AnomalyEvent, AlertEvent
 
 **5 edge types** -- CONTAINS_LOCATION, CONTAINS_EQUIPMENT, HAS_SENSOR, FOR_EQUIPMENT, MONITORS
