@@ -1,0 +1,247 @@
+{
+  "deterministic_failed_ids": [
+    411,
+    424
+  ],
+  "paper": "arXiv:2605.26874v3",
+  "table10_hf467": {
+    "by_config": {
+      "compressor": {
+        "avg_score": 0.877,
+        "pass_pct": 100.0,
+        "pass_pct_as_printed": 100,
+        "passed": 15,
+        "scenarios": 15
+      },
+      "fmsr": {
+        "avg_score": 0.868,
+        "pass_pct": 100.0,
+        "pass_pct_as_printed": 100,
+        "passed": 88,
+        "scenarios": 88
+      },
+      "hydrolic_pump": {
+        "avg_score": 0.885,
+        "pass_pct": 100.0,
+        "pass_pct_as_printed": 100,
+        "passed": 17,
+        "scenarios": 17
+      },
+      "phm": {
+        "avg_score": 0.787,
+        "pass_pct": 100.0,
+        "pass_pct_as_printed": 100,
+        "passed": 75,
+        "scenarios": 75
+      },
+      "rule_logic": {
+        "avg_score": 0.949,
+        "pass_pct": 100.0,
+        "pass_pct_as_printed": 100,
+        "passed": 120,
+        "scenarios": 120
+      },
+      "scenarios": {
+        "avg_score": 0.781,
+        "pass_pct": 100.0,
+        "pass_pct_as_printed": 100,
+        "passed": 152,
+        "scenarios": 152
+      }
+    },
+    "source_file": "hf_full_v5.json",
+    "total": {
+      "avg_score": 0.848,
+      "pass_pct": 100.0,
+      "pass_pct_as_printed": 100,
+      "passed": 467,
+      "scenarios": 467
+    }
+  },
+  "table3_cited_not_recounted": {
+    "A_baseline_gpt-4": "91/139 (65%): IBM's published KDD'26 baseline, cited, not a run in this repository"
+  },
+  "table3_three_tier": {
+    "B_nlq_gpt-4": {
+      "avg_latency_ms": 11033,
+      "avg_score": 0.79,
+      "pass_pct": 82.0,
+      "pass_pct_as_printed": 82,
+      "passed": 114,
+      "scenarios": 139,
+      "source_file": "nlq_gpt4_full_results.json"
+    },
+    "B_nlq_gpt-4.1": {
+      "avg_latency_ms": 5671,
+      "avg_score": 0.798,
+      "pass_pct": 83.5,
+      "pass_pct_as_printed": 83,
+      "passed": 116,
+      "scenarios": 139,
+      "source_file": "nlq_gpt41_results.json"
+    },
+    "B_nlq_gpt-4o": {
+      "avg_latency_ms": 5874,
+      "avg_score": 0.789,
+      "pass_pct": 82.7,
+      "pass_pct_as_printed": 83,
+      "passed": 115,
+      "scenarios": 139,
+      "source_file": "nlq_gpt4o_v3_results.json"
+    },
+    "C_deterministic": {
+      "avg_latency_ms": 63,
+      "avg_score": 0.889,
+      "pass_pct": 98.6,
+      "pass_pct_as_printed": 99,
+      "passed": 137,
+      "scenarios": 139,
+      "source_file": "ibm_samyama_results_v5.json"
+    }
+  },
+  "table4_per_type": {
+    "deterministic": {
+      "by_type": {
+        "fmsr": {
+          "avg_score": 0.907,
+          "pass_pct": 100.0,
+          "pass_pct_as_printed": 100,
+          "passed": 40,
+          "scenarios": 40
+        },
+        "iot": {
+          "avg_score": 0.988,
+          "pass_pct": 100.0,
+          "pass_pct_as_printed": 100,
+          "passed": 20,
+          "scenarios": 20
+        },
+        "multi": {
+          "avg_score": 0.877,
+          "pass_pct": 100.0,
+          "pass_pct_as_printed": 100,
+          "passed": 20,
+          "scenarios": 20
+        },
+        "tsfm": {
+          "avg_score": 0.92,
+          "pass_pct": 100.0,
+          "pass_pct_as_printed": 100,
+          "passed": 23,
+          "scenarios": 23
+        },
+        "wo": {
+          "avg_score": 0.801,
+          "pass_pct": 94.4,
+          "pass_pct_as_printed": 94,
+          "passed": 34,
+          "scenarios": 36
+        }
+      },
+      "source_file": "ibm_samyama_results_v5.json",
+      "total": {
+        "avg_score": 0.889,
+        "pass_pct": 98.6,
+        "pass_pct_as_printed": 99,
+        "passed": 137,
+        "scenarios": 139
+      }
+    },
+    "nlq_gpt-4o": {
+      "by_type": {
+        "fmsr": {
+          "avg_score": 0.88,
+          "pass_pct": 92.5,
+          "pass_pct_as_printed": 92,
+          "passed": 37,
+          "scenarios": 40
+        },
+        "iot": {
+          "avg_score": 0.742,
+          "pass_pct": 85.0,
+          "pass_pct_as_printed": 85,
+          "passed": 17,
+          "scenarios": 20
+        },
+        "multi": {
+          "avg_score": 0.605,
+          "pass_pct": 40.0,
+          "pass_pct_as_printed": 40,
+          "passed": 8,
+          "scenarios": 20
+        },
+        "tsfm": {
+          "avg_score": 0.936,
+          "pass_pct": 91.3,
+          "pass_pct_as_printed": 91,
+          "passed": 21,
+          "scenarios": 23
+        },
+        "wo": {
+          "avg_score": 0.723,
+          "pass_pct": 88.9,
+          "pass_pct_as_printed": 89,
+          "passed": 32,
+          "scenarios": 36
+        }
+      },
+      "source_file": "nlq_gpt4o_v3_results.json",
+      "total": {
+        "avg_score": 0.789,
+        "pass_pct": 82.7,
+        "pass_pct_as_printed": 83,
+        "passed": 115,
+        "scenarios": 139
+      }
+    }
+  },
+  "table5_rubric": {
+    "nlq_gpt-4": {
+      "scenarios": 139,
+      "source_file": "rubric/nlq_gpt4_rubric.json",
+      "y1": 0.665,
+      "y2": 0.479,
+      "y3": 0.606
+    },
+    "nlq_gpt-4.1": {
+      "scenarios": 139,
+      "source_file": "rubric/nlq_gpt41_rubric.json",
+      "y1": 0.708,
+      "y2": 0.512,
+      "y3": 0.656
+    },
+    "nlq_gpt-4o": {
+      "scenarios": 139,
+      "source_file": "rubric/nlq_gpt4o_rubric.json",
+      "y1": 0.693,
+      "y2": 0.49,
+      "y3": 0.662
+    }
+  },
+  "table6_nlq_progression": {
+    "nlq_v1": {
+      "avg_score": 0.583,
+      "pass_pct": 55.4,
+      "pass_pct_as_printed": 55,
+      "passed": 77,
+      "scenarios": 139,
+      "source_file": "nlq_gpt4o_results.json"
+    },
+    "nlq_v2": {
+      "avg_score": 0.755,
+      "pass_pct": 77.7,
+      "pass_pct_as_printed": 78,
+      "passed": 108,
+      "scenarios": 139,
+      "source_file": "nlq_gpt4o_v2_results.json"
+    },
+    "nlq_v3": {
+      "avg_score": 0.789,
+      "pass_pct": 82.7,
+      "pass_pct_as_printed": 83,
+      "passed": 115,
+      "scenarios": 139,
+      "source_file": "nlq_gpt4o_v3_results.json"
+    }
+  }
+}
