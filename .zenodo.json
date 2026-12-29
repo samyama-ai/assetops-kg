@@ -2,11 +2,14 @@
  "_comment": [
   "Zenodo deposit metadata for assetops-kg release v1.0 (KG-06). Prepared 2026-12-29.",
   "The deposit carries the data, not only the source: the files of the pinned Hugging Face",
-  "revision in related_identifiers, plus a MANIFEST.sha256 of them. It is made by hand from",
+  "revision in related_identifiers, plus a MANIFEST.sha256 of them. It is made from",
   "the organisation's Zenodo account, not by the GitHub-release integration, which archives",
   "source only.",
-  "Two things still need a human and are NOT guessed here: each creator's ORCID, which we",
-  "do not hold (Zenodo accepts a deposit without them), and the deposit itself.",
+  "ORCIDs are listed only for creators who have given one; the others can be added by a",
+  "metadata edit after the deposit. The deposit itself is made and published by a person.",
+  "The relation to the Hugging Face revision is isDerivedFrom, not isIdenticalTo: the deposit",
+  "holds that revision's files byte for byte, plus MANIFEST.sha256, with folders flattened in",
+  "the file names, so the two file sets are not the same.",
   "Creators are the people whose commits built the graph, read from this repository's history; confirm the list before the deposit."
  ],
  "title": "AssetOps Knowledge Graph",
@@ -32,7 +35,7 @@
  "related_identifiers": [
   {
    "identifier": "https://huggingface.co/datasets/VaidhyaMegha/assetops-kg/tree/a3611fb500675d8cc569dfbf6461d5234d5afe70",
-   "relation": "isIdenticalTo",
+   "relation": "isDerivedFrom",
    "scheme": "url",
    "resource_type": "dataset"
   },
