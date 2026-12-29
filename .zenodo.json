@@ -11,7 +11,7 @@
  ],
  "title": "AssetOps Knowledge Graph",
  "upload_type": "dataset",
- "description": "<p>An industrial asset-operations property graph built from IBM AssetOpsBench: chiller equipment, their sensors, the maintenance work orders raised against them, and the anomaly and alert events they emit. 12,647 nodes and 12,662 edges.</p><p>This deposit is release v1.0 as published on Hugging Face (VaidhyaMegha/assetops-kg, revision a3611fb50067): the node and edge CSVs and a Samyama Graph snapshot (assetops.sgsnap), byte for byte, with a MANIFEST.sha256 listing every file's SHA-256 and size. The loader that rebuilds the graph from its sources is at https://github.com/samyama-ai/assetops-kg.</p>",
+ "description": "<p>An industrial asset-operations property graph built from IBM AssetOpsBench: chiller equipment, their sensors, the maintenance work orders raised against them, and the anomaly and alert events they emit. 12,647 nodes and 12,662 edges.</p><p>This deposit is release v1.0 as published on Hugging Face (VaidhyaMegha/assetops-kg, revision a3611fb50067): the node and edge CSVs and a Samyama Graph snapshot (assetops.sgsnap), byte for byte, with a MANIFEST.sha256 listing every file's SHA-256 (sizes are in the Zenodo file list). The loader that rebuilds the graph from its sources is at https://github.com/samyama-ai/assetops-kg.</p>",
  "creators": [
   {
    "name": "Kunkunuru, Sandeep",
