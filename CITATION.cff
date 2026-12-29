@@ -7,7 +7,8 @@ date-released: "2026-08-30"
 authors:
   - family-names: "Kunkunuru"
     given-names: "Sandeep"
-    affiliation: "Samyama"
+    affiliation: "VaidhyaMegha Private Limited"
+    orcid: "https://orcid.org/0000-0002-8886-1846"
 license: Apache-2.0
 repository-code: "https://github.com/samyama-ai/assetops-kg"
 repository-artifact: "https://huggingface.co/datasets/VaidhyaMegha/assetops-kg/tree/a3611fb500675d8cc569dfbf6461d5234d5afe70"

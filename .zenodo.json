@@ -15,12 +15,14 @@
  "creators": [
   {
    "name": "Kunkunuru, Sandeep",
-   "affiliation": "Samyama"
+   "affiliation": "VaidhyaMegha Private Limited",
+   "orcid": "0000-0002-8886-1846"
   }
  ],
  "license": "apache-2.0",
  "access_right": "open",
  "version": "1.0",
+ "publication_date": "2026-08-30",
  "keywords": [
   "knowledge-graph",
   "samyama",
