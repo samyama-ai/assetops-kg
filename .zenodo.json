@@ -1,0 +1,50 @@
+{
+ "_comment": [
+  "Zenodo deposit metadata for assetops-kg release v1.0 (KG-06). Prepared 2026-12-29.",
+  "The deposit carries the data, not only the source: the files of the pinned Hugging Face",
+  "revision in related_identifiers, plus a MANIFEST.sha256 of them. It is made from",
+  "the organisation's Zenodo account, not by the GitHub-release integration, which archives",
+  "source only.",
+  "ORCIDs are listed only for creators who have given one; the others can be added by a",
+  "metadata edit after the deposit. The deposit itself is made and published by a person.",
+  "The relation to the Hugging Face revision is isDerivedFrom, not isIdenticalTo: the deposit",
+  "holds that revision's files byte for byte, plus MANIFEST.sha256, with folders flattened in",
+  "the file names, so the two file sets are not the same.",
+  "Creators are the people whose commits built the graph, read from this repository's history; confirm the list before the deposit."
+ ],
+ "title": "AssetOps Knowledge Graph",
+ "upload_type": "dataset",
+ "description": "<p>An industrial asset-operations property graph built from IBM AssetOpsBench: chiller equipment, their sensors, the maintenance work orders raised against them, and the anomaly and alert events they emit. 12,647 nodes and 12,662 edges.</p><p>This deposit is release v1.0 as published on Hugging Face (VaidhyaMegha/assetops-kg, revision a3611fb50067): the node and edge CSVs and a Samyama Graph snapshot (assetops.sgsnap), byte for byte, with a MANIFEST.sha256 listing every file's SHA-256 (sizes are in the Zenodo file list). The loader that rebuilds the graph from its sources is at https://github.com/samyama-ai/assetops-kg.</p>",
+ "creators": [
+  {
+   "name": "Kunkunuru, Sandeep",
+   "affiliation": "VaidhyaMegha Private Limited",
+   "orcid": "0000-0002-8886-1846"
+  }
+ ],
+ "license": "apache-2.0",
+ "access_right": "open",
+ "version": "1.0",
+ "publication_date": "2026-08-30",
+ "keywords": [
+  "knowledge-graph",
+  "samyama",
+  "property-graph",
+  "industrial"
+ ],
+ "related_identifiers": [
+  {
+   "identifier": "https://huggingface.co/datasets/VaidhyaMegha/assetops-kg/tree/a3611fb500675d8cc569dfbf6461d5234d5afe70",
+   "relation": "isDerivedFrom",
+   "scheme": "url",
+   "resource_type": "dataset"
+  },
+  {
+   "identifier": "https://github.com/samyama-ai/assetops-kg",
+   "relation": "isSupplementedBy",
+   "scheme": "url",
+   "resource_type": "software"
+  }
+ ],
+ "notes": "Data licence: Apache-2.0, carried forward from IBM AssetOpsBench. The loader code in the GitHub repository is Apache-2.0 as well. Attribution: Derived from IBM AssetOpsBench, (c) IBM, Apache-2.0. IBM does not endorse this dataset or any analysis derived from it. Nodes stamped `source: \"LLM-derived\"` are ours and are not part of the IBM data."
+}
