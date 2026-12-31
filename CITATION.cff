@@ -1,15 +1,21 @@
 cff-version: 1.2.0
-message: "If you use this knowledge graph, please cite it as below. DATASET_CARD.md's Citation section has details."
+message: "If you use this knowledge graph, please cite it as below. README.md's How to cite section has details."
 title: "AssetOps Knowledge Graph"
 type: dataset
+version: "1.0"
+date-released: "2026-08-30"
 authors:
-  - name: "Samyama"
-    website: "https://git.samyama.ai/Samyama.ai"
+  - family-names: "Kunkunuru"
+    given-names: "Sandeep"
+    affiliation: "VaidhyaMegha Private Limited"
+    orcid: "https://orcid.org/0000-0002-8886-1846"
 license: Apache-2.0
-repository-code: "https://git.samyama.ai/Samyama.ai/assetops-kg"
+repository-code: "https://github.com/samyama-ai/assetops-kg"
+repository-artifact: "https://huggingface.co/datasets/VaidhyaMegha/assetops-kg/tree/a3611fb500675d8cc569dfbf6461d5234d5afe70"
+abstract: "An industrial asset-operations property graph built from IBM AssetOpsBench: chiller equipment, their sensors, the maintenance work orders raised against them, and the anomaly and alert events they emit. 12,647 nodes and 12,662 edges."
 keywords:
-  - knowledge-graph
-  - samyama
-  - property-graph
-  - industrial
-date-released: "2026-09-23"
+  - "knowledge-graph"
+  - "samyama"
+  - "property-graph"
+  - "industrial"
+# The Zenodo DOI for release v1.0 is added here once the deposit is published (KG-06).

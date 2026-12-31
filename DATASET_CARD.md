@@ -75,18 +75,7 @@ README's Quick Start for the snapshot download and the from-source build.
 
 ## Citation
 
-Please cite this repository if you use it. See [`CITATION.cff`](CITATION.cff) for
-machine-readable metadata (CFF 1.2.0).
+Cite release v1.0 as given in the README's [How to cite](README.md#how-to-cite) section.
+[`CITATION.cff`](CITATION.cff) carries the same metadata in machine-readable form. The Zenodo
+DOI is added in both places once the deposit is published (KG-06).
 
-```bibtex
-@misc{assetops_kg_2026,
-  title        = {AssetOps Knowledge Graph},
-  author       = {Samyama},
-  year         = {2026},
-  howpublished = {\url{https://git.samyama.ai/Samyama.ai/assetops-kg}}
-}
-```
-
-**No DOI.** This release has not been deposited to Zenodo, so there is no DOI to
-cite. Getting one is open work — it requires a human to make the Zenodo deposit
-(KG-06).

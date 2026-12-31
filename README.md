@@ -177,6 +177,32 @@ ORDER BY fm.severity DESC
 | IBM AssetOpsBench | [github.com/IBM/AssetOpsBench](https://github.com/IBM/AssetOpsBench) |
 | Contact | [samyama.dev/contact](https://samyama.dev/contact) |
 
+## How to cite
+
+If you use this knowledge graph, cite the release you used. This is release v1.0, published
+on Hugging Face at a pinned revision. [`CITATION.cff`](CITATION.cff) carries the same metadata in
+machine-readable form, and GitHub's "Cite this repository" button reads it.
+
+```bibtex
+@misc{assetops_kg_2026,
+  title        = {{AssetOps Knowledge Graph}},
+  author       = {Kunkunuru, Sandeep},
+  year         = {2026},
+  version      = {1.0},
+  publisher    = {Hugging Face},
+  howpublished = {\url{https://huggingface.co/datasets/VaidhyaMegha/assetops-kg/tree/a3611fb500675d8cc569dfbf6461d5234d5afe70}},
+  note         = {Loader: \url{https://github.com/samyama-ai/assetops-kg}}
+}
+```
+
+**DOI: to be added once minted.** Release v1.0 is being deposited on Zenodo with its data
+files and a SHA-256 manifest. The DOI goes into this section and into `CITATION.cff` once the
+deposit is published; until then, cite the pinned revision above.
+
+Credit the upstream data as well. Derived from IBM AssetOpsBench, (c) IBM, Apache-2.0. IBM does
+not endorse this dataset or any analysis derived from it. Nodes stamped `source: "LLM-derived"`
+are ours and are not part of the IBM data.
+
 ## License
 
 Apache 2.0
